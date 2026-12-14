@@ -1,7 +1,7 @@
 # creative-skills
 
 A Claude Code plugin (and open agent skill) for structured brainstorming.
-Works on any problem where settling too early is the risk -- naming,
+Works on any problem where settling too early is the risk: naming,
 architecture, debugging, test strategies, talk openers, game mechanics, and
 more.
 
@@ -22,7 +22,7 @@ the obvious framing. The five-category constraint forces five different
 framings; the A->B->C chains land somewhere a flat list rarely reaches.
 
 **Technical problems are a main use, not an edge case.** Architecture
-options, debugging hypotheses, API shapes, test strategies -- anything
+options, debugging hypotheses, API shapes, test strategies: anything
 where you want lateral options before committing works as well as naming or
 creative work.
 
@@ -45,8 +45,8 @@ vague requirements into documented decisions:
 brainstorm <topic>   →   clarify the top three candidates
 ```
 
-Brainstorm generates 30 ideas across 5 angles. Clarify narrows them to a
-decision. The two skills are designed to work together.
+Brainstorm generates 30 ideas across 5 angles; clarify narrows them to a
+decision.
 
 ## Example output (excerpt)
 
@@ -95,7 +95,7 @@ The MCP server as sole context surface (C) combined with ReBAC tuple
 store (D) is the strongest pairing here.
 ```
 
-This is an excerpt — one full category, two chains, and the Pick.
+This excerpt covers one full category, two chains, and the Pick.
 See [skills/brainstorm/references/examples.md](skills/brainstorm/references/examples.md)
 for the complete unedited run and the complete method.
 
@@ -182,7 +182,7 @@ clarify this draft spec
 
 ## Why "creative-skills"?
 
-Creativity is a known gap in LLMs -- they converge on obvious framings
+Creativity is a known gap in LLMs; they converge on obvious framings
 fast. This repo collects skills that force lateral thinking: structured
 methods that make the gap between "first idea" and "best idea" smaller.
 
