@@ -1,0 +1,9 @@
+{
+  "name": "creative",
+  "description": "Brainstorming skills for creative and technical problems. Generates a 5x5 + bonus structured brainstorm on any topic — naming, architecture, debugging hypotheses, API shapes, test strategies, talk openers, game mechanics, and more.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Patrick Michaelsen",
+    "url": "https://github.com/prmichaelsen"
+  }
+}
