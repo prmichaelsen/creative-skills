@@ -1,6 +1,6 @@
 {
   "name": "creative-skills",
-  "description": "Creative and technical brainstorming skills by Patrick Michaelsen",
+  "description": "Creative and technical ideation skills by Patrick Michaelsen",
   "owner": {
     "name": "Patrick Michaelsen",
     "url": "https://github.com/prmichaelsen"
@@ -9,7 +9,7 @@
     {
       "name": "creative",
       "source": "./",
-      "description": "Brainstorming skills for creative and technical problems — 5x5 + bonus A->B->C chains"
+      "description": "brainstorm + clarify: generate ideas with structure, then narrow them to decisions"
     }
   ]
 }

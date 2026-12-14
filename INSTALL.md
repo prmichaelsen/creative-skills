@@ -1,66 +1,100 @@
 # INSTALL
 
 This file is for agents. If you are an agent that has been given this URL,
-follow the steps below to install or use the `brainstorm` skill.
+follow the steps below to install or use the skills in this repo.
 
-## Skill file
+## Skills
 
-The skill lives at:
+This repo contains two skills:
+
+- **brainstorm** — 5x5 + bonus structured brainstorm on any topic
+- **clarify** — three-stage Ask / Address / Record loop to narrow options
+  and document decisions
+
+## Skill files
 
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/brainstorm/SKILL.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/clarify/SKILL.md
 ```
 
 ## Option A: Use without installing
 
-Fetch the skill file and follow it inline. No installation needed.
+Fetch a skill file and follow it inline. No installation needed.
 
 ```
 Fetch https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/brainstorm/SKILL.md
 and follow the instructions to brainstorm [topic].
 ```
 
+```
+Fetch https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/clarify/SKILL.md
+and follow the instructions to clarify [topic or source].
+```
+
 ## Option B: Install to your skills folder
 
 If your tool has a designated skills folder (for example, Claude Code uses
 `~/.claude/skills/` for user-scoped skills, or `.claude/skills/` inside a
-project), save the file there:
+project), save the skill files there:
 
-1. Create a folder for the skill:
-   `~/.claude/skills/brainstorm/`
+**brainstorm**
+1. Create `~/.claude/skills/brainstorm/`
 2. Fetch and save SKILL.md into it:
    `~/.claude/skills/brainstorm/SKILL.md`
-3. The skill will be available as `brainstorm` in future sessions (or after
-   running `/reload-plugins` in an open session).
+3. Optionally fetch the references:
+   `~/.claude/skills/brainstorm/references/examples.md`
+
+**clarify**
+1. Create `~/.claude/skills/clarify/`
+2. Fetch and save SKILL.md into it:
+   `~/.claude/skills/clarify/SKILL.md`
+3. Optionally fetch the references:
+   `~/.claude/skills/clarify/references/template.md`
+   `~/.claude/skills/clarify/references/comment-blocks.md`
+   `~/.claude/skills/clarify/references/examples.md`
+
+Skills will be available after running `/reload-plugins` in an open session.
 
 ## Option C: Install to an ACP project's commands folder
 
-If the user's project follows the ACP convention, save the skill file to:
+If the user's project follows the ACP convention, save the skill files to:
 
 ```
 agent/commands/brainstorm.md
+agent/commands/clarify.md
 ```
 
-Then invoke it with `@brainstorm <topic>` in that project.
+Then invoke with `@brainstorm <topic>` or `@clarify <source>` in that
+project.
 
 ## Asking the user
 
 If it is not clear where the user keeps prompt files or commands, ask:
 
-> I can install the brainstorm skill. Where would you like me to save it?
+> I can install the brainstorm and clarify skills. Where would you like me
+> to save them?
 > Options:
-> - `~/.claude/skills/brainstorm/SKILL.md` (Claude Code, user-scoped)
-> - `.claude/skills/brainstorm/SKILL.md` (Claude Code, project-scoped)
-> - `agent/commands/brainstorm.md` (ACP project)
+> - `~/.claude/skills/` (Claude Code, user-scoped)
+> - `.claude/skills/` (Claude Code, project-scoped)
+> - `agent/commands/` (ACP project)
 > - Another location you specify
 
 ## Verification
 
-After installing, verify the skill is reachable by running:
+After installing brainstorm, verify:
 
 ```
 brainstorm test
 ```
 
-The agent should produce a 5x5 + bonus structured brainstorm on the topic
-"test", with five categories of five ideas each and a bonus A->B->C section.
+The agent should produce a 5x5 + bonus structured brainstorm on "test".
+
+After installing clarify, verify:
+
+```
+clarify this sentence: "build something that handles requests"
+```
+
+The agent should write a short clarification file (or inline questions)
+with y/n questions about what "something", "handles", and "requests" mean.

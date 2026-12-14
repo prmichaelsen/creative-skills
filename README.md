@@ -5,9 +5,11 @@ Works on any problem where settling too early is the risk -- naming,
 architecture, debugging, test strategies, talk openers, game mechanics, and
 more.
 
-## What it does
+## Skills
 
-The `brainstorm` skill generates a **5x5 + bonus** artifact:
+### brainstorm
+
+Generates a **5x5 + bonus** artifact:
 
 - **5 categories** of **5 ideas each** (25 plain ideas), each category a
   different orthogonal angle on the topic
@@ -24,41 +26,78 @@ options, debugging hypotheses, API shapes, test strategies -- anything
 where you want lateral options before committing works as well as naming or
 creative work.
 
-## Example output (abbreviated)
+### clarify
+
+A **three-stage loop** (Ask → Address → Record) that turns open options or
+vague requirements into documented decisions:
+
+1. **Ask**: reads a source (brainstorm output, a draft, the chat) and writes
+   y/n questions with recommendations grouped by topic into a clarification
+   file
+2. **Address**: for open items or research directives, researches (code,
+   web, tools) and adds findings and recommendations as comment blocks
+3. **Record**: compiles all answers into a decision list and writes them
+   where the project keeps design notes
+
+### Suggested flow
 
 ```
-brainstorm approaches to a flaky integration test that only fails under CI
+brainstorm <topic>   →   clarify the top three candidates
+```
 
-# Brainstorm -- approaches to a flaky integration test
+Brainstorm generates 30 ideas across 5 angles. Clarify narrows them to a
+decision. The two skills are designed to work together.
 
-## A) Isolation and environment parity
-- Run the test locally in a container that mirrors CI exactly
-- Reset DB and filesystem state before each run
-- Pin any randomness to a fixed seed for reproducibility
-- Inject a fixed clock to remove timing-dependent paths
-- Mount the same secrets and envvars CI uses into local runs
+## Example output (excerpt)
 
-## B) Concurrency and ordering
-...
+Prompt: `brainstorm how to enforce a per-agent context gate, so each AI
+agent a person uses sees only the organizational, team and personal context
+it is allowed to see`
 
-## E) Quarantine and process
-...
+```
+# Brainstorm — per-agent context gate: enforcing what each AI agent is
+allowed to see across org / team / personal tiers
 
-## Bonus -- A -> B -> C chains
-1. **flaky CI test** -> timing sensitivity -> metronome ->
-   add a time-budget abstraction that alerts when the test exceeds its declared duration
-2. **flaky CI test** -> shared state -> hotel room ->
-   treat CI runner state like a hotel room: assume the previous guest left something behind
-...
+## A) Capability tokens & scoped credentials
+
+- Macaroon-style contextual caveats — issue tokens that carry first-party
+  caveats and third-party caveats discharged by the identity provider;
+  agents can only attenuate downward, never amplify
+- OAuth 2.0 Token Exchange (RFC 8693) — when spawning an agent, the
+  authorization server mints a constrained actor token with an explicit
+  scope ceiling the agent can't exceed
+- JWT context-allowlist claims — custom claims carry org_id, team_ids[],
+  context_tier, and agent_role; every context-serving API validates claims
+  before returning any payload
+- Per-agent ephemeral API keys — auto-rotated at spawn time, each key
+  pre-bound to a scope set in a central secrets manager
+- Object-capability URIs — each context item is a URI; the agent receives
+  only the URIs it may access at spawn time
+
+[... categories B through E ...]
+
+## Bonus — A → B → C chains
+
+1. per-agent context gate → passport → customs inspection →
+   border-control microservice: a stateless service every agent passes
+   through at session start; enforcement is centralized at the border,
+   not duplicated in every service
+
+2. per-agent context gate → hotel key card → master key →
+   HMAC-chained key attenuation: derive attenuated child credentials
+   per team and per-agent; scope can only narrow as you descend
+
+[... chains 3–5 ...]
 
 ## Pick
-The E) quarantine-and-process direction is the right first move: stop
-blocking the pipeline, assign ownership, and log the failure mode.
+
+The MCP server as sole context surface (C) combined with ReBAC tuple
+store (D) is the strongest pairing here.
 ```
 
-See [skills/brainstorm/SKILL.md](skills/brainstorm/SKILL.md) for the full
-example, two more examples (a game-naming brainstorm and a talk-opener
-brainstorm), and the complete method.
+This is an excerpt — one full category, two chains, and the Pick.
+See [skills/brainstorm/references/examples.md](skills/brainstorm/references/examples.md)
+for the complete unedited run and the complete method.
 
 ## Install
 
@@ -71,7 +110,8 @@ claude plugin marketplace add prmichaelsen/creative-skills
 claude plugin install creative@creative-skills
 ```
 
-The skill runs as `/creative:brainstorm` in Claude Code sessions.
+The skills run as `/creative:brainstorm` and `/creative:clarify` in Claude
+Code sessions.
 
 Or from an open Claude Code session:
 
@@ -82,7 +122,7 @@ Or from an open Claude Code session:
 
 ### Option 2: npx skills add
 
-Installs the skill to your project (or globally with `-g`) via the
+Installs the skills to your project (or globally with `-g`) via the
 [skills](https://github.com/vercel-labs/skills) open agent skills CLI,
 compatible with Claude Code, Cursor, Codex, and others:
 
@@ -98,18 +138,19 @@ npx skills add -g prmichaelsen/creative-skills
 
 ### Option 3: Point your agent at the raw URL
 
-Give your agent the INSTALL.md URL and it will fetch and install the skill
+Give your agent the INSTALL.md URL and it will fetch and install the skills
 wherever you keep commands or prompt files:
 
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/INSTALL.md
 ```
 
-No installation required: fetching
-[SKILL.md](https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/brainstorm/SKILL.md)
-directly and following it is enough for a one-off brainstorm.
+No installation required: fetching a SKILL.md directly and following it is
+enough for a one-off use.
 
 ## Usage
+
+### brainstorm
 
 ```
 brainstorm <topic>
@@ -125,13 +166,25 @@ brainstorm openers for a 30-minute conference talk on AI agents
 brainstorm ways to monetize a developer tool
 ```
 
+### clarify
+
+```
+clarify <topic or source>
+```
+
+**Examples:**
+
+```
+clarify the top three names from this brainstorm
+clarify the requirements for this feature before we build it
+clarify this draft spec
+```
+
 ## Why "creative-skills"?
 
 Creativity is a known gap in LLMs -- they converge on obvious framings
 fast. This repo collects skills that force lateral thinking: structured
 methods that make the gap between "first idea" and "best idea" smaller.
-
-A second skill, `clarify`, is planned.
 
 ## License
 
