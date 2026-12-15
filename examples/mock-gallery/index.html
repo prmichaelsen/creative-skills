@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+    viewport-fit=cover">
+  <title>mock-gallery example</title>
+  <link rel="stylesheet" href="../../resources/mock-gallery.css">
+  <style>
+    body { margin: 0; background: #0a0a0a; }
+  </style>
+</head>
+<body>
+
+<mock-gallery>
+
+<script type="text/x-variation" data-label="Plain list">
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff;color:#111;padding:20px}
+h1{font-size:20px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #111}
+ul{list-style:none}
+li{padding:14px 0;border-bottom:1px solid #eee}
+.name{font-size:16px;font-weight:600}
+.meta{font-size:14px;color:#666;margin-top:3px}
+</style></head><body>
+<h1>Upcoming Events</h1>
+<ul>
+<li><div class="name">Jazz at the Park</div><div class="meta">Sat Dec 20 &middot; 8pm &middot; Riverside Park</div></li>
+<li><div class="name">Open Mic Night</div><div class="meta">Sun Dec 21 &middot; 7pm &middot; The Blue Room</div></li>
+<li><div class="name">Chamber Concert</div><div class="meta">Fri Dec 19 &middot; 6pm &middot; City Hall</div></li>
+<li><div class="name">DJ Set w/ Friends</div><div class="meta">Sat Dec 21 &middot; 10pm &middot; Neon Loft</div></li>
+<li><div class="name">Winter Bonfire</div><div class="meta">Sun Dec 22 &middot; 5pm &middot; Greenview Trail</div></li>
+</ul>
+</body></html>
+</script>
+
+<script type="text/x-variation" data-label="Card stack">
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f4f4f5;color:#111;padding:20px}
+h1{font-size:20px;font-weight:700;margin-bottom:14px;color:#111}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;border-left:4px solid;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.c1{border-color:#6366f1}.c2{border-color:#ec4899}.c3{border-color:#f59e0b}.c4{border-color:#10b981}.c5{border-color:#3b82f6}
+.name{font-size:16px;font-weight:600}
+.meta{font-size:14px;color:#666;margin-top:4px}
+</style></head><body>
+<h1>What's On</h1>
+<div class="cards">
+<div class="card c1"><div class="name">Jazz at the Park</div><div class="meta">Sat Dec 20 &middot; 8pm &middot; Riverside Park</div></div>
+<div class="card c2"><div class="name">Open Mic Night</div><div class="meta">Sun Dec 21 &middot; 7pm &middot; The Blue Room</div></div>
+<div class="card c3"><div class="name">Chamber Concert</div><div class="meta">Fri Dec 19 &middot; 6pm &middot; City Hall</div></div>
+<div class="card c4"><div class="name">DJ Set w/ Friends</div><div class="meta">Sat Dec 21 &middot; 10pm &middot; Neon Loft</div></div>
+<div class="card c5"><div class="name">Winter Bonfire</div><div class="meta">Sun Dec 22 &middot; 5pm &middot; Greenview Trail</div></div>
+</div>
+</body></html>
+</script>
+
+<script type="text/x-variation" data-label="Timeline">
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff;color:#111;padding:20px 24px}
+h1{font-size:20px;font-weight:700;margin-bottom:20px}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#e0e0e0}
+.ev{position:relative;padding-bottom:20px}
+.ev::before{content:'';position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:#6366f1;border:2px solid #fff;box-shadow:0 0 0 2px #6366f1}
+.date{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6366f1;margin-bottom:3px}
+.name{font-size:16px;font-weight:600}
+.meta{font-size:14px;color:#777;margin-top:3px}
+</style></head><body>
+<h1>Events</h1>
+<div class="tl">
+<div class="ev"><div class="date">Fri Dec 19</div><div class="name">Chamber Concert</div><div class="meta">6pm &middot; City Hall</div></div>
+<div class="ev"><div class="date">Sat Dec 20</div><div class="name">Jazz at the Park</div><div class="meta">8pm &middot; Riverside Park</div></div>
+<div class="ev"><div class="date">Sun Dec 21</div><div class="name">Open Mic Night</div><div class="meta">7pm &middot; The Blue Room</div></div>
+<div class="ev"><div class="date">Mon Dec 22</div><div class="name">Winter Bonfire</div><div class="meta">5pm &middot; Greenview Trail</div></div>
+</div>
+</body></html>
+</script>
+
+</mock-gallery>
+
+<script src="../../resources/mock-gallery.js"></script>
+</body>
+</html>

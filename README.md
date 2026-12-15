@@ -206,6 +206,36 @@ rename-session
 rename-session call it 012
 ```
 
+## Resources
+
+### mock-gallery
+
+A `<mock-gallery>` web component used by gallery-output skills
+(`variations`, `restyle`, `reframe`, `states`) to display design
+variations side by side.
+
+**Files** (in `resources/`):
+
+- `mock-gallery.js` — the component, no dependencies
+- `mock-gallery.css` — the styles
+- `widget-host.html` — stand-in host page template for widget mocks
+
+**What it does:** gallery view with a scaled desktop frame (1280×800)
+and mobile frame (390×844) per variation; a floating button opens a
+picker; clicking a frame enters full screen. Full screen has a tab
+tucked 60% past the right edge that slides out a navigation panel
+(Gallery / Previous / Next / variation list). Hash routes `#v1`,
+`#v2`, ... for full screen; `#` for gallery.
+
+**How a skill uses it:** see `resources/MOCK-GALLERY.md` for the full
+reference including HTML structure, the `<script type="text/x-variation">`
+slot API, widget-mock usage, and React/Vite output instructions.
+
+**Example:** `examples/mock-gallery/index.html` — three variations with
+Playwright tests at 390 px and 1280 px.
+
+---
+
 ## Why "creative-skills"?
 
 Creativity is a known gap in LLMs; they converge on obvious framings

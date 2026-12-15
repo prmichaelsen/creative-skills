@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget host</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #fff;
+      color: #111;
+    }
+
+    /* Stand-in header */
+    .host-header {
+      height: 56px;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 20px;
+    }
+    .host-logo {
+      width: 24px;
+      height: 24px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .host-nav {
+      display: flex;
+      gap: 16px;
+    }
+    .host-nav-item {
+      width: 60px;
+      height: 12px;
+      background: #e0e0e0;
+      border-radius: 3px;
+    }
+
+    /* Stand-in body */
+    .host-body {
+      padding: 24px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .host-heading {
+      width: 220px;
+      height: 20px;
+      background: #e8e8e8;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .host-text {
+      width: 100%;
+      height: 12px;
+      background: #f0f0f0;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+    .host-text.short { width: 65%; }
+
+    /* Widget slot */
+    .widget-slot {
+      margin: 24px 0;
+    }
+
+    /* More stand-in content below the widget */
+    .host-footer-text {
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="host-header">
+    <div class="host-logo"></div>
+    <nav class="host-nav">
+      <div class="host-nav-item"></div>
+      <div class="host-nav-item"></div>
+      <div class="host-nav-item"></div>
+    </nav>
+  </header>
+
+  <main class="host-body">
+    <div class="host-heading"></div>
+    <div class="host-text"></div>
+    <div class="host-text short"></div>
+
+    <div class="widget-slot">
+      <!-- WIDGET GOES HERE: paste the widget's full HTML between these comments -->
+    </div>
+
+    <div class="host-footer-text">
+      <div class="host-text"></div>
+      <div class="host-text short"></div>
+    </div>
+  </main>
+
+</body>
+</html>
