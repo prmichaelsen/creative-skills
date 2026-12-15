@@ -186,3 +186,87 @@ agents, new teams, and new context tiers don't require policy code changes
 — just new tuples. The bonus **border-control microservice** (chain 1) is
 the cleanest way to implement the MCP layer in a multi-service environment:
 stateless, auditable, and decoupled from the context stores themselves.
+
+---
+
+## Example 2: Naming a personal-memory assistant repo
+
+**Prompt:** `brainstorm names for a repo for a personal-memory assistant
+that every agent reads through a permission gate the person controls`
+_(prompt shown paraphrased; output unedited)_
+
+**Model:** claude-sonnet-4-6
+**Date:** 2026-12-14
+**Unedited output of a single run.**
+
+---
+
+# Brainstorm — names for a personal-context-store + governed-agent-gate repo
+
+## A) Self-sovereignty / ownership names
+- Steward
+- Folio
+- Groundwork
+- Charter
+- Meridian
+
+## B) Memory / continuity names
+- Palimpsest
+- Throughline
+- Threadline
+- Locus
+- Marrow
+
+## C) Gate / access-control names
+- Keystone
+- Threshold
+- Atrium
+- Aperture
+- Passage
+
+## D) Ambient / dreaming / background-process names
+- Tidemark
+- Sediment
+- Eventide
+- Groundswell
+- Drift
+
+## E) Companion / attendant names
+- Chamberlain
+- Familiar
+- Retainer
+- Second
+- Aide
+
+---
+
+## Bonus — A → B → C chains
+
+1. **personal context store** → filing cabinet → card catalog → *Stacks*
+   _(the deep library archive: navigable, owned, indexed)_
+2. **personal context store** → guardian → lighthouse keeper → *Keeper*
+   _(one-word, owns the stewardship angle; `keeper sync`, `keeper dream`
+   work naturally as CLI commands)_
+3. **personal context store** → markdown files → field researcher's notes
+   → *Fieldbook* _(a scientist's field notebook: local, authoritative,
+   carried everywhere)_
+4. **personal context store** → memory → sleep consolidation → *Overnight*
+   _(names the dreams process front-and-center; what happens while you're
+   away is the product's magic)_
+5. **personal context store** → single gate → drawbridge → *Causeway* _(a
+   controlled passage between two domains — personal and agent-land — with
+   you holding the lever)_
+
+---
+
+## Pick
+
+**Keeper** (chain 2) — it's a one-word repo name that works at every
+layer: you are the keeper of your own context, it keeps things for you, it
+keeps agents in their lane. `keeper dream`, `keeper sync`, `keeper gate`
+read like natural subcommands. It's short enough to type constantly, clear
+enough that a stranger understands the posture immediately, and unique
+enough to own. *Chamberlain* (E) is a strong second if you want something
+with more gravity and historical resonance — a chamberlain was literally
+the person who managed the household's access to the lord — but it's
+harder to type.

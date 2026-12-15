@@ -9,10 +9,10 @@ Use these to calibrate the expected shape and density of output.
 
 **Prompt:** `clarify the top three names from this brainstorm:` _(followed by
 the naming brainstorm from
-[../../brainstorm/references/examples.md](../../brainstorm/references/examples.md);
-prompt shown paraphrased — brainstorm was on "names for a repo for a
-personal-memory assistant that every agent reads through a permission gate
-the person controls"; output unedited)_
+[../../brainstorm/references/examples.md](../../brainstorm/references/examples.md)
+(Example 2); prompt shown paraphrased — brainstorm was on "names for a
+repo for a personal-memory assistant that every agent reads through a
+permission gate the person controls"; output unedited)_
 
 **Model:** claude-sonnet-4-6
 **Date:** 2026-12-14
