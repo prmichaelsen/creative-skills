@@ -167,12 +167,12 @@ from where it is (step 4f); it is not part of the output.
 Fetch from the pinned commit:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/mock-gallery.css
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
 ```
 
-These URLs are pinned to commit `50a2c19`. When a tagged release ships,
+These URLs are pinned to commit `df0da9e`. When a tagged release ships,
 prefer the tag URL (`/refs/tags/v1.0.0/...`) over the commit hash. Do not
 use the `main` branch URL — `main` can change and would alter an existing
 skill install silently.
