@@ -61,6 +61,9 @@ project), save the skill files there:
 1. Create `~/.claude/skills/rename-session/`
 2. Fetch and save SKILL.md into it:
    `~/.claude/skills/rename-session/SKILL.md`
+3. Optionally fetch the Stop hook script to
+   `~/.claude/skills/rename-session/scripts/title-marker.py`; the
+   skill explains how to turn it on.
 
 Skills will be available after running `/reload-plugins` in an open session.
 

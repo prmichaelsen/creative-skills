@@ -1,8 +1,8 @@
 ---
 name: rename-session
-description: Rename the current Claude Code Remote session after what the conversation is working on, keeping the number label of the old title (e.g. "006") and adding a "%" marker once context passes 100,000 tokens. Use when the user says "rename the session", "pick a new name for this session", "retitle this", "name the session after what we're doing", or invokes /rename-session.
+description: Rename the current Claude Code Remote session after what the conversation is working on, keeping the number label of the old title (e.g. "006") and adding a "%" marker once context passes 200,000 tokens. Use when the user says "rename the session", "pick a new name for this session", "retitle this", "name the session after what we're doing", or invokes /rename-session.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # Rename session
@@ -26,8 +26,11 @@ Title shape: `<label> [%] <topic>`, for example
    for a prefix. Never renumber it. If the user names a label or a
    prefix, use theirs. If the old title has no label word, use no
    label. Drop any old `%` marker; step 3 decides it fresh.
-3. Context marker: if `used_tokens` is 100,000 or more, put `%` right
-   after the label. Below 100,000, no marker. `%` is the only marker;
+3. Context marker: if `used_tokens` is 200,000 or more (or the
+   `threshold` in `~/.claude/title-marker.json`), put `%` right after
+   the label. Below it, no marker. A fresh session can start near
+   100,000 tokens from tools, skills and memory alone, so 200,000
+   leaves room for actual conversation. `%` is the only marker;
    blocked and idle state already show as the sidebar's status dot.
 4. Write the topic part from the conversation, not from memory files.
    The title is read in a narrow sidebar, so the front of it must
@@ -59,19 +62,46 @@ Title shape: `<label> [%] <topic>`, for example
    - `a` Refresh the marker at the end of every turn in every session
    - `s` Refresh it only when the session is renamed
 
-   Save the answer to memory under that name and never ask again.
+   Save the answer to memory under that name and never ask again. On
+   `a`, turn on the Stop hook (next section).
 
 ## Refreshing the marker between renames
 
-When the saved choice is "every turn": at the end of each turn, call
-`get_session` and compare `used_tokens` with 100,000. Only if that
-flips whether the title should carry `%`, re-title with the same label
-and topic, adding or removing the marker. Do not rewrite the topic and
-do not announce the change.
+When the saved choice is "every turn", the Stop hook in
+`scripts/title-marker.py` does the check, so it does not depend on
+remembering to. Turn it on by writing `~/.claude/title-marker.json`:
+
+```json
+{"enabled": true, "threshold": 200000}
+```
+
+Installed as the `creative` plugin, the hook is already registered and
+does nothing until that file exists. Installed as a bare skill, also
+register it in `~/.claude/settings.json`, using the script's absolute
+path:
+
+```json
+{"hooks": {"Stop": [{"hooks": [{"type": "command",
+  "command": "python3 ~/.claude/skills/rename-session/scripts/title-marker.py",
+  "timeout": 10}]}]}}
+```
+
+After each turn the hook reads the context size from the transcript.
+When the marker should flip, or on the first turn of a transcript
+(including after `/clear`), it holds the turn once and asks Claude to
+check the title. When that happens: call `get_session`; if the title
+already matches, do nothing; otherwise re-title with the same label
+and topic, adding or removing only the `%`. Do not rewrite the topic
+and do not announce the change. A hook cannot set the title itself,
+so each flip costs one short extra step.
+
+Without the hook, at the end of each turn call `get_session` and
+compare `used_tokens` with the threshold, and re-title the same way
+when the marker should flip.
 
 ## Example
 
-Old: `007 notes_2`, 140,000 tokens used
+Old: `007 notes_2`, 240,000 tokens used
 New: `007 % dash: insights, voice, anlyt, models`
 
 ## If the tools are missing

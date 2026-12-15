@@ -48,8 +48,12 @@ conversation is working on, so a sidebar of sessions stays readable:
   default; ask for a prefix if you want one.
 - Writes a short topic: the product first, then 2 to 5 one-word
   workstreams, most urgent first (`007 dash: insights, voice, models`).
-- Adds a `%` after the label once the context passes 100,000 tokens, as a
+- Adds a `%` after the label once the context passes 200,000 tokens, as a
   cue that the session is due for compaction.
+- Optional Stop hook keeps the `%` current after every turn, including
+  removing it after `/clear`. Off until you create
+  `~/.claude/title-marker.json` with `{"enabled": true}`; the skill
+  offers to do this on first run.
 
 Needs a Claude Code Remote session (it uses the session title tools).
 Anywhere else it says so and changes nothing.

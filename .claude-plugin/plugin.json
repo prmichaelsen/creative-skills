@@ -1,7 +1,7 @@
 {
   "name": "creative",
-  "description": "Creative and technical ideation skills. brainstorm: 5x5 + bonus structured brainstorm on any topic. clarify: three-stage loop (Ask / Address / Record) to narrow options and document decisions. rename-session: retitle a Claude Code Remote session after what it is working on.",
-  "version": "1.2.0",
+  "description": "Creative and technical ideation skills. brainstorm: 5x5 + bonus structured brainstorm on any topic. clarify: three-stage loop (Ask / Address / Record) to narrow options and document decisions. rename-session: retitle a Claude Code Remote session after what it is working on, with an opt-in Stop hook that keeps its context marker current.",
+  "version": "1.3.0",
   "author": {
     "name": "Patrick Michaelsen",
     "url": "https://github.com/prmichaelsen"
