@@ -1,9 +1,9 @@
 # creative-skills
 
-A Claude Code plugin (and open agent skill) for structured brainstorming.
-Works on any problem where settling too early is the risk: naming,
-architecture, debugging, test strategies, talk openers, game mechanics, and
-more.
+A Claude Code plugin (and open agent skill) for structured brainstorming and
+UI mock generation. Works on creative and technical problems where settling
+too early is the risk: naming, architecture, debugging, test strategies, talk
+openers, game mechanics, and UI design exploration.
 
 ## Skills
 
@@ -58,14 +58,36 @@ conversation is working on, so a sidebar of sessions stays readable:
 Needs a Claude Code Remote session (it uses the session title tools).
 Anywhere else it says so and changes nothing.
 
+### variations
+
+Given one UI idea (a screen, flow, or widget), generates **N interactive
+HTML mocks** (default 5) in a gallery with desktop (1280x800) and mobile
+(390x844) frames:
+
+- Each mock explores a different **variation axis** — navigation model,
+  density, metaphor, input mode, layout rhythm — so no two are
+  near-duplicates
+- All mocks appear in the **`<mock-gallery>`** web component: side-by-side
+  frames, a floating picker button, and full-screen mode with a navigation
+  tab
+- Output is `mocks/variations-<slug>/index.html` — open in any browser,
+  no server required
+- Runtime-aware: React + Vite (singlefile) when Node is available; vanilla
+  HTML otherwise
+- Use for early divergent exploration before the design is settled; use
+  `restyle` or `reframe` (coming soon) for single-axis variance on a
+  settled design
+
 ### Suggested flow
 
 ```
 brainstorm <topic>   →   clarify the top three candidates
+                     →   variations <winner>
 ```
 
 Brainstorm generates 30 ideas across 5 angles; clarify narrows them to a
-decision.
+decision; variations builds interactive explorations of the leading
+candidate.
 
 ## Example output (excerpt)
 
@@ -129,8 +151,9 @@ claude plugin marketplace add prmichaelsen/creative-skills
 claude plugin install creative@creative-skills
 ```
 
-The skills run as `/creative:brainstorm`, `/creative:clarify` and
-`/creative:rename-session` in Claude Code sessions.
+The skills run as `/creative:brainstorm`, `/creative:clarify`,
+`/creative:rename-session`, and `/creative:variations` in Claude Code
+sessions.
 
 Or from an open Claude Code session:
 
@@ -197,6 +220,22 @@ clarify <topic or source>
 clarify the top three names from this brainstorm
 clarify the requirements for this feature before we build it
 clarify this draft spec
+```
+
+### variations
+
+```
+variations <idea>
+```
+
+**Examples:**
+
+```
+variations habit tracker daily check-in screen
+variations pricing card widget
+variations onboarding flow for a task manager
+variations mobile navigation pattern
+variations a date picker with range selection
 ```
 
 ### rename-session
