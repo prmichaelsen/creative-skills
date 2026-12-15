@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Variations: Water intake counter (vanilla path)</title>
+  <link rel="stylesheet" href="../../resources/mock-gallery.css">
+  <style>body { margin: 0; background: #0a0a0a; }</style>
+</head>
+<body>
+<!-- Vanilla path: no build step. Each variation is a <template data-label>;
+     its own <style> and <script> are written as-is, nothing escaped. -->
+<mock-gallery>
+
+<template data-label="Big tap target">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0f1b2d;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:18px;font-weight:600;color:#9bb7d9}
+#count{font-size:72px;font-weight:700}
+#add{width:160px;height:160px;border-radius:50%;border:none;background:#2f80ed;color:#fff;font-size:20px;font-weight:600;cursor:pointer}
+.goal{font-size:16px;color:#9bb7d9}
+</style>
+<h1>Water today</h1>
+<div id="count">0</div>
+<button id="add">Add glass</button>
+<div class="goal">Goal: 8 glasses</div>
+<script>
+var n=0;
+document.getElementById('add').onclick=function(){n++;document.getElementById('count').textContent=n;};
+</script>
+</template>
+
+<template data-label="Glass row">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff;color:#111;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:16px;color:#666;margin-bottom:20px}
+#row{display:flex;flex-wrap:wrap;gap:10px}
+.glass{width:56px;height:72px;border:2px solid #2f80ed;border-radius:6px 6px 14px 14px;background:#fff;cursor:pointer;padding:0}
+.glass.full{background:#2f80ed}
+</style>
+<h1>Water today</h1>
+<div class="sub" id="sub">0 of 8 glasses</div>
+<div id="row"></div>
+<script>
+var row=document.getElementById('row'),sub=document.getElementById('sub');
+for(var i=0;i<8;i++){(function(){
+  var b=document.createElement('button');b.className='glass';b.setAttribute('aria-label','Glass');
+  b.onclick=function(){b.classList.toggle('full');sub.textContent=document.querySelectorAll('.glass.full').length+' of 8 glasses';};
+  row.appendChild(b);
+})();}
+</script>
+</template>
+
+</mock-gallery>
+<script src="../../resources/mock-gallery.js"></script>
+</body>
+</html>

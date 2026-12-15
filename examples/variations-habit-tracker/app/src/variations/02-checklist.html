@@ -1,0 +1,55 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;color:#111;min-height:100vh}
+.header{padding:24px 20px 16px;background:#fff;border-bottom:1px solid #eee}
+.header h1{font-size:22px;font-weight:700}
+.header .sub{font-size:13px;color:#999;margin-top:3px}
+.progress-bar{height:4px;background:#eee;margin:0 20px;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:#111;border-radius:2px;transition:width .3s}
+.list{padding:8px 0}
+.item{display:flex;align-items:center;gap:14px;padding:14px 20px;background:#fff;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .1s;min-height:64px}
+.item:active{background:#f8f8f8}
+.item.done .label{text-decoration:line-through;color:#bbb}
+.checkbox{width:24px;height:24px;min-width:24px;border-radius:6px;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.item.done .checkbox{background:#111;border-color:#111}
+.checkbox svg{width:14px;height:14px;opacity:0;transition:opacity .15s}
+.item.done .checkbox svg{opacity:1}
+.label{font-size:16px;font-weight:500;flex:1}
+.streak{font-size:12px;color:#bbb;margin-left:auto;white-space:nowrap}
+.item.done .streak{color:#ccc}
+.section-label{font-size:11px;font-weight:600;color:#bbb;letter-spacing:.08em;text-transform:uppercase;padding:16px 20px 6px}
+</style>
+<div class="header">
+  <h1>Daily Check-in</h1>
+  <div class="sub" id="sub">0 of 6 done</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="bar" style="width:0%"></div></div>
+<div class="list" id="list"></div>
+<script>
+const habits=[
+  {name:"Meditate",streak:"14d",done:true},
+  {name:"Journal",streak:"21d",done:true},
+  {name:"Read",streak:"7d",done:false},
+  {name:"Exercise",streak:"3d",done:false},
+  {name:"Walk 8k steps",streak:"5d",done:false},
+  {name:"No sugar",streak:"2d",done:false}
+];
+function render(){
+  const done=habits.filter(h=>h.done).length;
+  document.getElementById('bar').style.width=(done/habits.length*100)+'%';
+  document.getElementById('sub').textContent=done+' of '+habits.length+' done';
+  document.getElementById('list').innerHTML=habits.map((h,i)=>
+    `<div class="item${h.done?' done':''}" onclick="toggle(${i})">
+      <div class="checkbox">
+        <svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2,7 5,10 12,3"/>
+        </svg>
+      </div>
+      <span class="label">${h.name}</span>
+      <span class="streak">${h.streak} streak</span>
+    </div>`
+  ).join('');
+}
+function toggle(i){habits[i].done=!habits[i].done;render();}
+render();
+</script>

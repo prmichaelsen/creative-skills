@@ -114,29 +114,38 @@ Check whether Node and npm are available:
 node -v && npm -v
 ```
 
-**Node available → React + Vite (singlefile):**
+**Node available → React + Vite (singlefile). This is the default; use it
+whenever `node -v` succeeds.**
 Build a React + Vite project using `vite-plugin-singlefile` to produce one
 self-contained `index.html`. Import `mock-gallery.js` and `mock-gallery.css`
-at the entry point. Each variation is a React component whose rendered HTML
-is injected into a `<script type="text/x-variation" data-label="...">` slot
-before the final bundle is written. The bundle must be one self-contained
-file; verify with `npm run build`.
+at the entry point. Each variation is an HTML fragment file
+(`src/variations/NN-name.html`, with its own `<style>` and `<script>`)
+imported with `?raw` and injected into a
+`<template data-label="...">` through `dangerouslySetInnerHTML`. Render
+`<mock-gallery>` once. Run `npm run build`, then copy `dist/index.html` to
+`mocks/variations-<slug>/index.html`. The bundle must be one self-contained
+file. See `resources/MOCK-GALLERY.md` (React / Vite output) for the exact
+entry file and the two React rules. A complete project is in
+`examples/variations-habit-tracker/app/`.
 
 **Node not available → Vanilla HTML:**
 Write a single vanilla JS `index.html`. Provide `mock-gallery.js` and
 `mock-gallery.css` as separate files in the output directory, or inline both
 directly into `index.html` for a true single-file output with no external
-dependencies. Each `<script type="text/x-variation">` block holds the
-complete standalone HTML for that variation.
+dependencies. Each `<template data-label="...">` holds one variation:
+`<style>`, markup, and `<script>` written as-is. A working example is in
+`examples/variations-vanilla-minimal/`.
 
 Both paths produce the same `index.html` output format. The gallery
 component works identically either way.
 
 #### 4b. Build Each Variation
 
-Each variation is a **self-contained HTML document** — complete DOCTYPE,
-`<head>`, `<style>`, and `<body>` — rendered inside a sandboxed `srcdoc`
-iframe at both frame sizes.
+Each variation is a **self-contained HTML fragment** (`<style>`, markup,
+`<script>`) rendered inside a sandboxed `srcdoc` iframe at both frame sizes.
+The component supplies the document shell (doctype, charset, viewport meta),
+so leave out `<html>`, `<head>`, and `<body>`; styles that would sit on
+`<body>` go in a `body { }` rule.
 
 Requirements for every variation:
 - Mocks only the UI named: no notes, explanation panels, or narrative
@@ -144,7 +153,6 @@ Requirements for every variation:
 - Form controls 16px or larger (no `font-size` below 16px)
 - Icons are SVG or Lucide — never emoji or unicode symbols as icons
 - Tap targets on mobile are at least 44x44px
-- Include `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
 - No external fetches, no `localStorage`, no cross-frame communication
 - Assets (icons, images) must be inlined as SVG or data URIs
 
@@ -152,7 +160,8 @@ Requirements for every variation:
 
 **If the repo is checked out locally:**
 Copy `resources/mock-gallery.js` and `resources/mock-gallery.css` into the
-output directory. Do not edit these files.
+output directory. Do not edit these files. Run `resources/check-render.js`
+from where it is (step 4f); it is not part of the output.
 
 **If the repo is not available locally:**
 Fetch from the pinned commit:
@@ -160,6 +169,7 @@ Fetch from the pinned commit:
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/mock-gallery.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/50a2c19/resources/check-render.js
 ```
 
 These URLs are pinned to commit `50a2c19`. When a tagged release ships,
@@ -188,9 +198,9 @@ for a true zero-dependency single file.
 <body>
 <mock-gallery>
 
-<script type="text/x-variation" data-label="[Axis label]">
-<!-- Complete standalone HTML document for this variation -->
-</script>
+<template data-label="[Axis label]">
+<!-- This variation: <style>, markup, <script>. Nothing is escaped. -->
+</template>
 
 <!-- ... more variations ... -->
 
@@ -200,9 +210,13 @@ for a true zero-dependency single file.
 </html>
 ```
 
-Each `<script type="text/x-variation" data-label="...">` block holds a
-complete standalone HTML document. The `data-label` names the axis (shown in
-the gallery row header and navigation panel; never on the mock itself).
+Each `<template data-label="...">` holds one variation. Never wrap a
+variation in `<script type="text/x-variation">`: the first `</script>`
+inside the variation ends that wrapper, the variation's own script is cut
+off and never runs, and the mock renders as an empty shell. A template's
+content is inert, so any HTML (including scripts) is safe. The `data-label`
+names the axis (shown in the gallery row header and navigation panel; never
+on the mock itself).
 
 #### 4e. Widget Mocks
 
@@ -211,6 +225,24 @@ variation's HTML. The host page has a fake header, blank text placeholder
 blocks, and a container that positions the widget naturally. Inline the host
 styles — do not link to `widget-host.html` at runtime. See
 `resources/MOCK-GALLERY.md §3` for the structure.
+
+#### 4f. Verify Every Variation Renders
+
+Before reporting, prove each variation shows its own content:
+
+```bash
+npm i -D playwright && npx playwright install chromium   # once
+node resources/check-render.js mocks/variations-<slug>/index.html
+```
+
+`check-render.js` opens the gallery at 390x844 and 1280x800 and fails on a
+page error, an empty or truncated frame, or the retired script wrapper.
+Then screenshot each variation at both sizes and look at every image: each
+must show its real content (rings drawn, rows listed, cards present), not
+just a header. Fix and rebuild until all of them do. If Playwright cannot
+be installed, say so in the report and still open each variation in a
+browser. The check cannot judge whether a mock is good, only that it is
+not empty.
 
 ### 5. Write the Output
 
@@ -247,7 +279,11 @@ After running this skill, verify:
 - [ ] Screen/widget distinction was made
 - [ ] Each variation has a named axis label
 - [ ] No two axes from the same dimension of variation
-- [ ] Every variation is a complete, self-contained HTML document
+- [ ] Every variation is a self-contained fragment in a
+  `<template data-label>` (no `x-variation` script wrapper)
+- [ ] `check-render.js` passes at 390x844 and 1280x800
+- [ ] Every variation screenshot was viewed and shows real content
+- [ ] Runtime matched the machine: React + Vite when Node is available
 - [ ] Form controls are 16px or larger
 - [ ] No emoji or unicode symbols used as icons
 - [ ] All mobile tap targets are at least 44x44px
@@ -296,8 +332,13 @@ a sample idea, including the variation axis table and the full output.
 
 **Problem**: Gallery is blank / frames do not load.
 - **Solution**: Verify `mock-gallery.js` and `mock-gallery.css` are in the
-  same directory as `index.html`. Verify each variation block contains a
-  complete HTML document (DOCTYPE, html, head, body).
+  same directory as `index.html`.
+
+**Problem**: A frame shows only a header or is empty.
+- **Solution**: Run `check-render.js`. Confirm each variation is in a
+  `<template data-label>`, not a `<script type="text/x-variation">`. In
+  React, confirm the template uses `dangerouslySetInnerHTML` (JSX children
+  of a `<template>` are not its content).
 
 **Problem**: Mobile frame overflows.
 - **Solution**: Add `<meta name="viewport" content="width=device-width,

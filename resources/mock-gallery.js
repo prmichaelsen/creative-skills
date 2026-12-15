@@ -14,13 +14,35 @@ class MockGallery extends HTMLElement {
   }
 
   connectedCallback() {
-    // Cache variation content before any DOM manipulation clears the children.
-    this._vars = Array.from(
-      this.querySelectorAll('script[type="text/x-variation"]')
-    ).map(el => ({
-      label: el.dataset.label || '',
-      src: el.textContent.trim()
-    }));
+    // If the parser is still filling this element, wait: the <template>
+    // children may not exist yet (script loaded in <head> without defer).
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => this._start(), {
+        once: true
+      });
+    } else {
+      this._start();
+    }
+  }
+
+  _start() {
+    // Each variation is a <template data-label="...">. A template's content
+    // is inert and parsed on its own, so a variation may contain <script>,
+    // <style>, or any other markup without ending the block early (a
+    // <script> wrapper is cut at the first </script> inside it).
+    // Cache variation content before any DOM manipulation clears the
+    // children. innerHTML round-trips scripts as written. The parser drops
+    // <html>/<head>/<body> wrapper tags inside a template but keeps their
+    // contents in order, so write each variation as a fragment (style,
+    // markup, script) and let the frame supply the document shell.
+    if (!this._vars) {
+      this._vars = Array.from(this.querySelectorAll('template')).map(el => ({
+        label: el.dataset.label || '',
+        src: '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width, ' +
+          'initial-scale=1"></head><body>' + el.innerHTML + '</body></html>'
+      }));
+    }
 
     window.addEventListener('hashchange', this._onHash);
     document.addEventListener('click', this._onDocClick, true);
@@ -30,6 +52,12 @@ class MockGallery extends HTMLElement {
   disconnectedCallback() {
     window.removeEventListener('hashchange', this._onHash);
     document.removeEventListener('click', this._onDocClick, true);
+  }
+
+  // Read-only view of the parsed variations: [{ label, src }]. Used by
+  // check-render.js to compare what was authored with what rendered.
+  get variations() {
+    return (this._vars || []).map(v => ({ label: v.label, src: v.src }));
   }
 
   // Current variation number (1-based from hash), or null for gallery.

@@ -22,6 +22,8 @@ Hash routes: `#v1`, `#v2`, ... for full screen; `#` or no hash for gallery.
 - `resources/mock-gallery.css` — the styles
 - `resources/widget-host.html` — stand-in host page template for
   widget mocks
+- `resources/check-render.js` — render check: confirms every variation
+  shows its own content (see "Verify" below)
 
 ## How a skill uses it
 
@@ -57,16 +59,15 @@ output directory diverge from the others.
 
 <mock-gallery>
 
-<script type="text/x-variation" data-label="[Axis label]">
-<!-- Full HTML of the variation here. Self-contained: includes its own
-     <html>, <head>, <style>, and <body>. The label appears in the gallery
-     row header and in the navigation panel; it never appears on the mock
-     itself. -->
-</script>
+<template data-label="[Axis label]">
+  <!-- The variation: <style>, markup, and <script> tags, written as-is.
+       Nothing is escaped. The label appears in the gallery row header and
+       in the navigation panel; it never appears on the mock itself. -->
+</template>
 
-<script type="text/x-variation" data-label="[Second axis label]">
-<!-- ... -->
-</script>
+<template data-label="[Second axis label]">
+  <!-- ... -->
+</template>
 
 </mock-gallery>
 
@@ -75,9 +76,22 @@ output directory diverge from the others.
 </html>
 ```
 
-Each `<script type="text/x-variation">` block holds a complete standalone
-HTML document (its own DOCTYPE, head, and body). The component renders it
-in an `srcdoc` iframe at both frame sizes.
+Each `<template data-label="...">` holds one variation. The component
+renders it in an `srcdoc` iframe at both frame sizes and wraps it in a
+document shell (doctype, charset, viewport meta, `<body>`), so write the
+variation as a fragment: `<style>`, markup, `<script>`. `<title>`, `<meta>`,
+and the `<html>`, `<head>`, `<body>` tags are not needed; the parser drops
+the three wrapper tags inside a template, so attributes on them (such as
+`<body class="x">`) are lost. Style `body` from a `<style>` block instead.
+
+**Why `<template>`.** A template's content is parsed on its own and stays
+inert, so a variation can contain `<script>` tags with no escaping. The
+earlier `<script type="text/x-variation">` wrapper ended at the first
+`</script>` inside the variation: the HTML parser cut the block there, left
+the variation's own script unterminated, and the browser never ran it. Any
+interactive mock came out as an empty shell. Do not use the script wrapper.
+The only text that cannot appear in a variation's inline script is a literal
+closing script tag, which is the same limit any HTML page has.
 
 The `data-label` attribute is the axis label shown in the gallery row
 header (`v1 — Label`) and in the navigation panel. It identifies what
@@ -92,21 +106,15 @@ the widget in a stand-in host page at the full frame size. Use
 inside the `<!-- WIDGET GOES HERE -->` comment slot.
 
 ```html
-<script type="text/x-variation" data-label="Minimal">
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<template data-label="Minimal">
 <style>
 /* host page styles from widget-host.html, then widget's own styles */
 </style>
-</head><body>
   <!-- stand-in header and body content -->
   <div class="widget-slot">
     <!-- widget markup here -->
   </div>
-</body></html>
-</script>
+</template>
 ```
 
 Inline the host page styles into each variation's HTML; do not link to the
@@ -114,17 +122,61 @@ template file at runtime.
 
 ## React / Vite output
 
-For a React + Vite build using `vite-plugin-singlefile`:
+For a React + Vite build using `vite-plugin-singlefile`, keep each
+variation as an HTML fragment file and inject it into a `<template>` with
+`dangerouslySetInnerHTML`:
 
-```js
-// main.js or entry file
+```jsx
+import { createRoot } from 'react-dom/client';
 import './mock-gallery.css';
 import './mock-gallery.js';
+
+const files = import.meta.glob('./variations/*.html', {
+  query: '?raw', import: 'default', eager: true
+});
+
+createRoot(document.getElementById('root')).render(
+  <mock-gallery>
+    {Object.keys(files).sort().map((path, i) => (
+      <template key={path} data-label={labels[i]}
+        dangerouslySetInnerHTML={{ __html: files[path] }} />
+    ))}
+  </mock-gallery>
+);
 ```
 
-Add variations via JSX or string injection before the bundle is written.
-The component is a custom element; React renders it like any other HTML
-element. Vite + singlefile will inline both files into the output HTML.
+Two rules for React:
+
+- A `<template>`'s JSX children are DOM children, not template content, so
+  `<template>{...}</template>` is empty to the component. Always use
+  `dangerouslySetInnerHTML`, which sets `template.innerHTML`.
+- The component clears and rebuilds its own children, so render
+  `<mock-gallery>` once and never re-render it. Keep state inside each
+  variation's own `<script>`, not in React.
+
+The bundler escapes the closing script tag inside the inlined JS string, so
+the single-file output keeps working. A complete project is in
+`examples/variations-habit-tracker/app/`; its built single file is
+`examples/variations-habit-tracker/index.html`.
+
+## Verify
+
+`resources/check-render.js` opens a built `index.html` with Playwright at
+390x844 and 1280x800 and checks every variation in the gallery frames and in
+full screen: no page errors, a non-trivial body, and the same scripts and
+elements as the markup the component received. It fails a page that still
+uses the retired script wrapper.
+
+```bash
+npm i -D playwright && npx playwright install chromium
+node resources/check-render.js mocks/variations-<slug>/index.html
+```
+
+It catches empty and truncated mocks. It cannot tell a wrong mock from a
+right one, so also screenshot each variation and look at it.
+`examples/mock-gallery/tests/variations-render.spec.js` is the same idea as
+a Playwright test with per-variation expected content (a selector and text
+from inside each variation).
 
 ## Axis label convention
 

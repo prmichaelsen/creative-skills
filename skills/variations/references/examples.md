@@ -3,7 +3,7 @@
 **Idea:** "habit tracker daily check-in screen"
 **Type:** Screen (full-page)
 **Count:** 5 (default)
-**Runtime path used:** Vanilla HTML
+**Runtime path used:** React + Vite (singlefile); Node was available
 **Output:** `examples/variations-habit-tracker/index.html`
 
 ---
@@ -27,35 +27,37 @@ dimension.
 ## Output
 
 ```
-examples/variations-habit-tracker/index.html
+examples/variations-habit-tracker/index.html        (built single file)
+examples/variations-habit-tracker/app/              (Vite project: src/variations/*.html)
 ```
 
-Open in a browser. No server required.
+Open `index.html` in a browser. No server required. The gallery files are
+bundled into it. Rebuild with `cd app && npm install && npm run build`, then
+copy `app/dist/index.html` over `index.html`.
 
-```
-examples/variations-habit-tracker/mock-gallery.js    (copied from resources/)
-examples/variations-habit-tracker/mock-gallery.css   (copied from resources/)
-```
+A no-build example of the same format is
+`examples/variations-vanilla-minimal/index.html`.
 
 ---
 
-## Screenshots
+## Verification
 
-Taken at two breakpoints using `playwright`:
-
-- **Desktop** (1280x800): `screenshots/desktop.png`
-- **Mobile** (390x844): `screenshots/mobile.png`
+- `node resources/check-render.js examples/variations-habit-tracker/index.html`
+  passes at 390x844 and 1280x800 for all five variations.
+- Screenshots (viewed one by one before committing), in `screenshots/`:
+  `gallery-phone.png`, `gallery-desktop.png`, and `phone-v1.png` to
+  `phone-v5.png` and `desktop-v1.png` to `desktop-v5.png` (full-screen
+  view of each variation).
 
 ---
 
 ## Notes
 
-- Node and npm were available on the build machine. Vanilla was chosen
-  for the example because it needs no build step and is simpler to
-  inspect. For production use the Vite path, which produces a true
-  zero-dependency single file.
-- Gallery files were copied from `resources/` (repo checked out locally).
-  When the repo is not locally available, pin to commit `50a2c19` using
-  the raw GitHub URL documented in `SKILL.md §4c`.
+- Node and npm were available, so the React + Vite path ran. Each
+  variation is an HTML fragment file imported with `?raw` and injected into
+  a `<template data-label>` with `dangerouslySetInnerHTML`; each has its own
+  `<script>` for the tap interactions.
+- When the repo is not locally available, fetch the gallery files from the
+  pinned commit documented in `SKILL.md §4c`.
 - The axis labels appear in the gallery row headers and in the navigation
   panel. They do not appear anywhere inside the mocks themselves.

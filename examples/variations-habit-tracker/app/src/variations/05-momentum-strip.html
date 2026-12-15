@@ -1,0 +1,76 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;min-height:100vh}
+.header{padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:18px;font-weight:600}
+.header .date{font-size:12px;color:#555}
+.habit-block{margin:0 0 2px;background:#161616}
+.habit-top{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;cursor:pointer}
+.habit-top:active{background:#1c1c1c}
+.h-check{width:28px;height:28px;min-width:28px;border-radius:8px;border:1.5px solid #2a2a2a;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.done .h-check{background:#4ade80;border-color:#4ade80}
+.h-check svg{width:14px;height:14px;opacity:0}
+.done .h-check svg{opacity:1}
+.h-info{flex:1}
+.h-name{font-size:15px;font-weight:500;color:#e0e0e0}
+.done .h-name{color:#4ade80}
+.h-sub{font-size:11px;color:#555;margin-top:1px}
+.strip-wrap{overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.strip-wrap::-webkit-scrollbar{display:none}
+.strip{display:flex;gap:4px;min-width:max-content}
+.day-cell{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:28px}
+.day-label{font-size:10px;color:#444;letter-spacing:.02em}
+.day-label.today{color:#888}
+.day-dot{width:24px;height:24px;border-radius:6px;background:#1e1e1e;transition:background .15s}
+.day-dot.done-past{background:#1a3a1a}
+.day-dot.done-today{background:#4ade80}
+.day-dot.today-empty{background:#2a2a2a;border:1.5px solid #4ade80}
+.summary{padding:16px;border-top:1px solid #1a1a1a;display:flex;justify-content:space-around}
+.stat{text-align:center}
+.stat-num{font-size:22px;font-weight:700;color:#4ade80}
+.stat-label{font-size:11px;color:#555;margin-top:2px}
+</style>
+<div class="header"><h1>Habits</h1><span class="date">Dec 15, Mon</span></div>
+<div id="blocks"></div>
+<div class="summary">
+  <div class="stat"><div class="stat-num" id="done-cnt">0</div><div class="stat-label">Today</div></div>
+  <div class="stat"><div class="stat-num" id="streak-avg">12</div><div class="stat-label">Avg streak</div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Habits</div></div>
+</div>
+<script>
+const days=['S','M','T','W','T','F','S','S','M','T','W','T','F','T'];
+const labels=days.map((d,i)=>i<13?d:'Today');
+const habits=[
+  {name:"Meditate",streak:"14d",done:true,hist:[1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {name:"Journal",streak:"21d",done:true,hist:[1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {name:"Read",streak:"7d",done:false,hist:[1,0,1,1,1,1,0,1,1,1,1,1,1]},
+  {name:"Exercise",streak:"3d",done:false,hist:[0,1,0,1,1,0,0,0,1,0,1,1,1]},
+  {name:"Walk 8k steps",streak:"5d",done:false,hist:[1,1,0,1,0,0,0,1,1,0,1,1,1]},
+  {name:"No sugar",streak:"2d",done:false,hist:[1,1,0,0,1,0,0,0,0,1,0,1,1]}
+];
+function render(){
+  document.getElementById('done-cnt').textContent=habits.filter(h=>h.done).length;
+  document.getElementById('blocks').innerHTML=habits.map((h,i)=>{
+    const strip=labels.map((lbl,j)=>{
+      const isToday=j===labels.length-1;
+      const val=isToday?h.done:h.hist[j];
+      let cls='day-dot';
+      if(isToday) cls+=h.done?' done-today':' today-empty';
+      else if(val) cls+=' done-past';
+      return`<div class="day-cell"><div class="day-label${isToday?' today':''}">${lbl}</div><div class="${cls}"></div></div>`;
+    }).join('');
+    return`<div class="habit-block${h.done?' done':''}">
+      <div class="habit-top" onclick="toggle(${i})">
+        <div class="h-check"><svg viewBox="0 0 14 14" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,7 5,10 12,3"/></svg></div>
+        <div class="h-info">
+          <div class="h-name">${h.name}</div>
+          <div class="h-sub">${h.streak} streak</div>
+        </div>
+      </div>
+      <div class="strip-wrap"><div class="strip">${strip}</div></div>
+    </div>`;
+  }).join('');
+}
+function toggle(i){habits[i].done=!habits[i].done;render();}
+render();
+</script>

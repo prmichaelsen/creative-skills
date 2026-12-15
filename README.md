@@ -267,11 +267,14 @@ tucked 60% past the right edge that slides out a navigation panel
 `#v2`, ... for full screen; `#` for gallery.
 
 **How a skill uses it:** see `resources/MOCK-GALLERY.md` for the full
-reference including HTML structure, the `<script type="text/x-variation">`
-slot API, widget-mock usage, and React/Vite output instructions.
+reference including HTML structure, the `<template data-label>`
+variation API, widget-mock usage, and React/Vite output instructions.
 
-**Example:** `examples/mock-gallery/index.html` — three variations with
-Playwright tests at 390 px and 1280 px.
+**Examples:** `examples/mock-gallery/index.html` (three variations, Playwright
+tests at 390 px and 1280 px, including a per-variation render test),
+`examples/variations-habit-tracker/` (React + Vite singlefile build) and
+`examples/variations-vanilla-minimal/` (no build). `resources/check-render.js`
+checks that every variation in a built gallery renders its own content.
 
 ---
 
