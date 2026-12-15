@@ -39,6 +39,21 @@ vague requirements into documented decisions:
 3. **Record**: compiles all answers into a decision list and writes them
    where the project keeps design notes
 
+### rename-session
+
+Retitles the current **Claude Code Remote** session after what the
+conversation is working on, so a sidebar of sessions stays readable:
+
+- Keeps the session's number label (`007`). Labels are bare numbers by
+  default; ask for a prefix if you want one.
+- Writes a short topic: the product first, then 2 to 5 one-word
+  workstreams, most urgent first (`007 dash: insights, voice, models`).
+- Adds a `%` after the label once the context passes 100,000 tokens, as a
+  cue that the session is due for compaction.
+
+Needs a Claude Code Remote session (it uses the session title tools).
+Anywhere else it says so and changes nothing.
+
 ### Suggested flow
 
 ```
@@ -110,8 +125,8 @@ claude plugin marketplace add prmichaelsen/creative-skills
 claude plugin install creative@creative-skills
 ```
 
-The skills run as `/creative:brainstorm` and `/creative:clarify` in Claude
-Code sessions.
+The skills run as `/creative:brainstorm`, `/creative:clarify` and
+`/creative:rename-session` in Claude Code sessions.
 
 Or from an open Claude Code session:
 
@@ -178,6 +193,13 @@ clarify <topic or source>
 clarify the top three names from this brainstorm
 clarify the requirements for this feature before we build it
 clarify this draft spec
+```
+
+### rename-session
+
+```
+rename-session
+rename-session call it 012
 ```
 
 ## Why "creative-skills"?

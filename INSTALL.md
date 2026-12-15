@@ -5,17 +5,20 @@ follow the steps below to install or use the skills in this repo.
 
 ## Skills
 
-This repo contains two skills:
+This repo contains three skills:
 
 - **brainstorm** — 5x5 + bonus structured brainstorm on any topic
 - **clarify** — three-stage Ask / Address / Record loop to narrow options
   and document decisions
+- **rename-session** — retitle a Claude Code Remote session after what it
+  is working on (Claude Code Remote only)
 
 ## Skill files
 
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/brainstorm/SKILL.md
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/clarify/SKILL.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/rename-session/SKILL.md
 ```
 
 ## Option A: Use without installing
@@ -54,6 +57,11 @@ project), save the skill files there:
    `~/.claude/skills/clarify/references/comment-blocks.md`
    `~/.claude/skills/clarify/references/examples.md`
 
+**rename-session**
+1. Create `~/.claude/skills/rename-session/`
+2. Fetch and save SKILL.md into it:
+   `~/.claude/skills/rename-session/SKILL.md`
+
 Skills will be available after running `/reload-plugins` in an open session.
 
 ## Option C: Install to an ACP project's commands folder
@@ -63,6 +71,7 @@ If the user's project follows the ACP convention, save the skill files to:
 ```
 agent/commands/brainstorm.md
 agent/commands/clarify.md
+agent/commands/rename-session.md
 ```
 
 Then invoke with `@brainstorm <topic>` or `@clarify <source>` in that
