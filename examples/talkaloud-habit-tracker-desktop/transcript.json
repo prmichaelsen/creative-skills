@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "mock": "examples/variations-habit-tracker/index.html",
+    "variation": "Swipe cards",
+    "size": "desktop",
+    "goal": "Mark today's reading habit done and see your streak.",
+    "model": "sonnet",
+    "date": "2026-12-16",
+    "testerCostUsd": 0.75,
+    "scales": [
+      "frustration",
+      "discoverability",
+      "intuition",
+      "learnability",
+      "power_user_scaling",
+      "visual_appeal",
+      "delight"
+    ]
+  },
+  "runs": [
+    {
+      "id": "r1",
+      "outcome": "done",
+      "steps": [
+        {
+          "n": 1,
+          "screen": "screens/r1-01.png",
+          "see": "A Check-in screen showing 'Meditate' with a 14d streak, Skip and Done buttons, and a step counter reading 1 / 6. A back arrow is greyed out and a forward arrow is at the bottom right.",
+          "think": "This is the Meditate habit, not reading. I don't want to mark it. The counter says 1 of 6, so I'll use the forward arrow to look for the reading habit.",
+          "apparent": "There are 6 habits to step through, and the forward arrow moves to the next one.",
+          "inferred": "Reading is probably one of the other 5 cards.",
+          "feeling": "unsure",
+          "action": {
+            "type": "tap",
+            "target": "next arrow",
+            "at": [
+              0.957,
+              0.929
+            ]
+          },
+          "hit": "button \"Next habit\"",
+          "snapped": 0,
+          "changed": true,
+          "result": "The screen changed."
+        },
+        {
+          "n": 2,
+          "screen": "screens/r1-02.png",
+          "see": "Now on 2 / 6: Journal with a 21d streak. Both Skip and Done are filled bright green, and the title is green. That makes it unclear whether this one is already answered.",
+          "think": "This isn't reading, so I'll leave it alone and keep stepping forward to find the reading habit.",
+          "apparent": "The habit is Journal, not reading. The forward arrow is still at bottom right.",
+          "inferred": "The green may mean Journal was already handled today, but I can't tell for sure.",
+          "feeling": "unsure",
+          "action": {
+            "type": "tap",
+            "target": "next arrow",
+            "at": [
+              0.957,
+              0.929
+            ]
+          },
+          "hit": "button \"Next habit\"",
+          "snapped": 0,
+          "changed": true,
+          "result": "The screen changed."
+        },
+        {
+          "n": 3,
+          "screen": "screens/r1-03.png",
+          "see": "Screen 3 of 6 shows 'Read' with a 7d streak. Skip and Done are both dim, so it looks unanswered. The icon is a person, which is an odd match for reading.",
+          "think": "This is the reading habit, so I'll tap Done, the green check, to mark it for today.",
+          "apparent": "The label says Read, and there is a Done button under it.",
+          "inferred": "Tapping Done will log today and may raise the streak.",
+          "feeling": "easy",
+          "action": {
+            "type": "tap",
+            "target": "Done check button",
+            "at": [
+              0.537,
+              0.6
+            ]
+          },
+          "hit": "button \"Done\"",
+          "snapped": 0,
+          "changed": true,
+          "result": "The screen changed."
+        },
+        {
+          "n": 4,
+          "screen": "screens/r1-04.png",
+          "see": "After I tapped Done, the app jumped to 4 / 6, Exercise (3d streak). The third progress dot, which stands for Read, is now green. The app didn't show Read's new streak.",
+          "think": "I want to see the streak for Read, which I just marked. I'll tap the back arrow to return to it.",
+          "apparent": "The Read dot turned green, so it probably counted as done. The streak number wasn't shown on the screen that followed.",
+          "inferred": "Going back should show Read with an updated streak.",
+          "feeling": "unsure",
+          "action": {
+            "type": "tap",
+            "target": "back arrow",
+            "at": [
+              0.041,
+              0.929
+            ]
+          },
+          "hit": "button \"Previous habit\"",
+          "snapped": 0,
+          "changed": true,
+          "result": "The screen changed."
+        },
+        {
+          "n": 5,
+          "screen": "screens/r1-05.png",
+          "see": "Back on Read (3 / 6). The title, both round buttons and the progress dot are now green. The streak still says 7d.",
+          "think": "Green looks like it marks Read as handled today, and the streak is on screen at 7d. Both buttons are green, though, so I can't tell Done from Skip. The streak didn't go up to 8, so I'm not sure it counted. I'll stop here, since I can see the streak and I don't see another place to look.",
+          "apparent": "Read is shown in green and its streak reads 7d.",
+          "inferred": "Green probably means the habit was checked off today.",
+          "feeling": "unsure",
+          "action": {
+            "type": "done",
+            "evidence": "Read is turned green after tapping Done and shows '7d streak', though the count didn't change and Skip is also green, so it's ambiguous."
+          }
+        }
+      ],
+      "verified": "partial",
+      "verifiedNote": "Read shows green with its streak visible (7d), but the streak did not go up, so the last screen does not show the check-in counted as today.",
+      "actions": 4
+    }
+  ],
+  "report": {
+    "scores": {
+      "frustration": {
+        "score": 3,
+        "step": "1.5",
+        "evidence": "apparent",
+        "why": "I marked Read done quickly, but the streak stayed at 7d and Skip turned green too. I never got clear proof that it counted."
+      },
+      "discoverability": {
+        "score": 3,
+        "step": "1.1",
+        "evidence": "apparent",
+        "why": "The app opens on Meditate, so I had to step through cards with the arrow to reach Read. There was no list or overview, and the 1 / 6 counter was the only hint."
+      },
+      "intuition": {
+        "score": 2,
+        "step": "1.5",
+        "evidence": "apparent",
+        "why": "Done and Skip both turned green after I tapped Done. The Read habit has a person icon and Exercise has a warning triangle, which don't match their names."
+      },
+      "learnability": {
+        "score": 3,
+        "step": "1.3",
+        "evidence": "inferred",
+        "why": "I only did one run. Stepping with the arrows and tapping Done is easy to repeat, but I'm still not sure what the green state means."
+      },
+      "power_user_scaling": {
+        "score": 2,
+        "step": "1.1",
+        "evidence": "inferred",
+        "why": "One habit per screen, reached by arrows, would get slow with many habits. I saw no list, search or shortcuts."
+      },
+      "visual_appeal": {
+        "score": 4,
+        "step": "1.1",
+        "evidence": "apparent",
+        "why": "The dark, minimal layout is clean, with large type and a clear focal point. The small grey labels and streak text are low contrast."
+      },
+      "delight": {
+        "score": 2,
+        "step": "1.4",
+        "evidence": "apparent",
+        "why": "The app moved on to the next habit on its own after Done, which felt smooth. It showed no celebration or streak update."
+      }
+    },
+    "frustrations": [
+      {
+        "what": "After tapping Done, the app jumped to the next habit and the streak stayed at 7d when I went back. I couldn't confirm it counted.",
+        "step": "1.5",
+        "severity": 3,
+        "evidence": "apparent"
+      },
+      {
+        "what": "Skip and Done both look green and filled once a habit is handled, so I can't tell which one I chose.",
+        "step": "1.5",
+        "severity": 3,
+        "evidence": "apparent"
+      },
+      {
+        "what": "The icons don't match the habits: a person for Read and a warning triangle for Exercise.",
+        "step": "1.4",
+        "severity": 2,
+        "evidence": "apparent"
+      },
+      {
+        "what": "I had to step through other habits to find Read, because there was no overview.",
+        "step": "1.2",
+        "severity": 2,
+        "evidence": "apparent"
+      }
+    ],
+    "delights": [
+      {
+        "what": "The card moves on to the next habit right after Done, and the progress dots turn green as habits are handled.",
+        "step": "1.4",
+        "impact": 2,
+        "evidence": "apparent"
+      }
+    ],
+    "summary": "Marking Read was quick once I found it: tap Done and it moves on. But the app never clearly confirmed anything. The streak stayed at 7d and the Skip and Done buttons looked the same afterwards, so I finished unsure whether it counted."
+  }
+}

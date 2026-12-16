@@ -163,6 +163,31 @@ versions in the `<mock-gallery>` (desktop and mobile frames):
   finished copy per voice. Works for emails, docs and landing pages too
 - Example: [examples/revoice-plant-reminders/](examples/revoice-plant-reminders/)
 
+### talkaloud
+
+A fresh agent gets a **goal** and screenshots of a mock, tries to reach the
+goal, thinks aloud step by step, and returns a transcript and a scored
+report:
+
+- The tester is a separate session that sees only the goal and the
+  screenshots, never the source, so "discoverable" means something. It
+  says what it would tap; the skill performs that on the mock and shows it
+  the next screen ("Nothing visibly happened" when nothing did)
+- Scores 1 to 5 (5 is best): frustration, discoverability, intuition,
+  learnability, power-user scaling, visual appeal, delight. Each cites a
+  step and says whether the reason was *apparent* on a screen or
+  *inferred* from convention
+- A list of frustrations (severity 1 to 5; 5 = would give up) and a list
+  of delights (impact 1 to 5; 5 = would tell someone)
+- The goal is tried twice in the same session, so learnability comes from
+  how run 2 went compared with run 1
+- Screenshots only; the tester never drives a live page. One variation of a
+  gallery is tested per run
+- Output is `mocks/talkaloud-<slug>/report.md`, `transcript.json` and
+  `screens/`. Needs Node, Playwright and the `claude` CLI, or a subagent
+  tool
+- Example: [examples/talkaloud-habit-tracker/report.md](examples/talkaloud-habit-tracker/report.md)
+
 ### Suggested flow
 
 ```
