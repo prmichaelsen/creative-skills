@@ -81,15 +81,15 @@ is used instead of touch; the report lists the same measures.
 
 ## Fetching the scripts without the repo
 
-When the repo is not checked out, fetch the files pinned to commit `3847853`,
+When the repo is not checked out, fetch the files pinned to commit `68b466c`,
 never `main`:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/screen.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/run.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/report.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/references/tester-brief.md
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/references/scoring-prompt.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/68b466c/skills/talkaloud/scripts/screen.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/68b466c/skills/talkaloud/scripts/run.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/68b466c/skills/talkaloud/scripts/report.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/68b466c/skills/talkaloud/references/tester-brief.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/68b466c/skills/talkaloud/references/scoring-prompt.md
 ```
 
 `run.js` finds the two reference files at `../references/` from its own
