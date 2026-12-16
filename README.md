@@ -487,6 +487,11 @@ Creativity is a known gap in LLMs; they converge on obvious framings
 fast. This repo collects skills that force lateral thinking: structured
 methods that make the gap between "first idea" and "best idea" smaller.
 
+## Contributing
+
+Every pushed change to a skill, hook or resource bumps the plugin
+version and adds a changelog line. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT -- see [LICENSE](LICENSE).
