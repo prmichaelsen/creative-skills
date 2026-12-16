@@ -268,12 +268,12 @@ commit:
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/skills/revoice/scripts/check-copy.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/e16e1a6/skills/revoice/scripts/check-copy.js
 ```
 
-These are pinned to commit `df0da9e` (the gallery and `check-render.js`).
-`check-copy.js` is fetched from the revoice commit named in the repo README.
-Prefer a release tag over a commit once one exists. Never use `main`: it can
+The first three are pinned to commit `df0da9e` (the gallery and
+`check-render.js`), the last to `e16e1a6` (`check-copy.js`). Prefer a release
+tag over a commit once one exists. Never use `main`: it can
 change and would alter an existing install silently.
 
 #### 5d. Rules that hold for every voice
