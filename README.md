@@ -100,18 +100,21 @@ gallery:
 ### reframe
 
 Given one feature (in chat, as an argument, or an existing mock by URL or
-file path), builds it as **5 interaction models** in the same gallery:
-wizard, chat, canvas, list, card stack, and others where they fit.
+file path), builds it as **5 interaction models** in the same gallery.
+The models are not a fixed list: the skill runs `brainstorm` on the
+feature first, picks 5 of the 30 ideas for fit and spread, and saves the
+brainstorm with the picks marked next to the output.
 
 - The feature, its data, its goal and the visual style are identical in
   every mock; only what the user does changes. The data and style are one
   shared file injected into each mock, so they cannot drift
-- Each model is interactive enough to finish the main task: step through
-  the wizard, send a chat message, drag onto the canvas, swipe a card
+- Each model is interactive enough to finish the main task, whatever the
+  model is
 - Every model reaches the same confirmation, which the example's tests
   check by driving all five
-- Output is `mocks/reframe-<slug>/index.html`; React + Vite when Node is
-  available, vanilla HTML otherwise
+- Output is `mocks/reframe-<slug>/index.html` and `brainstorm.md`; React +
+  Vite when Node is available, vanilla HTML otherwise. The build runs
+  outside the output folder, and `check-render.js --strict` must pass
 - Use after the feature is settled; `variations` is for early exploration
   and `restyle` is for appearance only
 

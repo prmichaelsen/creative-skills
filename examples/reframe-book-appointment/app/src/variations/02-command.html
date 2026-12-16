@@ -1,0 +1,99 @@
+<!--@base-->
+<style>
+#rest { display: contents; }
+.pg { max-width: 560px; margin: 0 auto; padding: 22px 16px; height: 100vh; display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; gap: 8px; }
+.field input { flex: 1; min-width: 0; min-height: 52px; border: 2px solid var(--line); border-radius: 12px; padding: 0 14px;
+  background: var(--card); font-size: 18px; }
+.field input:focus { outline: none; border-color: var(--acc); }
+.draft { display: flex; gap: 8px; flex-wrap: wrap; }
+.dchip { min-height: 44px; border-radius: 22px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; }
+.dchip.empty { color: var(--mut); border-style: dashed; background: transparent; }
+.dchip.set { background: var(--accbg); border-color: var(--acc); color: var(--acc); font-weight: 600; }
+.res { flex: 1; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.res button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 52px; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: transparent; text-align: left; padding: 8px 14px; }
+.res button:last-child { border-bottom: 0; }
+.res button.top { background: var(--accbg); }
+.res .sub { color: var(--mut); }
+.res .none { padding: 16px 14px; color: var(--mut); }
+.bar { display: flex; align-items: center; gap: 12px; }
+.bar .grow { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+<div class="pg" id="app"></div>
+<!--@data-->
+<script>
+var text = '', done = false, built = false;
+var app = document.getElementById('app');
+function parse(str) {
+  var out = { service: null, stylist: null, slot: null }, day = null, time = null;
+  str.toLowerCase().split(/\s+/).filter(Boolean).forEach(function (w) {
+    DATA.services.forEach(function (x) {
+      if (w.length >= 3 && (x.words.concat(x.name.toLowerCase().split(' '))).some(function (v) { return v.indexOf(w) === 0; })) out.service = x.id;
+    });
+    DATA.stylists.forEach(function (x) { if (w === x.name.toLowerCase()) out.stylist = x.id; });
+    DATA.days.forEach(function (x) { if (w.length >= 3 && x.label.toLowerCase().indexOf(w) === 0) day = x.id; });
+    var m = /^(\d{1,2})(?::(\d\d))?$/.exec(w);
+    if (m) DATA.times.forEach(function (t) {
+      var h = parseInt(t, 10);
+      if ((h === +m[1] || h === +m[1] + 12) && (!m[2] || t.split(':')[1] === m[2])) time = t;
+    });
+  });
+  if (day && time) out.slot = day + '-' + time;
+  if (out.slot && out.stylist && !isOpen(out.stylist, out.slot)) out.slot = null;
+  return out;
+}
+function allSlots() {
+  var r = [];
+  DATA.days.forEach(function (d) { DATA.times.forEach(function (t) { r.push(d.id + '-' + t); }); });
+  return r;
+}
+function results(p) {
+  if (!p.service) return DATA.services.map(function (x) { return { add: x.name.toLowerCase().split(' ')[0], main: x.name, sub: x.mins + ' min, $' + x.price }; });
+  if (!p.stylist) return DATA.stylists.filter(function (x) { return !p.slot || isOpen(x.id, p.slot); })
+    .map(function (x) { return { add: x.name.toLowerCase(), main: x.name, sub: '' }; });
+  if (!p.slot) return allSlots().filter(function (sl) { return isOpen(p.stylist, sl); })
+    .map(function (sl) { return { add: 'slot', main: slotLabel(sl), sub: '', slot: sl }; });
+  return [];
+}
+function chip(k, label, val) {
+  return '<span class="dchip ' + (val ? 'set' : 'empty') + '" data-draft="' + k + '">' + (val || label) + '</span>';
+}
+function render() {
+  if (done) { built = false; app.innerHTML = bookedHTML(parse(text)); return; }
+  if (!built) {
+    app.innerHTML = '<div class="field"><input id="cmd" type="text" autocomplete="off" autocapitalize="none" placeholder="haircut ana tue 9" aria-label="Booking"></div><div id="rest"></div>';
+    built = true;
+  }
+  var inp = document.getElementById('cmd');
+  if (inp.value !== text) inp.value = text;
+  var p = parse(text), ready = p.service && p.stylist && p.slot, r = results(p);
+  document.getElementById('rest').innerHTML = '<div class="draft">' + chip('service', 'Service', p.service && byId(DATA.services, p.service).name) +
+    chip('stylist', 'Stylist', p.stylist && byId(DATA.stylists, p.stylist).name) +
+    chip('slot', 'Time', p.slot && slotLabel(p.slot)) + '</div>' +
+    '<div class="res">' + (r.length ? r.map(function (x, i) {
+      return '<button class="' + (i === 0 ? 'top' : '') + '" data-add="' + x.add + (x.slot ? '|' + x.slot : '') + '"><span class="grow">' + x.main + '</span><span class="sub">' + x.sub + '</span></button>';
+    }).join('') : '<div class="none">' + (ready ? summary(p) : 'No match') + '</div>') + '</div>' +
+    '<div class="bar"><span class="grow">' + (ready ? summary(p) : '') + '</span><button class="primary" data-book' + (ready ? '' : ' disabled') + '>Book</button></div>';
+}
+function addTerm(btn) {
+  var a = btn.dataset.add.split('|');
+  text = (text.trim() + ' ' + (a[1] ? slotLabel(a[1]).toLowerCase().replace(' at ', ' ') : a[0])).trim() + ' ';
+}
+app.addEventListener('input', function (e) { if (e.target.id === 'cmd') { text = e.target.value; render(); } });
+app.addEventListener('keydown', function (e) {
+  if (e.target.id !== 'cmd' || e.key !== 'Enter') return;
+  var p = parse(text);
+  if (p.service && p.stylist && p.slot) done = true;
+  else { var top = app.querySelector('[data-add]'); if (top) addTerm(top); }
+  render();
+});
+app.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.add) addTerm(t);
+  else if ('book' in t.dataset) done = true;
+  else if ('reset' in t.dataset) { text = ''; done = false; }
+  render();
+});
+render();
+</script>

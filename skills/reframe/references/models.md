@@ -1,5 +1,9 @@
 # Interaction models: what a fair version contains
 
+These are notes for some common models, for use after the brainstorm has
+picked one. They are not a menu: the skill chooses its models by
+brainstorming from the feature, and the picks are often not on this page.
+
 Each model below is a checklist for building it honestly. A model built
 half-way (a "chat" that is a list with bubbles) teaches nothing in the
 gallery.

@@ -14,11 +14,11 @@ const files = import.meta.glob('./variations/*.html', {
 });
 
 const labels = {
-  '01-wizard': 'Wizard',
-  '02-chat': 'Chat',
-  '03-canvas': 'Canvas',
-  '04-list': 'List',
-  '05-card-stack': 'Card stack'
+  '01-sentence': 'Sentence',
+  '02-command': 'Command line',
+  '03-seatmap': 'Seat map',
+  '04-board': 'Open-slots board',
+  '05-proposals': 'Proposals'
 };
 
 const inject = html => html

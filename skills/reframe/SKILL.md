@@ -2,11 +2,11 @@
 name: reframe
 description: >
   Given one feature (described in chat, passed as an argument, or an
-  existing mock), build it as 5 different interaction models, such as
-  wizard, chat, canvas, list and card stack, in a gallery with desktop and
-  mobile frames. The feature, data and goal stay fixed; only how the user
-  interacts changes. Use after a feature is settled and the open question is
-  how people should work with it.
+  existing mock), build it as 5 different interaction models in a gallery
+  with desktop and mobile frames. The models are chosen by brainstorming
+  first, not from a fixed list. The feature, data and goal stay fixed; only
+  how the user interacts changes. Use after a feature is settled and the
+  open question is how people should work with it.
 ---
 
 # reframe
@@ -22,14 +22,20 @@ desktop (1280x800) and mobile (390x844) frames.
 
 A feature is a task, its data and its goal: "book an appointment" with three
 services, three stylists and a few open times. The same feature can be a
-wizard, a chat, a canvas, a list or a stack of cards. Those are different
-interaction models: different answers to "what does the user do with their
-hands, in what order, and what do they see change".
+guided sequence, a conversation, a spatial board, a sentence to fill in, a
+command box. Those are different interaction models: different answers to
+"what does the user do with their hands, in what order, and what do they
+see change".
+
+Which models to build is decided by running `brainstorm` on the feature and
+picking from its 30 ideas, so the set fits this feature instead of repeating
+a menu. Names such as "wizard" or "chat" in this file are illustrations of
+the level of description, not a list to choose from.
 
 This skill builds one mock per model. In all of them the feature, the data
 and the result are identical, and so is the visual style. Only the
 interaction model varies. Each mock is interactive enough to finish the
-main task: tap through the wizard, send a chat message, drag on the canvas.
+main task.
 
 **Same data is enforced, not hoped for.** Put the feature's data and the
 confirmation view in one shared file and inject it into every mock. Put the
@@ -80,13 +86,14 @@ stop until the reply:
 **Existing mock as input.** Open it (read the file, or fetch the URL, using
 a browser tool if the page needs scripts to render). Write down the task,
 the data it shows and the goal. The existing mock is the source of the data
-and copy; do not invent new features while rebuilding it. The mock's own
-interaction model is usually one of the five; build it faithfully so the
-gallery includes the original beside its alternatives.
+and copy; do not invent new features while rebuilding it. Its own
+interaction model is one of the five, unless the caller says otherwise;
+build it faithfully so the gallery includes the original beside its
+alternatives, and brainstorm the other four.
 
 ### 2. Pin Down the Feature
 
-Before choosing models, write the fixed part as a short block and show it to
+Before brainstorming, write the fixed part as a short block and show it to
 the caller:
 
 ```
@@ -97,41 +104,58 @@ Result:   "Haircut with Ana, Tue 17 at 9:00"
 ```
 
 Everything in this block must be reachable in all five mocks. If a model
-cannot express some of it (a canvas that has no way to choose a stylist),
-the model is wrong for the feature or needs a different layout; do not drop
+cannot express some of it (a spatial board that has no way to choose a
+stylist), the model is wrong for the feature or needs a different layout; do not drop
 the data to make it fit.
 
-### 3. Choose the Models
+### 3. Brainstorm, Then Pick the Models
 
-Pick 5 (default) interaction models that suit the feature. Two models that
-share the same interaction pattern with different layouts are one model.
+The models are not a fixed menu. Decide them by brainstorming from this
+feature, then pick.
 
-| Model       | The user's hands                                        |
-|-------------|---------------------------------------------------------|
-| Wizard      | One question per step; Back and Next; a review step     |
-| Chat        | Type or tap quick replies; a log of the exchange        |
-| Canvas      | Drag items onto a spatial board; tap-to-place as backup |
-| List        | Everything on one page; pick in each section; one Book  |
-| Card stack  | One option at a time; swipe or tap to take or skip      |
-| Table/grid  | Edit in place across rows and columns                   |
-| Command     | A search or command box; results narrow as you type     |
-| Map/timeline | Choose by position on a map or time axis               |
-| Form        | Fields and a submit button, validated inline            |
+**Brainstorm.** Run the brainstorm skill on the feature with this framing:
 
-Choose models that differ in **what the user does**, not in how it looks.
-Skip a model that does not fit the feature rather than forcing it (a canvas
-for a settings page). If the caller named models, use theirs. The count
-defaults to 5; 2 to 10 is valid.
+> interaction models for <the feature>, same data and same goal
 
-Output a table before building:
+Invoke `/creative:brainstorm` when it is installed. If it is not (a
+single-skill install via `npx skills add`), do a short inline version of
+the same shape: five orthogonal categories (angles on what the user does:
+who takes the initiative, where the choice lives in space, how much is on
+screen at once, what the user decides first, the physical gesture) of five
+ideas each, plus five A -> B -> C chains where B is a leap that is not a
+direct association from the feature. That is 30 ideas. Ground the ideas in
+this feature: its data, its goal, who uses it, and on what device.
 
-| # | Model      | How the user finishes the task                          |
-|---|------------|---------------------------------------------------------|
-| 1 | Wizard     | Four steps; Next after each choice; Book on the review  |
-| 2 | Chat       | Replies to questions by tapping a chip or typing        |
-| 3 | Canvas     | Drags a service onto an open cell of a stylist x time   |
-| 4 | List       | Picks one row in each of three sections; presses Book   |
-| 5 | Card stack | Picks a service; swipes right on a time card; confirms  |
+**Pick.** From the 30 ideas, pick N (default 5; the caller can override)
+that give the best experiences with a splash of diversity:
+
+- Each pick is a model that suits this feature, not just a model that is
+  different. Skip ideas that cannot reach all of the fixed data.
+- Choose models that differ in **what the user does**, not in how it looks.
+  Two picks that share an interaction pattern with different layouts are one
+  model; replace one.
+- Spread the set: some that read, some that type, some that point, some that
+  only approve. Prefer a spread of hands over five variants of one.
+- Chain ideas (the bonus category) are allowed and welcome; one pick from
+  them is the usual way a surprise gets in.
+- The count is 2 to 10; outside that, ask. If the caller named models, use
+  theirs for those slots and brainstorm only for the rest.
+
+No model is required. Names such as wizard, chat, canvas, list or card
+stack are illustrations only; they may be picked when the brainstorm earns
+them, and are not defaults. [references/models.md](references/models.md)
+lists what a fair version of some common models contains, for use after a
+pick.
+
+**Save it.** Write `mocks/reframe-<slug>/brainstorm.md`: the 30 ideas, with
+each pick marked (`[picked: Name]` after the idea) and a short paragraph
+under the list on why these N. A caller reading it can see what the models
+were chosen from.
+
+**Show the table** before building:
+
+| # | Model | How the user finishes the task |
+|---|-------|--------------------------------|
 
 The model name is the label in the gallery switcher. It never appears on
 the mock itself.
@@ -164,25 +188,28 @@ Each model is a self-contained fragment (`<style>`, markup, `<script>`)
 shown in a sandboxed `srcdoc` iframe at both frame sizes. Leave out
 `<html>`, `<head>` and `<body>`. Requirements for every model:
 
-- **Interactive enough to finish the task.** The wizard advances, the chat
-  answers, the canvas takes a drag, the stack takes a swipe. Reaching the
+- **Interactive enough to finish the task.** Whatever the model is, a user
+  can take it from the first screen to the confirmation. Reaching the
   confirmation is the test.
 - **Same data, same result.** Choosing the same things yields the same
   confirmation sentence in every model.
 - **Only the UI named.** No notes, explanation panels, captions about the
-  model or narrative inside the mock. Real UI text (step titles, button
-  labels, chat messages the product would show) is fine.
+  model or narrative inside the mock, and no instructional captions ("tap
+  a cell to choose", "swipe to skip"): the mock does not explain itself.
+  Real UI text (titles, button labels, messages the product would show) is
+  fine. `check-render.js --strict` warns on how-to captions.
 - Form controls 16px or larger, including inputs and buttons.
 - Icons are inline SVG or Lucide, never emoji or unicode symbols.
 - Mobile tap targets at least 44x44px. Check both frames: a model that is
   fine at 1280px but cramped at 390px is a finding, so fix it.
 - Pointer-based interactions (drag, swipe) use Pointer Events so mouse and
   touch both work, set `touch-action: none` on the dragged element, and have
-  a tap alternative (tap a token, then tap a cell; Skip and Book buttons).
+  a tap alternative.
 - No external fetches, no `localStorage`, no cross-frame communication.
 
-Per-model notes are in [references/models.md](references/models.md): what
-each model must contain to be a fair version of itself, and the usual traps.
+Notes for some common models are in [references/models.md](references/models.md):
+what each must contain to be a fair version of itself, and the usual traps.
+Use them when a pick matches; they are not a list to choose from.
 
 ### 6. Choose the Runtime and Provide the Gallery
 
@@ -196,6 +223,15 @@ Check `node -v && npm -v`.
   `mocks/reframe-<slug>/index.html`. The exact entry file and the two React
   rules are in `resources/MOCK-GALLERY.md`; a complete project is
   `examples/reframe-book-appointment/app/`.
+
+  **Build outside the output folder.** Make the project in a temporary
+  directory (`mktemp -d`), not under `mocks/reframe-<slug>/`. `npm install`
+  adds tens of megabytes of `node_modules`; none of that belongs in the
+  output. If the project has to live in the output folder, delete
+  `node_modules` and the build folder (`dist`) after copying the final
+  `index.html`. The finished output folder holds `index.html`,
+  `brainstorm.md`, and the two gallery files if they are not inlined, and
+  nothing else.
 - **Node not available: vanilla.** One `index.html` with a `<template
   data-label>` per model, the shared `<style>` and `<script>` pasted into
   each, and `mock-gallery.js` and `mock-gallery.css` beside it or inlined.
@@ -206,7 +242,7 @@ from the pinned commit. Never from `main`, and do not edit them:
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 ```
 
 If the feature is a **widget**, render each model inside a plain stand-in
@@ -218,9 +254,12 @@ Do not wrap a model in `<script type="text/x-variation">`: the first inner
 
 ### 7. Verify
 
-1. `node resources/check-render.js mocks/reframe-<slug>/index.html` passes at
-   390x844 and 1280x800 (needs `npm i -D playwright && npx playwright
-   install chromium`).
+1. `node resources/check-render.js --strict mocks/reframe-<slug>/index.html`
+   passes at 390x844 and 1280x800 (needs `npm i -D playwright && npx
+   playwright install chromium`). It fails on a page error or an empty
+   frame, a tap target under 44x44px, a text control under 16px, and (with
+   `--strict`) a how-to caption. Change the mock until it passes; do not
+   skip the flag. Keep mocks free of instructional captions.
 2. Drive each model to the confirmation, in a script, and check the same
    result sentence appears in all of them. A render check cannot tell a
    model that shows a screen from one you can finish. See
@@ -235,12 +274,13 @@ If Playwright cannot be installed, say so and open every model in a browser.
 
 ```
 mocks/reframe-<slug>/index.html
+mocks/reframe-<slug>/brainstorm.md
 ```
 
 `<slug>` is a short hyphenated lowercase name for the feature (under 32
-characters). Tell the caller the path, how to open it ("open in a browser;
-no server required"), the runtime used, the fixed-feature block, and the
-model table. Do not editorialize or recommend a winner unless asked.
+characters). Tell the caller the paths, how to open the mock ("open in a
+browser; no server required"), the runtime used, the fixed-feature block,
+and the model table. Do not editorialize or recommend a winner unless asked.
 
 ---
 
@@ -248,17 +288,25 @@ model table. Do not editorialize or recommend a winner unless asked.
 
 - [ ] Feature found (or one question asked) and pinned down as
   Feature / Data / Goal / Result
+- [ ] Models were chosen by running brainstorm on the feature first (30
+  ideas), not from a fixed list; `brainstorm.md` is saved with the picks
+  marked
 - [ ] Models differ in what the user does, not in look
 - [ ] Shared `data.js` and `base.css` are injected into every model
 - [ ] Every model reaches the same confirmation sentence from the same
   choices (scripted)
 - [ ] Drag and swipe models have a tap alternative and use Pointer Events
-- [ ] Only UI named in the mocks: no notes or narrative
+- [ ] Only UI named in the mocks: no notes, narrative or instructional
+  captions
 - [ ] Form controls 16px or larger; tap targets 44x44px or larger
 - [ ] No emoji or unicode symbols as icons
-- [ ] `check-render.js` passes at both sizes; every screenshot viewed
+- [ ] `check-render.js --strict` passes at both sizes; every screenshot
+  viewed
 - [ ] Runtime matched the machine (React + Vite when Node is available)
 - [ ] Gallery files pinned to a commit or tag, not `main`
+- [ ] The build ran outside the output folder, or `node_modules` and the
+  build folder were deleted; the output folder holds `index.html` and
+  `brainstorm.md` (plus gallery files if not inlined), nothing else
 - [ ] Output at `mocks/reframe-<slug>/index.html`
 
 ---
@@ -266,7 +314,8 @@ model table. Do not editorialize or recommend a winner unless asked.
 ## Examples
 
 See [references/examples.md](references/examples.md) for a complete run:
-"book an appointment" as wizard, chat, canvas, list and card stack.
+"book an appointment" as five models chosen from a brainstorm (sentence,
+command line, seat map, open-slots board, proposals).
 
 ---
 
@@ -274,11 +323,12 @@ See [references/examples.md](references/examples.md) for a complete run:
 
 **Problem**: Two models feel like the same thing.
 - **Solution**: Check what the user does in each. A list and a form, or a
-  card stack and a carousel, are usually one model. Replace one.
+  card stack and a carousel, are usually one model. Go back to the
+  brainstorm and pick a different idea for one slot.
 
 **Problem**: A model cannot show all the data.
-- **Solution**: Change its layout, not the data. A canvas that cannot pick a
-  stylist can use stylists as rows.
+- **Solution**: Change its layout, not the data. A spatial board that cannot
+  pick a stylist can use stylists as rows.
 
 **Problem**: A model is empty or only shows a header.
 - **Solution**: Run `check-render.js`. Confirm each is in a `<template
