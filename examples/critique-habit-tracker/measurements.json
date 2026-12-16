@@ -1,0 +1,1839 @@
+{
+  "source": "examples/variations-habit-tracker/index.html",
+  "viewport": "390x844",
+  "pages": [
+    {
+      "label": "Progress rings",
+      "targets": [
+        {
+          "el": "div.card.done \"100% Meditate 14d streak\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "el": "div.card \"0% Read 7d streak\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "el": "div.card \"50% Exercise 3d streak\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "el": "div.card.done \"100% Journal 21d streak\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "el": "div.card \"0% Walk 8k steps 5d stre\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "el": "div.card \"0% No sugar 2d streak\"",
+          "w": 173,
+          "h": 193
+        },
+        {
+          "el": "button.check-btn",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "text": [
+        {
+          "el": "div.card-streak \"14d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-streak \"7d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-streak \"3d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-streak \"21d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-streak \"5d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-streak \"2d streak\"",
+          "size": 11,
+          "weight": 400
+        }
+      ],
+      "contrast": [
+        {
+          "el": "div.date \"Monday, Dec 15\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.2889999999999997,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"14d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 2.6310000000000002,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"7d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.031,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"3d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.031,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"21d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 2.6310000000000002,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"5d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.031,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"2d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.031,
+          "need": 4.5
+        },
+        {
+          "el": "span.footer-label \"Completed\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.533,
+          "need": 4.5
+        }
+      ],
+      "controls": [],
+      "keyboard": [
+        {
+          "el": "div.card.done \"100% Meditate 14d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.card \"0% Read 7d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.card \"50% Exercise 3d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.card.done \"100% Journal 21d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.card \"0% Walk 8k steps 5d stre\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.card \"0% No sugar 2d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        }
+      ],
+      "names": [
+        {
+          "problem": "6 controls share the name \"Mark done\"",
+          "els": [
+            "button.check-btn",
+            "button.check-btn",
+            "button.check-btn",
+            "button.check-btn",
+            "button.check-btn",
+            "button.check-btn"
+          ]
+        }
+      ],
+      "size": {
+        "w": 390,
+        "h": 844,
+        "vw": 390
+      },
+      "overflowsX": false
+    },
+    {
+      "label": "Checklist",
+      "targets": [
+        {
+          "el": "div.item.done \"Meditate 14d streak\"",
+          "w": 390,
+          "h": 64
+        },
+        {
+          "el": "div.item.done \"Journal 21d streak\"",
+          "w": 390,
+          "h": 64
+        },
+        {
+          "el": "div.item \"Read 7d streak\"",
+          "w": 390,
+          "h": 64
+        },
+        {
+          "el": "div.item \"Exercise 3d streak\"",
+          "w": 390,
+          "h": 64
+        },
+        {
+          "el": "div.item \"Walk 8k steps 5d streak\"",
+          "w": 390,
+          "h": 64
+        },
+        {
+          "el": "div.item \"No sugar 2d streak\"",
+          "w": 390,
+          "h": 64
+        }
+      ],
+      "text": [],
+      "contrast": [
+        {
+          "el": "div#sub.sub \"2 of 6 done\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(153, 153, 153)",
+          "ratio": 2.8489999999999998,
+          "need": 4.5
+        },
+        {
+          "el": "span.label \"Meditate\"",
+          "size": 16,
+          "weight": 500,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"14d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(204, 204, 204)",
+          "ratio": 1.6059999999999999,
+          "need": 4.5
+        },
+        {
+          "el": "span.label \"Journal\"",
+          "size": 16,
+          "weight": 500,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"21d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(204, 204, 204)",
+          "ratio": 1.6059999999999999,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"7d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"3d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"5d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "span.streak \"2d streak\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        }
+      ],
+      "controls": [],
+      "keyboard": [
+        {
+          "el": "div.item.done \"Meditate 14d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.item.done \"Journal 21d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.item \"Read 7d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.item \"Exercise 3d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.item \"Walk 8k steps 5d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.item \"No sugar 2d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        }
+      ],
+      "names": [],
+      "size": {
+        "w": 390,
+        "h": 844,
+        "vw": 390
+      },
+      "overflowsX": false
+    },
+    {
+      "label": "Swipe cards",
+      "targets": [
+        {
+          "el": "button.card-btn.skip",
+          "w": 72,
+          "h": 72
+        },
+        {
+          "el": "button.card-btn.check",
+          "w": 72,
+          "h": 72
+        },
+        {
+          "el": "button#prev.nav-btn",
+          "w": 58,
+          "h": 46
+        },
+        {
+          "el": "button#next.nav-btn",
+          "w": 58,
+          "h": 46
+        }
+      ],
+      "text": [
+        {
+          "el": "div.card-label \"SKIP\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.card-label \"DONE\"",
+          "size": 11,
+          "weight": 400
+        }
+      ],
+      "contrast": [
+        {
+          "el": "span#pos.pos \"1 / 6\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.6069999999999998,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-streak \"14d streak\"",
+          "size": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.385,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-label \"SKIP\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.6069999999999998,
+          "need": 4.5
+        },
+        {
+          "el": "div.card-label \"DONE\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.6069999999999998,
+          "need": 4.5
+        },
+        {
+          "el": "div.done-sub \"3 of 6 habits logged\"",
+          "size": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.385,
+          "need": 4.5
+        }
+      ],
+      "controls": [],
+      "keyboard": [],
+      "names": [],
+      "size": {
+        "w": 390,
+        "h": 844,
+        "vw": 390
+      },
+      "overflowsX": false
+    },
+    {
+      "label": "Compact rows",
+      "targets": [
+        {
+          "el": "div.row.done \"Meditate 14d\"",
+          "w": 390,
+          "h": 52
+        },
+        {
+          "el": "div.row.done \"Journal 21d\"",
+          "w": 390,
+          "h": 52
+        },
+        {
+          "el": "div.row \"Read 7d\"",
+          "w": 390,
+          "h": 52
+        },
+        {
+          "el": "div.row \"Exercise 3d\"",
+          "w": 390,
+          "h": 52
+        },
+        {
+          "el": "div.row \"Walk 8k steps 5d\"",
+          "w": 390,
+          "h": 52
+        },
+        {
+          "el": "div.row \"No sugar 2d\"",
+          "w": 390,
+          "h": 52
+        }
+      ],
+      "text": [
+        {
+          "el": "span#bar-label.bar-label \"2 / 6\"",
+          "size": 11,
+          "weight": 400
+        }
+      ],
+      "contrast": [
+        {
+          "el": "span#bar-label.bar-label \"2 / 6\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "ratio": 3.2889999999999997,
+          "need": 4.5
+        },
+        {
+          "el": "div.name \"Meditate\"",
+          "size": 15,
+          "weight": 500,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"14d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.name \"Journal\"",
+          "size": 15,
+          "weight": 500,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"21d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"7d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"3d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"5d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        },
+        {
+          "el": "div.streak-num \"2d\"",
+          "size": 13,
+          "weight": 400,
+          "fg": "rgb(187, 187, 187)",
+          "ratio": 1.92,
+          "need": 4.5
+        }
+      ],
+      "controls": [],
+      "keyboard": [
+        {
+          "el": "div.row.done \"Meditate 14d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.row.done \"Journal 21d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.row \"Read 7d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.row \"Exercise 3d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.row \"Walk 8k steps 5d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.row \"No sugar 2d\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        }
+      ],
+      "names": [],
+      "size": {
+        "w": 390,
+        "h": 844,
+        "vw": 390
+      },
+      "overflowsX": false
+    },
+    {
+      "label": "Momentum strip",
+      "targets": [
+        {
+          "el": "div.habit-top \"Meditate 14d streak\"",
+          "w": 390,
+          "h": 50
+        },
+        {
+          "el": "div.habit-top \"Journal 21d streak\"",
+          "w": 390,
+          "h": 50
+        },
+        {
+          "el": "div.habit-top \"Read 7d streak\"",
+          "w": 390,
+          "h": 50
+        },
+        {
+          "el": "div.habit-top \"Exercise 3d streak\"",
+          "w": 390,
+          "h": 50
+        },
+        {
+          "el": "div.habit-top \"Walk 8k steps 5d streak\"",
+          "w": 390,
+          "h": 50
+        },
+        {
+          "el": "div.habit-top \"No sugar 2d streak\"",
+          "w": 390,
+          "h": 50
+        }
+      ],
+      "text": [
+        {
+          "el": "div.h-sub \"14d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.h-sub \"21d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.h-sub \"7d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.h-sub \"3d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.h-sub \"5d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.h-sub \"2d streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.day-label.today \"Today\"",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "el": "div.stat-label \"Today\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.stat-label \"Avg streak\"",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "el": "div.stat-label \"Habits\"",
+          "size": 11,
+          "weight": 400
+        }
+      ],
+      "contrast": [
+        {
+          "el": "span.date \"Dec 15, Mon\"",
+          "size": 12,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.571,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"14d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"21d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"7d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"3d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"5d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.h-sub \"2d streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.427,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"S\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"M\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"W\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"T\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.day-label \"F\"",
+          "size": 10,
+          "weight": 400,
+          "fg": "rgb(68, 68, 68)",
+          "ratio": 1.858,
+          "need": 4.5
+        },
+        {
+          "el": "div.stat-label \"Today\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.571,
+          "need": 4.5
+        },
+        {
+          "el": "div.stat-label \"Avg streak\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.571,
+          "need": 4.5
+        },
+        {
+          "el": "div.stat-label \"Habits\"",
+          "size": 11,
+          "weight": 400,
+          "fg": "rgb(85, 85, 85)",
+          "ratio": 2.571,
+          "need": 4.5
+        }
+      ],
+      "controls": [],
+      "keyboard": [
+        {
+          "el": "div.habit-top \"Meditate 14d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.habit-top \"Journal 21d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.habit-top \"Read 7d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.habit-top \"Exercise 3d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.habit-top \"Walk 8k steps 5d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        },
+        {
+          "el": "div.habit-top \"No sugar 2d streak\"",
+          "problem": "click handler on an element the keyboard cannot reach (no tabindex, no button/link)"
+        }
+      ],
+      "names": [],
+      "size": {
+        "w": 390,
+        "h": 844,
+        "vw": 390
+      },
+      "overflowsX": false
+    }
+  ]
+}

@@ -126,6 +126,26 @@ Given an existing mock or component (a URL or a file path), shows it in
 - Output is `mocks/states-<slug>/index.html`; React + Vite (singlefile)
   when Node is available, vanilla HTML otherwise
 
+### critique
+
+An expert review of an **existing design** against named heuristics.
+Give it a mock, a gallery of variations, a URL, or a screenshot:
+
+- Heuristics are named and cited: Nielsen's 10 usability heuristics plus
+  accessibility and size checks (WCAG 2.2 contrast, target size, keyboard
+  and names, color-only signals; 16px form controls; minimum text size)
+- Every finding names the heuristic, the exact element, a severity from 1
+  to 4, and a concrete fix. No praise padding; a heuristic with no
+  findings gets one line saying so
+- A bundled `measure.js` (Playwright) reports tap-target sizes, text
+  contrast, small text and keyboard gaps as numbers; states are exercised,
+  not just the first screen
+- A gallery input gets a review per variation and a short comparison
+- Output is `mocks/critique-<slug>/review.md`
+- Not talkaloud: critique is an expert reading the design; talkaloud is a
+  user attempting a goal
+- Example: [examples/critique-habit-tracker/review.md](examples/critique-habit-tracker/review.md)
+
 ### Suggested flow
 
 ```
@@ -200,8 +220,8 @@ claude plugin install creative@creative-skills
 ```
 
 The skills run as `/creative:brainstorm`, `/creative:clarify`,
-`/creative:rename-session`, `/creative:variations`, `/creative:reframe`, and
-`/creative:states` in Claude Code
+`/creative:rename-session`, `/creative:variations`, `/creative:reframe`,
+`/creative:states`, and `/creative:critique` in Claude Code
 sessions.
 
 Or from an open Claude Code session:
@@ -328,6 +348,20 @@ states <url or file path>
 states mocks/variations-habit-tracker/index.html
 states ./checkout.html
 states https://example.com/prototype
+```
+
+### critique
+
+```
+critique <url or path>
+```
+
+**Examples:**
+
+```
+critique mocks/variations-habit-tracker/index.html
+critique https://example.com/pricing
+critique this screenshot against Nielsen's 10
 ```
 
 ### rename-session
