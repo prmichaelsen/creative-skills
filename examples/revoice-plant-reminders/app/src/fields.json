@@ -1,0 +1,150 @@
+{
+  "nav.features": {
+    "role": "link",
+    "original": "Features"
+  },
+  "nav.pricing": {
+    "role": "link",
+    "original": "Pricing"
+  },
+  "nav.signin": {
+    "role": "link",
+    "original": "Sign in"
+  },
+  "hero.eyebrow": {
+    "role": "label",
+    "original": "Plant care, sorted"
+  },
+  "hero.title": {
+    "role": "heading",
+    "original": "Never forget to water a plant again"
+  },
+  "hero.sub": {
+    "role": "body",
+    "original": "Fernly learns how thirsty each plant is and texts you only when it's time."
+  },
+  "hero.cta": {
+    "role": "button",
+    "original": "Start free"
+  },
+  "hero.cta2": {
+    "role": "button",
+    "original": "See how it works"
+  },
+  "features.title": {
+    "role": "heading",
+    "original": "Why people keep plants alive with Fernly"
+  },
+  "f1.title": {
+    "role": "heading",
+    "original": "Smart schedules"
+  },
+  "f1.body": {
+    "role": "body",
+    "original": "Watering gaps adjust to the season, the pot size and the light."
+  },
+  "f2.title": {
+    "role": "heading",
+    "original": "One nudge a day"
+  },
+  "f2.body": {
+    "role": "body",
+    "original": "A single message at the hour you choose. Never more."
+  },
+  "f3.title": {
+    "role": "heading",
+    "original": "Plant doctor"
+  },
+  "f3.body": {
+    "role": "body",
+    "original": "Snap a photo of a drooping leaf and get a likely cause."
+  },
+  "garden.title": {
+    "role": "heading",
+    "original": "Your garden"
+  },
+  "garden.empty.title": {
+    "role": "empty state",
+    "original": "No plants yet"
+  },
+  "garden.empty.body": {
+    "role": "empty state",
+    "original": "Add your first plant and we'll work out its schedule."
+  },
+  "garden.empty.cta": {
+    "role": "button",
+    "original": "Add a plant"
+  },
+  "signup.title": {
+    "role": "heading",
+    "original": "Get your first reminder"
+  },
+  "signup.label": {
+    "role": "label",
+    "original": "Email address"
+  },
+  "signup.placeholder": {
+    "role": "placeholder",
+    "original": "you@example.com"
+  },
+  "signup.error": {
+    "role": "error",
+    "original": "That email doesn't look right. Check it and try again."
+  },
+  "signup.submit": {
+    "role": "button",
+    "original": "Remind me"
+  },
+  "signup.note": {
+    "role": "body",
+    "original": "Free for up to 5 plants. No card needed."
+  },
+  "pricing.title": {
+    "role": "heading",
+    "original": "Simple pricing"
+  },
+  "free.name": {
+    "role": "heading",
+    "original": "Free"
+  },
+  "free.price": {
+    "role": "label",
+    "original": "$0"
+  },
+  "free.desc": {
+    "role": "body",
+    "original": "Five plants and a daily nudge."
+  },
+  "free.cta": {
+    "role": "button",
+    "original": "Start free"
+  },
+  "pro.name": {
+    "role": "heading",
+    "original": "Pro"
+  },
+  "pro.price": {
+    "role": "label",
+    "original": "$4 a month"
+  },
+  "pro.desc": {
+    "role": "body",
+    "original": "Unlimited plants, the plant doctor and family sharing."
+  },
+  "pro.cta": {
+    "role": "button",
+    "original": "Go Pro"
+  },
+  "footer.text": {
+    "role": "body",
+    "original": "Made for people who love plants but forget things."
+  },
+  "footer.privacy": {
+    "role": "link",
+    "original": "Privacy"
+  },
+  "footer.terms": {
+    "role": "link",
+    "original": "Terms"
+  }
+}

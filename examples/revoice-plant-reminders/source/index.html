@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernly</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f2e8; color: #23301f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin-right: auto; }
+  .brand svg { width: 26px; height: 26px; }
+  nav { display: flex; gap: 6px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; font-size: 16px; }
+  nav a.signin { border: 1.5px solid #23301f; border-radius: 999px; padding: 0 18px; }
+  .hero { padding: 56px 0 48px; }
+  .eyebrow { font-size: 16px; font-weight: 600; color: #4d7a3a; margin-bottom: 14px; }
+  .hero h1 { font-size: 52px; max-width: 14em; }
+  .hero .sub { font-size: 20px; max-width: 32em; margin-top: 18px; color: #3d4b38; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #2f5d2a; background: #2f5d2a; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn.ghost { background: transparent; color: #2f5d2a; }
+  .features { background: #fff; padding: 48px 0; }
+  .features h2 { font-size: 32px; margin-bottom: 28px; max-width: 18em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { border: 1px solid #ddd6c3; border-radius: 14px; padding: 22px; background: #fbf9f3; }
+  .card h3 { font-size: 21px; margin-bottom: 8px; }
+  .card p { color: #3d4b38; }
+  .garden { padding: 48px 0; }
+  .garden h2 { font-size: 32px; margin-bottom: 20px; }
+  .empty { border: 2px dashed #b9b196; border-radius: 16px; padding: 36px 24px; text-align: center; }
+  .empty h3 { font-size: 24px; margin-bottom: 8px; }
+  .empty p { max-width: 28em; margin: 0 auto 20px; color: #3d4b38; }
+  .signup { background: #2f5d2a; color: #fff; padding: 48px 0; }
+  .signup h2 { font-size: 32px; margin-bottom: 20px; }
+  form { display: grid; gap: 8px; max-width: 460px; }
+  label { font-size: 16px; font-weight: 600; }
+  input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid transparent; font: inherit; font-size: 16px; color: #23301f; background: #fff; }
+  input[aria-invalid="true"] { border-color: #ffb4a2; }
+  .signup .btn { background: #fff; color: #2f5d2a; border-color: #fff; margin-top: 4px; }
+  .error { color: #ffd9cf; font-size: 16px; font-weight: 600; }
+  .note { font-size: 16px; opacity: .85; margin-top: 4px; }
+  .pricing { padding: 48px 0; }
+  .pricing h2 { font-size: 32px; margin-bottom: 24px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .plan { border: 1px solid #ddd6c3; border-radius: 14px; padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+  .plan h3 { font-size: 24px; }
+  .price { font-size: 30px; font-weight: 700; color: #2f5d2a; }
+  .plan p { color: #3d4b38; flex: 1; }
+  footer { border-top: 1px solid #ddd6c3; padding: 24px 0 32px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+  footer p { margin-right: auto; color: #3d4b38; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+  @media (max-width: 720px) {
+    .hero { padding: 32px 0 36px; }
+    .hero h1 { font-size: 36px; }
+    .hero .sub { font-size: 18px; }
+    .grid3, .grid2 { grid-template-columns: minmax(0, 1fr); }
+    .features h2, .garden h2, .signup h2, .pricing h2 { font-size: 26px; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2f5d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.5 6-7"/></svg>
+      Fernly
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#signin" class="signin">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Plant care, sorted</p>
+      <h1>Never forget to water a plant again</h1>
+      <p class="sub">Fernly learns how thirsty each plant is and texts you only when it's time.</p>
+      <div class="actions">
+        <a class="btn" href="#signup">Start free</a>
+        <a class="btn ghost" href="#features">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>Why people keep plants alive with Fernly</h2>
+      <div class="grid3">
+        <div class="card"><h3>Smart schedules</h3><p>Watering gaps adjust to the season, the pot size and the light.</p></div>
+        <div class="card"><h3>One nudge a day</h3><p>A single message at the hour you choose. Never more.</p></div>
+        <div class="card"><h3>Plant doctor</h3><p>Snap a photo of a drooping leaf and get a likely cause.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="garden">
+    <div class="wrap">
+      <h2>Your garden</h2>
+      <div class="empty">
+        <h3>No plants yet</h3>
+        <p>Add your first plant and we'll work out its schedule.</p>
+        <button class="btn" type="button">Add a plant</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="wrap">
+      <h2>Get your first reminder</h2>
+      <form id="signup-form" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <p class="error" id="email-error" role="alert" hidden>That email doesn't look right. Check it and try again.</p>
+        <button class="btn" type="submit">Remind me</button>
+        <p class="note">Free for up to 5 plants. No card needed.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <div class="grid2">
+        <div class="plan"><h3>Free</h3><div class="price">$0</div><p>Five plants and a daily nudge.</p><a class="btn ghost" href="#signup">Start free</a></div>
+        <div class="plan"><h3>Pro</h3><div class="price">$4 a month</div><p>Unlimited plants, the plant doctor and family sharing.</p><a class="btn" href="#signup">Go Pro</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made for people who love plants but forget things.</p>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('signup-form');
+  var input = document.getElementById('email');
+  var error = document.getElementById('email-error');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value);
+    error.hidden = ok;
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  });
+</script>
+</body>
+</html>

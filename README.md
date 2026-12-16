@@ -146,6 +146,23 @@ Give it a mock, a gallery of variations, a URL, or a screenshot:
   user attempting a goal
 - Example: [examples/critique-habit-tracker/review.md](examples/critique-habit-tracker/review.md)
 
+### revoice
+
+Takes an existing page, mock, email or doc and rewrites **every piece of its
+copy in 10 different voices**, layout unchanged, shown as 10 whole-page
+versions in the `<mock-gallery>` (desktop and mobile frames):
+
+- First lists every string as a named field: headings, buttons, labels,
+  placeholders, empty states, errors
+- The 10 voices come from the brainstorm skill's shape: 5 voices from five
+  orthogonal categories of voice, 5 from A -> B -> C chains
+- The voice label appears in the gallery switcher only, never on the page;
+  longer copy may reflow the layout and is shown as it is
+- Input is a URL or a file path (auto-detected from the argument or chat)
+- Output is `mocks/revoice-<slug>/index.html` plus `copy/`, one JSON file of
+  finished copy per voice. Works for emails, docs and landing pages too
+- Example: [examples/revoice-plant-reminders/](examples/revoice-plant-reminders/)
+
 ### Suggested flow
 
 ```
@@ -221,7 +238,7 @@ claude plugin install creative@creative-skills
 
 The skills run as `/creative:brainstorm`, `/creative:clarify`,
 `/creative:rename-session`, `/creative:variations`, `/creative:reframe`,
-`/creative:states`, and `/creative:critique` in Claude Code
+`/creative:states`, `/creative:critique`, and `/creative:revoice` in Claude Code
 sessions.
 
 Or from an open Claude Code session:
@@ -362,6 +379,20 @@ critique <url or path>
 critique mocks/variations-habit-tracker/index.html
 critique https://example.com/pricing
 critique this screenshot against Nielsen's 10
+```
+
+### revoice
+
+```
+revoice <url or file path>
+```
+
+**Examples:**
+
+```
+revoice mocks/variations-habit-tracker/index.html
+revoice https://example.com/pricing
+revoice the signup email we just wrote
 ```
 
 ### rename-session
