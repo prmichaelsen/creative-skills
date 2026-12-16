@@ -78,6 +78,20 @@ HTML mocks** (default 5) in a gallery with desktop (1280x800) and mobile
   `restyle` or `reframe` (coming soon) for single-axis variance on a
   settled design
 
+### restyle
+
+Given an existing mock (a file path or a URL), renders it in **N visual
+styles** (default 5) with layout, structure, and copy unchanged, in the same
+gallery:
+
+- Each style differs on named visual dimensions (type, color, surface,
+  decoration, shape); the label names the style and shows in the switcher
+  only
+- Built as one shared base plus one stylesheet per style, so the markup
+  cannot drift; `check-restyle.js` verifies it against the source
+- Output is `mocks/restyle-<slug>/index.html`
+- Use after a direction is chosen; use `variations` for open exploration
+
 ### Suggested flow
 
 ```
@@ -236,6 +250,20 @@ variations pricing card widget
 variations onboarding flow for a task manager
 variations mobile navigation pattern
 variations a date picker with range selection
+```
+
+### restyle
+
+```
+restyle <path or URL of a mock>
+```
+
+**Examples:**
+
+```
+restyle mocks/variations-habit-tracker/index.html
+restyle ./pricing-card.html
+restyle https://example.com/mock/dashboard
 ```
 
 ### rename-session

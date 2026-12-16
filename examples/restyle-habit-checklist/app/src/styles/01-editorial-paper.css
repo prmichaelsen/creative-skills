@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;background:#f4ecd8;color:#2b2118;min-height:100vh;padding:0 clamp(0px,4vw,48px)}
+.header{padding:36px 24px 14px;border-bottom:3px double #2b2118;text-align:left}
+.header h1{font-size:30px;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.header .sub{font-size:16px;color:#7a6a55;margin-top:6px;font-variant:small-caps;letter-spacing:.08em}
+.progress-bar{height:2px;background:#d9ccb0;margin:0 24px}
+.progress-fill{height:100%;background:#8a2d1c;transition:width .3s}
+.list{padding:8px 0}
+.item{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid #d9ccb0;cursor:pointer;min-height:64px}
+.item.done .label{text-decoration:line-through;text-decoration-thickness:1px;color:#9b8c76}
+.checkbox{width:24px;height:24px;min-width:24px;border:1.5px solid #2b2118;border-radius:0;display:flex;align-items:center;justify-content:center;color:#f4ecd8}
+.item.done .checkbox{background:#8a2d1c;border-color:#8a2d1c}
+.checkbox svg{width:14px;height:14px;opacity:0}
+.item.done .checkbox svg{opacity:1}
+.label{font-size:19px;font-weight:400;flex:1}
+.label::first-letter{font-size:1.25em}
+.streak{font-size:14px;font-style:italic;color:#7a6a55;margin-left:auto;white-space:nowrap}

@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-rounded,'SF Pro Rounded','Nunito','Varela Round',system-ui,sans-serif;background:#efeaff;color:#3a3358;min-height:100vh}
+.header{padding:28px 22px 14px;background:transparent}
+.header h1{font-size:26px;font-weight:800;color:#4b3f8f}
+.header .sub{font-size:15px;color:#8d85b8;margin-top:4px;font-weight:600}
+.progress-bar{height:14px;background:#ddd6f7;margin:0 22px 8px;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#b49cff,#ff9ec7);border-radius:999px;transition:width .3s}
+.list{padding:8px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(120,98,200,.14);cursor:pointer;min-height:64px}
+.item.done{background:#f8f5ff}
+.item.done .label{color:#a9a2cf;text-decoration:line-through;text-decoration-color:#ff9ec7}
+.checkbox{width:28px;height:28px;min-width:28px;border-radius:50%;border:3px solid #cfc5f5;display:flex;align-items:center;justify-content:center;color:#fff}
+.item.done .checkbox{background:#8f7bf0;border-color:#8f7bf0}
+.checkbox svg{width:14px;height:14px;opacity:0}
+.item.done .checkbox svg{opacity:1}
+.label{font-size:17px;font-weight:700;flex:1}
+.streak{font-size:13px;font-weight:700;color:#7a63e0;background:#ede8ff;padding:5px 11px;border-radius:999px;margin-left:auto;white-space:nowrap}

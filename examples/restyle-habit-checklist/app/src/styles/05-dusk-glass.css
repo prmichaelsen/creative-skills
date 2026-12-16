@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Helvetica Neue',Helvetica,system-ui,sans-serif;font-weight:300;background:#1b1340;background-image:radial-gradient(circle at 15% 8%,#5b3fb8 0,transparent 45%),radial-gradient(circle at 90% 40%,#c2467f 0,transparent 40%),radial-gradient(circle at 20% 95%,#1f6fa8 0,transparent 45%);background-attachment:fixed;color:#f2eeff;min-height:100vh}
+.header{padding:30px 24px 14px}
+.header h1{font-size:28px;font-weight:200;letter-spacing:.02em}
+.header .sub{font-size:15px;color:rgba(242,238,255,.65);margin-top:4px;letter-spacing:.06em}
+.progress-bar{height:6px;background:rgba(255,255,255,.14);margin:0 24px 6px;border-radius:3px;overflow:hidden;backdrop-filter:blur(8px)}
+.progress-fill{height:100%;background:linear-gradient(90deg,#9ad1ff,#ffb3d9);border-radius:3px;box-shadow:0 0 12px rgba(255,179,217,.8);transition:width .3s}
+.list{padding:10px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;min-height:64px}
+.item.done{background:rgba(255,255,255,.05)}
+.item.done .label{color:rgba(242,238,255,.45);text-decoration:line-through}
+.checkbox{width:24px;height:24px;min-width:24px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#1b1340}
+.item.done .checkbox{background:linear-gradient(135deg,#9ad1ff,#ffb3d9);border-color:transparent}
+.checkbox svg{width:14px;height:14px;opacity:0}
+.item.done .checkbox svg{opacity:1}
+.label{font-size:17px;font-weight:300;flex:1}
+.streak{font-size:13px;color:rgba(242,238,255,.6);margin-left:auto;white-space:nowrap}

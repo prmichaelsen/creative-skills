@@ -1,0 +1,32 @@
+<div class="header">
+  <h1>Daily Check-in</h1>
+  <div class="sub" id="sub"></div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="bar"></div></div>
+<div class="list" id="list"></div>
+<script>
+const habits=[
+  {name:"Meditate",streak:"14d",done:true},
+  {name:"Journal",streak:"21d",done:true},
+  {name:"Read",streak:"7d",done:false},
+  {name:"Exercise",streak:"3d",done:false},
+  {name:"Walk 8k steps",streak:"5d",done:false},
+  {name:"No sugar",streak:"2d",done:false}
+];
+function render(){
+  const done=habits.filter(h=>h.done).length;
+  document.getElementById('bar').style.width=(done/habits.length*100)+'%';
+  document.getElementById('sub').textContent=done+' of '+habits.length+' done';
+  document.getElementById('list').innerHTML=habits.map((h,i)=>
+    `<div class="item${h.done?' done':''}" onclick="toggle(${i})">
+      <div class="checkbox">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,7 5,10 12,3"/></svg>
+      </div>
+      <span class="label">${h.name}</span>
+      <span class="streak">${h.streak} streak</span>
+    </div>`
+  ).join('');
+}
+function toggle(i){habits[i].done=!habits[i].done;render();}
+render();
+</script>
