@@ -31,23 +31,40 @@ source stylesheet is 17 rules.
 `.checkbox{color:#fff}` for the check) renders pixel-identical to the
 source at 390x844 and 1280x800.
 
-## 3. Style table
+## 3. Brainstorm and picks
+
+The styles were not chosen from a list in the skill. The skill ran
+brainstorm on "visual styles for a daily habit checklist, keeping layout
+and copy unchanged" (`/creative:brainstorm` was installed): five
+categories of five ideas (print eras, screens and machines, materials and
+light, mood and time of day, who it is for) and five A -> B -> C chains,
+30 ideas in all. The full list is
+`examples/restyle-habit-checklist/brainstorm.md`, with the five picks
+marked. The picks give the best experiences for this screen with a spread:
+quiet and light (Editorial paper), hard four-tone pixels (Handheld LCD),
+one chain idea as the surprise (habit checklist -> tick -> pencil ->
+graph paper: Blueprint), loud primaries (Toy box), and a dark blurred
+gradient (Dusk glass). Ideas that needed structure the source does not
+have (a ledger's columns, a departure board's tiles) were left out.
+
+## 4. Style table
 
 | # | Style label     | Type             | Color              | Surface        | Decoration | Shape   |
 |---|-----------------|------------------|--------------------|----------------|------------|---------|
 | 1 | Editorial paper | Serif, italics   | Cream, oxblood     | Flat, rules    | Low        | Square  |
-| 2 | Terminal        | Monospace        | Black, green       | Flat, outlines | Medium     | Square  |
-| 3 | Soft pastel     | Rounded sans     | Lilac, pink        | Soft shadows   | Medium     | Pill    |
-| 4 | Brutalist       | Heavy grotesque  | Yellow, black      | Hard shadows   | High       | Square  |
+| 2 | Handheld LCD    | Bold monospace   | Four greens        | Flat, offset   | Medium     | Square  |
+| 3 | Blueprint       | Drafting mono    | Blue, white        | Grid, outlines | Medium     | Circle  |
+| 4 | Toy box         | Fat rounded sans | Primaries          | Thick, hard    | High       | Pill    |
 | 5 | Dusk glass      | Light sans       | Gradient, white    | Blur, glass    | Medium     | Rounded |
 
 Dimensions that differ, pair by pair, are listed by `check-restyle.js`;
 every pair differs on at least three of type, color, shape, surface.
 
-## 4. Output
+## 5. Output
 
 ```
 examples/restyle-habit-checklist/index.html        (built single file)
+examples/restyle-habit-checklist/brainstorm.md     (the 30 ideas, picks marked)
 examples/restyle-habit-checklist/source/           (the input mock)
 examples/restyle-habit-checklist/app/              (Vite project)
   src/base.html                                    shared markup + script
@@ -57,13 +74,17 @@ examples/restyle-habit-checklist/screenshots/      phone and desktop, each style
 examples/restyle-habit-checklist/tests/            render and identity tests
 ```
 
-Rebuild: `cd app && npm install && npm run build`, then copy
-`app/dist/index.html` over `index.html`.
+Rebuild in a temporary directory so no `node_modules` or `dist` lands
+in the repo: copy `app/` to `mktemp -d`, run `npm install && npm run
+build` there, then copy its `dist/index.html` over `index.html`. In a
+real run the output folder is just `index.html` and `brainstorm.md`; the
+`app/` project, `source/`, `tests/` and `screenshots/` here are kept so
+the example can be read and re-run.
 
-## 5. Checks run
+## 6. Checks run
 
 ```
-node resources/check-render.js examples/restyle-habit-checklist/index.html
+node resources/check-render.js --strict examples/restyle-habit-checklist/index.html
 node skills/restyle/scripts/check-restyle.js \
   examples/restyle-habit-checklist/index.html \
   examples/restyle-habit-checklist/source/index.html
@@ -81,5 +102,6 @@ Style table (above) and:
 
 ```
 mocks/restyle-habit-checklist/index.html
+mocks/restyle-habit-checklist/brainstorm.md
 Open in a browser. No server required. Runtime: React + Vite (singlefile).
 ```

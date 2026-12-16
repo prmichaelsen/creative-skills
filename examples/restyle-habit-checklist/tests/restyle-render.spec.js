@@ -6,7 +6,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 
 const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
-const STYLES = ['Editorial paper', 'Terminal', 'Soft pastel', 'Brutalist', 'Dusk glass'];
+const STYLES = ['Editorial paper', 'Handheld LCD', 'Blueprint', 'Toy box', 'Dusk glass'];
 const HABITS = ['Meditate', 'Journal', 'Read', 'Exercise', 'Walk 8k steps', 'No sugar'];
 const STYLE_RE = /<style[\s\S]*?<\/style>/gi;
 

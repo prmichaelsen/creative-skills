@@ -3,8 +3,9 @@ name: restyle
 description: >
   Take an existing mock (a file path or a URL) and render it in 5 (or N)
   different visual styles, with layout, structure, and copy unchanged, shown
-  side by side in a gallery with desktop and mobile frames. Use for
-  refinement once a direction is chosen and only the look is open.
+  side by side in a gallery with desktop and mobile frames. The styles are
+  chosen by brainstorming first, not from a fixed list. Use for refinement
+  once a direction is chosen and only the look is open.
 ---
 
 # restyle
@@ -22,7 +23,9 @@ visual style (type, color, surface, decoration, shape) and show them in a
 the copy, and their order are settled, and the question left is how it
 should look. The skill keeps everything except the visual style identical
 and varies the style five ways, so the caller compares looks and nothing
-else.
+else. Which five ways is decided by running `brainstorm` on the screen and
+picking from its 30 ideas, so the set fits this screen instead of repeating
+a menu.
 
 The guarantee that makes the gallery worth reading is that **a style is a
 stylesheet and nothing more**. Every version is the same markup and the same
@@ -121,29 +124,54 @@ node skills/restyle/scripts/check-base.js source.html base.html [extra.css]
 
 If it does not match, the base lost something; fix it before styling.
 
-### 4. Name the Styles
+### 4. Brainstorm, Then Pick the Styles
 
-Before writing CSS, write the table and show it to the caller:
+The styles are not a fixed menu. Decide them by brainstorming from this
+screen, then pick.
 
-| # | Style label     | Type             | Color              | Surface        | Decoration | Shape     |
-|---|-----------------|------------------|--------------------|----------------|------------|-----------|
-| 1 | Editorial paper | Serif, italics   | Cream, oxblood     | Flat, rules    | Low        | Square    |
-| 2 | Terminal        | Monospace        | Black, green       | Flat, outlines | Medium     | Square    |
-| 3 | Soft pastel     | Rounded sans     | Lilac, pink        | Soft shadows   | Medium     | Pill      |
-| 4 | Brutalist       | Heavy grotesque  | Yellow, black      | Hard shadows   | High       | Square    |
-| 5 | Dusk glass      | Light sans       | Gradient, white    | Blur, glass    | Medium     | Rounded   |
+**Brainstorm.** Run the brainstorm skill on the screen with this framing:
 
-**Rules:**
-- Each style differs on named visual dimensions: type, color, surface,
-  density of decoration, shape language. Any two styles differ on at least
-  three of the five.
-- No two styles from the same family (two dark neon looks, two flat pastel
-  looks). Spread the set: some light, some dark, some quiet, some loud.
-- The label names the style ("Terminal"), never a verdict ("Best one") and
-  never a layout change. It appears in the switcher only, never on the mock.
-- The count defaults to 5. Any count from 2 to 10 is valid; outside that,
-  ask. If the caller named styles ("like a bank, like a game, like a
-  magazine"), use theirs.
+> visual styles for <the screen>, keeping layout and copy unchanged
+
+Invoke `/creative:brainstorm` when it is installed. If it is not (a
+single-skill install via `npx skills add`), do a short inline version of
+the same shape: five orthogonal categories (angles on look, not on
+layout) of five ideas each, plus five A -> B -> C chains where B is a
+leap that is not a direct association from the screen. That is 30 ideas.
+Ground the ideas in this screen: what the source is, who uses it, what
+its states are.
+
+**Pick.** From the 30 ideas, pick N (default 5; the caller can override)
+that give the best experiences with a splash of diversity:
+
+- Each pick is a style that suits this screen, not just a style that
+  looks different. Skip ideas that need a layout or copy change.
+- Spread the set: some light, some dark, some quiet, some loud. No two
+  picks from the same family (two dark neon looks, two flat pastel
+  looks).
+- Any two picks differ on at least three of type, color, surface,
+  decoration, shape.
+- Chain ideas (the bonus category) are allowed and welcome; one pick from
+  them is the usual way a surprise gets in.
+- The count is 2 to 10; outside that, ask. If the caller named styles
+  ("like a bank, like a game, like a magazine"), use theirs for those
+  slots and brainstorm only for the rest.
+
+No style is required. Style names such as "Terminal" or "Editorial paper"
+in this file are illustrations of the level of description, not a list to
+choose from.
+
+**Save it.** Write `mocks/restyle-<slug>/brainstorm.md`: the 30 ideas, with
+each pick marked (`[picked]` after the idea) and a one-line reason under
+the list. A caller reading it can see what the styles were chosen from.
+
+**Show the table** before writing CSS, one row per pick:
+
+| # | Style label | Type | Color | Surface | Decoration | Shape |
+|---|-------------|------|-------|---------|------------|-------|
+
+The label names the style ("Terminal"), never a verdict ("Best one") and
+never a layout change. It appears in the switcher only, never on the mock.
 
 ### 5. Write One Stylesheet Per Style
 
@@ -202,6 +230,15 @@ and renders each variation as `` `<style>${css}</style>${base}` `` into a
 `examples/restyle-habit-checklist/app/`; see `resources/MOCK-GALLERY.md`
 (React / Vite output) for the two React rules.
 
+**Build outside the output folder.** Make the project in a temporary
+directory (`mktemp -d`), not under `mocks/restyle-<slug>/`. `npm install`
+adds tens of megabytes of `node_modules`; none of that belongs in the
+output. If the project has to live in the output folder, delete
+`node_modules` and the build folder (`dist`) after copying the final
+`index.html`. The finished output folder holds `index.html`,
+`brainstorm.md`, and the two gallery files if they are not inlined, and
+nothing else.
+
 **Node not available: vanilla HTML.** Write one `index.html` with five
 `<template data-label="...">` elements. Each holds a `<style>` block followed
 by the same base markup and script, pasted unchanged. Provide
@@ -218,7 +255,7 @@ pinned commit:
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-restyle.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-base.js
 ```
@@ -239,12 +276,18 @@ identical. Pick one and say which.
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once
-node resources/check-render.js mocks/restyle-<slug>/index.html
+node resources/check-render.js --strict mocks/restyle-<slug>/index.html
 node skills/restyle/scripts/check-restyle.js \
   mocks/restyle-<slug>/index.html <source.html>
 ```
 
-`check-render.js` fails on a page error or an empty frame.
+`check-render.js --strict` fails on a page error or an empty frame, a tap
+target under 44x44px, a text control under 16px, and (with `--strict`) a
+how-to caption. Run it with `--strict` on the output and change the mock
+until it passes. Keep mocks free of instructional captions: no "tap a row
+to mark it done" or "swipe to ..." text on the screen. The style carries
+the change; the mock does not explain itself. (The source's own copy is
+kept as is; the rule is for text the restyle would add.)
 `check-restyle.js` fails when:
 
 - the markup outside `<style>` differs between any two versions,
@@ -264,6 +307,7 @@ installed, say so and open each style in a browser.
 
 ```
 mocks/restyle-<slug>/index.html
+mocks/restyle-<slug>/brainstorm.md
 ```
 
 `<slug>` is a short hyphenated lowercase label from the source (under 32
@@ -274,7 +318,7 @@ runtime path ran.
 
 ### 9. Stop
 
-Output the style table and the path to `index.html`. Do not editorialize,
+Output the style table and the paths to `index.html` and `brainstorm.md`. Do not editorialize,
 rank the styles, or propose follow-ups. The skill is complete when the file
 is written and the path is stated.
 
@@ -286,16 +330,22 @@ is written and the path is stated.
 - [ ] The source was screenshot at both sizes before any change
 - [ ] The base is the source minus presentation; `check-base.js` shows it
   renders identical to the source with the source stylesheet back in
+- [ ] Styles were chosen by running brainstorm on the screen first (30
+  ideas), not from a fixed list; `brainstorm.md` is saved with the picks
+  marked
 - [ ] The style table was shown before building; every pair of styles
   differs on at least three of five dimensions
 - [ ] Each style is one stylesheet; the markup outside `<style>` is
   identical across all versions
 - [ ] No new words: copy and element order match the source
-- [ ] `check-render.js` and `check-restyle.js` pass
+- [ ] `check-render.js --strict` and `check-restyle.js` pass
 - [ ] Every style screenshot was viewed at both sizes
 - [ ] Form controls are 16px or larger; tap targets at least 44x44px
 - [ ] No emoji or unicode symbols as icons; no external fetches or fonts
 - [ ] Runtime matched the machine (React + Vite when Node is available)
+- [ ] The build ran outside the output folder, or `node_modules` and the
+  build folder were deleted; the output folder holds `index.html` and
+  `brainstorm.md` (plus gallery files if not inlined), nothing else
 - [ ] Output is at `mocks/restyle-<slug>/index.html`
 - [ ] Gallery files are pinned to a commit or tag, not `main`
 

@@ -84,12 +84,15 @@ Given an existing mock (a file path or a URL), renders it in **N visual
 styles** (default 5) with layout, structure, and copy unchanged, in the same
 gallery:
 
+- The styles come from brainstorming first, not a fixed list: it runs
+  `brainstorm` on the screen, saves the 30 ideas as `brainstorm.md` with
+  the picks marked, and picks the N that fit best with a spread
 - Each style differs on named visual dimensions (type, color, surface,
   decoration, shape); the label names the style and shows in the switcher
   only
 - Built as one shared base plus one stylesheet per style, so the markup
   cannot drift; `check-restyle.js` verifies it against the source
-- Output is `mocks/restyle-<slug>/index.html`
+- Output is `mocks/restyle-<slug>/index.html` and `brainstorm.md`
 - Use after a direction is chosen; use `variations` for open exploration
 
 ### reframe

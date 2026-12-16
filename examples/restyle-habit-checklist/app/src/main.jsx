@@ -14,9 +14,9 @@ const sheets = import.meta.glob('./styles/*.css', {
 
 const labels = {
   '01-editorial-paper': 'Editorial paper',
-  '02-terminal': 'Terminal',
-  '03-soft-pastel': 'Soft pastel',
-  '04-brutalist': 'Brutalist',
+  '02-handheld-lcd': 'Handheld LCD',
+  '03-blueprint': 'Blueprint',
+  '04-toy-box': 'Toy box',
   '05-dusk-glass': 'Dusk glass'
 };
 

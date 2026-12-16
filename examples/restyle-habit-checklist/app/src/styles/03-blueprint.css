@@ -1,0 +1,16 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;font-weight:400;background-color:#0b3d91;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px;color:#fff;min-height:100vh;padding:0 clamp(0px,4vw,48px)}
+.header{padding:28px 20px 14px;border-bottom:2px dashed #cfe3ff}
+.header h1{font-size:24px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.header .sub{font-size:15px;color:#cfe3ff;margin-top:6px;letter-spacing:.06em}
+.progress-bar{height:10px;background:transparent;margin:14px 20px 4px;border:1px solid #fff;border-radius:0;overflow:hidden}
+.progress-fill{height:100%;background:repeating-linear-gradient(135deg,#fff 0 4px,transparent 4px 8px);border-radius:0;transition:width .3s}
+.list{padding:8px 0}
+.item{display:flex;align-items:center;gap:16px;padding:14px 20px;background:rgba(11,61,145,.78);border-bottom:1px solid rgba(255,255,255,.55);cursor:pointer;min-height:64px}
+.item.done .label{text-decoration:line-through;text-decoration-thickness:1px;color:#b5d0ff}
+.checkbox{width:24px;height:24px;min-width:24px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0b3d91}
+.item.done .checkbox{background:#fff;border-color:#fff}
+.checkbox svg{width:14px;height:14px;opacity:0}
+.item.done .checkbox svg{opacity:1}
+.label{font-size:17px;font-weight:400;flex:1;letter-spacing:.04em}
+.streak{font-size:14px;color:#b5d0ff;margin-left:auto;white-space:nowrap;letter-spacing:.04em}
