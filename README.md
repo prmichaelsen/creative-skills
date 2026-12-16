@@ -92,6 +92,24 @@ gallery:
 - Output is `mocks/restyle-<slug>/index.html`
 - Use after a direction is chosen; use `variations` for open exploration
 
+### reframe
+
+Given one feature (in chat, as an argument, or an existing mock by URL or
+file path), builds it as **5 interaction models** in the same gallery:
+wizard, chat, canvas, list, card stack, and others where they fit.
+
+- The feature, its data, its goal and the visual style are identical in
+  every mock; only what the user does changes. The data and style are one
+  shared file injected into each mock, so they cannot drift
+- Each model is interactive enough to finish the main task: step through
+  the wizard, send a chat message, drag onto the canvas, swipe a card
+- Every model reaches the same confirmation, which the example's tests
+  check by driving all five
+- Output is `mocks/reframe-<slug>/index.html`; React + Vite when Node is
+  available, vanilla HTML otherwise
+- Use after the feature is settled; `variations` is for early exploration
+  and `restyle` is for appearance only
+
 ### Suggested flow
 
 ```
@@ -166,7 +184,7 @@ claude plugin install creative@creative-skills
 ```
 
 The skills run as `/creative:brainstorm`, `/creative:clarify`,
-`/creative:rename-session`, and `/creative:variations` in Claude Code
+`/creative:rename-session`, `/creative:variations`, and `/creative:reframe` in Claude Code
 sessions.
 
 Or from an open Claude Code session:
@@ -264,6 +282,21 @@ restyle <path or URL of a mock>
 restyle mocks/variations-habit-tracker/index.html
 restyle ./pricing-card.html
 restyle https://example.com/mock/dashboard
+```
+
+### reframe
+
+```
+reframe <feature>
+reframe <url or path to an existing mock>
+```
+
+**Examples:**
+
+```
+reframe book an appointment at a salon
+reframe the checkout flow in mocks/checkout/index.html
+reframe a filter control for a product list
 ```
 
 ### rename-session

@@ -1,0 +1,87 @@
+<!--@base-->
+<style>
+.wiz { display: flex; flex-direction: column; height: 100vh; max-width: 560px; margin: 0 auto; padding: 20px 16px 16px; }
+.steps { display: flex; gap: 6px; margin-bottom: 22px; }
+.steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps i.on { background: var(--acc); }
+.wiz h1 { margin-bottom: 4px; }
+.body { flex: 1; overflow: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; text-align: left;
+  padding: 10px 14px; border-radius: 14px; }
+.opt.sel { border-color: var(--acc); background: var(--accbg); box-shadow: inset 0 0 0 1px var(--acc); }
+.opt .name { font-weight: 600; }
+.opt .meta { color: var(--mut); font-size: 16px; }
+.dot { width: 40px; height: 40px; border-radius: 50%; background: var(--off); display: grid; place-items: center; font-weight: 700; flex: none; }
+.days { display: flex; gap: 8px; }
+.days button { flex: 1; }
+.days button.sel { background: var(--acc); color: #fff; border-color: var(--acc); }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.times button.sel { background: var(--acc); color: #fff; border-color: var(--acc); }
+.review { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; }
+.review div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.review div:last-child { border: 0; }
+.foot { display: flex; gap: 10px; }
+.foot .primary { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.foot .back { display: flex; align-items: center; gap: 4px; }
+</style>
+<div class="wiz" id="app"></div>
+<!--@data-->
+<script>
+var STEPS = ['Service', 'Stylist', 'Time', 'Review'];
+var s = { step: 0, service: null, stylist: null, day: 'tue', slot: null, done: false };
+var app = document.getElementById('app');
+
+function valid() {
+  return [!!s.service, !!s.stylist, !!s.slot, true][s.step];
+}
+function opts() {
+  if (s.step === 0) return DATA.services.map(function (x) {
+    return '<button class="opt' + (s.service === x.id ? ' sel' : '') + '" data-service="' + x.id + '">' +
+      '<span class="grow"><div class="name">' + x.name + '</div><div class="meta">' + x.mins + ' min</div></span>' +
+      '<span>$' + x.price + '</span></button>';
+  }).join('');
+  if (s.step === 1) return DATA.stylists.map(function (x) {
+    return '<button class="opt' + (s.stylist === x.id ? ' sel' : '') + '" data-stylist="' + x.id + '">' +
+      '<span class="dot">' + x.name[0] + '</span><span class="grow name">' + x.name + '</span></button>';
+  }).join('');
+  if (s.step === 2) {
+    var days = '<div class="days">' + DATA.days.map(function (d) {
+      return '<button class="' + (s.day === d.id ? 'sel' : '') + '" data-day="' + d.id + '">' + d.label + '</button>';
+    }).join('') + '</div>';
+    var times = '<div class="times">' + DATA.times.map(function (t) {
+      var id = s.day + '-' + t;
+      return '<button class="' + (s.slot === id ? 'sel' : '') + '" data-slot="' + id + '"' +
+        (isOpen(s.stylist, id) ? '' : ' disabled') + '>' + t + '</button>';
+    }).join('') + '</div>';
+    return days + times;
+  }
+  var b = { service: s.service, stylist: s.stylist, slot: s.slot };
+  return '<div class="review"><div><span class="mut">Service</span><b>' + byId(DATA.services, b.service).name + '</b></div>' +
+    '<div><span class="mut">Stylist</span><b>' + byId(DATA.stylists, b.stylist).name + '</b></div>' +
+    '<div><span class="mut">Time</span><b>' + slotLabel(b.slot) + '</b></div></div>';
+}
+function render() {
+  if (s.done) { app.innerHTML = bookedHTML(s); return; }
+  var titles = ['Choose a service', 'Choose a stylist', 'Pick a time', 'Review and book'];
+  app.innerHTML =
+    '<div class="steps">' + STEPS.map(function (_, i) { return '<i class="' + (i <= s.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    '<h1>' + titles[s.step] + '</h1>' +
+    '<div class="body">' + opts() + '</div>' +
+    '<div class="foot">' +
+      (s.step > 0 ? '<button class="back" data-back>' + ICON.back + 'Back</button>' : '') +
+      '<button class="primary" data-next' + (valid() ? '' : ' disabled') + '>' +
+        (s.step === 3 ? 'Book' + ICON.check : 'Next' + ICON.next) + '</button></div>';
+}
+app.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.service) s.service = t.dataset.service;
+  else if (t.dataset.stylist) { if (s.stylist !== t.dataset.stylist) s.slot = null; s.stylist = t.dataset.stylist; }
+  else if (t.dataset.day) { s.day = t.dataset.day; }
+  else if (t.dataset.slot) s.slot = t.dataset.slot;
+  else if ('back' in t.dataset) s.step--;
+  else if ('next' in t.dataset) { if (s.step === 3) s.done = true; else s.step++; }
+  else if ('reset' in t.dataset) { s = { step: 0, service: null, stylist: null, day: 'tue', slot: null, done: false }; }
+  render();
+});
+render();
+</script>

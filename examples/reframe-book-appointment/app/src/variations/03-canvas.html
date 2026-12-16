@@ -1,0 +1,88 @@
+<!--@base-->
+<style>
+.cv { display: flex; flex-direction: column; height: 100vh; max-width: 640px; margin: 0 auto; padding: 16px; gap: 14px; }
+.tray { display: flex; gap: 8px; flex-wrap: wrap; }
+.tok { touch-action: none; user-select: none; -webkit-user-select: none; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--acc);
+  background: var(--card); color: var(--acc); display: inline-flex; align-items: center; font-weight: 600; cursor: grab; }
+.tok.armed { background: var(--acc); color: #fff; }
+.tok.used { opacity: .35; }
+.ghost { position: fixed; z-index: 10; pointer-events: none; background: var(--acc); color: #fff; }
+.days { display: flex; gap: 8px; }
+.days button { flex: 1; }
+.days button.sel { background: var(--acc); color: #fff; border-color: var(--acc); }
+.board { display: grid; grid-template-columns: 52px repeat(4, 1fr); gap: 6px; align-items: stretch; }
+.board .h { text-align: center; color: var(--mut); padding: 4px 0; }
+.board .who { display: flex; align-items: center; font-weight: 600; }
+.cell { min-height: 64px; border-radius: 12px; border: 2px dashed var(--acc); background: var(--accbg); padding: 0; display: grid; place-items: center; }
+.cell.closed { border: 1px solid var(--line); background: repeating-linear-gradient(45deg, var(--off), var(--off) 6px, #e2dfd5 6px, #e2dfd5 12px); cursor: default; }
+.cell.over { background: #c9e4d9; border-style: solid; }
+.cell.bad { animation: shake .25s; border-color: #b3382c; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.cell .placed { background: var(--acc); color: #fff; border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; cursor: grab; touch-action: none; }
+.dock { margin-top: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; min-height: 68px; }
+</style>
+<div class="cv" id="app"></div>
+<!--@data-->
+<script>
+var s = { service: null, armed: null, day: 'tue', put: null, done: false };
+var app = document.getElementById('app'), ghost = null, drag = null;
+
+function render() {
+  if (s.done) { app.innerHTML = bookedHTML({ service: s.service, stylist: s.put.stylist, slot: s.put.slot }); return; }
+  var tray = DATA.services.map(function (x) {
+    var used = s.put && s.service === x.id;
+    return '<span class="tok' + (s.armed === x.id ? ' armed' : '') + (used ? ' used' : '') + '" data-tok="' + x.id + '">' + x.name + '</span>';
+  }).join('');
+  var days = DATA.days.map(function (d) { return '<button class="' + (s.day === d.id ? 'sel' : '') + '" data-day="' + d.id + '">' + d.label + '</button>'; }).join('');
+  var head = '<span></span>' + DATA.times.map(function (t) { return '<span class="h">' + t + '</span>'; }).join('');
+  var rows = DATA.stylists.map(function (st) {
+    return '<span class="who">' + st.name + '</span>' + DATA.times.map(function (t) {
+      var id = s.day + '-' + t, open = isOpen(st.id, id);
+      var here = s.put && s.put.stylist === st.id && s.put.slot === id;
+      return '<button class="cell' + (open ? '' : ' closed') + '" data-cell="' + st.id + '|' + id + '"' + (open ? '' : ' disabled') +
+        ' aria-label="' + st.name + ' ' + id + '">' + (here ? '<span class="placed" data-lift aria-label="' + byId(DATA.services, s.service).name + '">' + ICON.check + '</span>' : '') + '</button>';
+    }).join('');
+  }).join('');
+  var dock = s.put
+    ? '<span class="grow">' + summary({ service: s.service, stylist: s.put.stylist, slot: s.put.slot }) + '</span><button class="primary" data-confirm>Book</button>'
+    : '';
+  app.innerHTML = '<div class="tray">' + tray + '</div><div class="days">' + days + '</div><div class="board">' + head + rows + '</div>' +
+    '<div class="dock"' + (s.put ? '' : ' style="visibility:hidden"') + '>' + dock + '</div>';
+}
+function place(stylist, slot, svc) { s.service = svc; s.put = { stylist: stylist, slot: slot }; s.armed = null; if (slotDay(slot) !== s.day) s.day = slotDay(slot); }
+function cellAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest('[data-cell]'); }
+function reject(cell) { if (!cell) return; cell.classList.add('bad'); setTimeout(function () { cell.classList.remove('bad'); }, 300); }
+
+app.addEventListener('pointerdown', function (e) {
+  var tok = e.target.closest('[data-tok]'), lift = e.target.closest('[data-lift]');
+  var id = tok ? tok.dataset.tok : lift ? s.service : null; if (!id) return;
+  drag = { id: id, x: e.clientX, y: e.clientY, moved: false, from: lift ? 'cell' : 'tray', name: byId(DATA.services, id).name };
+  try { (e.target.closest('[data-tok],[data-lift]')).setPointerCapture(e.pointerId); } catch (err) {}
+});
+window.addEventListener('pointermove', function (e) {
+  if (!drag) return;
+  if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+  if (!drag.moved) { drag.moved = true; ghost = document.createElement('span'); ghost.className = 'tok ghost'; ghost.textContent = drag.name; document.body.appendChild(ghost); }
+  ghost.style.left = (e.clientX - 40) + 'px'; ghost.style.top = (e.clientY - 22) + 'px';
+  document.querySelectorAll('.cell.over').forEach(function (c) { c.classList.remove('over'); });
+  var c = cellAt(e.clientX, e.clientY); if (c && !c.disabled) c.classList.add('over');
+});
+window.addEventListener('pointerup', function (e) {
+  if (!drag) return;
+  var d = drag; drag = null;
+  if (ghost) { ghost.remove(); ghost = null; }
+  if (!d.moved) { if (d.from === 'tray') { s.armed = s.armed === d.id ? null : d.id; render(); } return; }
+  var c = cellAt(e.clientX, e.clientY);
+  if (c && !c.disabled) { var p = c.dataset.cell.split('|'); place(p[0], p[1], d.id); }
+  else { reject(c); if (d.from === 'cell') s.put = null; }
+  render();
+});
+app.addEventListener('click', function (e) {
+  var cell = e.target.closest('[data-cell]'), day = e.target.closest('[data-day]');
+  if (day) { s.day = day.dataset.day; render(); return; }
+  if (cell && s.armed && !cell.disabled) { var p = cell.dataset.cell.split('|'); place(p[0], p[1], s.armed); render(); return; }
+  if (e.target.closest('[data-confirm]')) { s.done = true; render(); return; }
+  if (e.target.closest('[data-reset]')) { s = { service: null, armed: null, day: 'tue', put: null, done: false }; render(); }
+});
+render();
+</script>

@@ -1,0 +1,82 @@
+<!--@base-->
+<style>
+.stack { display: flex; flex-direction: column; height: 100vh; max-width: 480px; margin: 0 auto; padding: 16px; gap: 16px; }
+.seg { display: flex; background: var(--off); border-radius: 14px; padding: 4px; gap: 4px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 10px; padding: 0 6px; white-space: nowrap; }
+.seg button.sel { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.deck { position: relative; flex: 1; min-height: 240px; }
+.card { position: absolute; inset: 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .2s; }
+.card.back1 { transform: scale(.95) translateY(14px); }
+.card.back2 { transform: scale(.90) translateY(28px); }
+.card.top { cursor: grab; transition: none; }
+.card.fly { transition: transform .25s, opacity .25s; opacity: 0; }
+.card .when { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.card .av { width: 72px; height: 72px; border-radius: 50%; background: var(--accbg); color: var(--acc); display: grid; place-items: center; font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+.card .stamp { position: absolute; top: 18px; padding: 4px 12px; border: 2px solid; border-radius: 8px; font-weight: 700; opacity: 0; }
+.card .stamp.yes { left: 18px; color: var(--acc); } .card .stamp.no { right: 18px; color: #b3382c; }
+.acts { display: flex; justify-content: center; gap: 24px; }
+.acts button { width: 64px; height: 64px; border-radius: 50%; padding: 0; display: grid; place-items: center; }
+.acts .primary { width: 64px; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 20px 16px 24px; box-shadow: 0 -8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 14px; }
+.sheet .btns { display: flex; gap: 10px; } .sheet .btns button { flex: 1; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+</style>
+<div class="stack" id="app"></div>
+<!--@data-->
+<script>
+var DECK = [];
+DATA.days.forEach(function (d) { DATA.times.forEach(function (t) { DATA.stylists.forEach(function (st) {
+  var id = d.id + '-' + t; if (isOpen(st.id, id)) DECK.push({ stylist: st.id, slot: id }); }); }); });
+var s = { service: 'cut', i: 0, sheet: false, done: false };
+var app = document.getElementById('app'), drag = null;
+
+function card(c, cls) {
+  var sv = byId(DATA.services, s.service), st = byId(DATA.stylists, c.stylist);
+  return '<div class="card ' + cls + '"><span class="stamp yes">BOOK</span><span class="stamp no">SKIP</span>' +
+    '<div class="av">' + st.name[0] + '</div><div class="when">' + slotLabel(c.slot).replace(' at ', '<br>') + '</div>' +
+    '<div>' + st.name + '</div><div class="mut">' + sv.name + ', ' + sv.mins + ' min, $' + sv.price + '</div></div>';
+}
+function render() {
+  if (s.done) { app.innerHTML = bookedHTML({ service: s.service, stylist: DECK[s.i].stylist, slot: DECK[s.i].slot }); return; }
+  var seg = '<div class="seg" role="radiogroup">' + DATA.services.map(function (x) {
+    return '<button class="' + (s.service === x.id ? 'sel' : '') + '" data-service="' + x.id + '" role="radio" aria-checked="' + (s.service === x.id) + '">' + x.name + '</button>'; }).join('') + '</div>';
+  var deck;
+  if (s.i >= DECK.length) deck = '<div class="card"><div class="empty"><h2>That is every open time</h2><button data-restart>Start over</button></div></div>';
+  else deck = [2, 1].filter(function (k) { return DECK[s.i + k]; }).map(function (k) { return card(DECK[s.i + k], 'back' + k); }).join('') + card(DECK[s.i], 'top');
+  var acts = '<div class="acts"><button data-skip aria-label="Skip">' + ICON.x + '</button><button class="primary" data-book aria-label="Book">' + ICON.check + '</button></div>';
+  var sheet = s.sheet ? '<div class="sheet"><h2>' + summary({ service: s.service, stylist: DECK[s.i].stylist, slot: DECK[s.i].slot }) + '</h2>' +
+    '<div class="btns"><button data-cancel>Back</button><button class="primary" data-confirm>Confirm</button></div></div>' : '';
+  app.innerHTML = seg + '<div class="deck">' + deck + '</div>' + (s.i < DECK.length ? acts : '') + sheet;
+}
+function fly(dir) {
+  var top = app.querySelector('.card.top'); if (!top) return;
+  top.classList.add('fly'); top.style.transform = 'translateX(' + dir * 420 + 'px) rotate(' + dir * 18 + 'deg)';
+  setTimeout(function () { if (dir > 0) s.sheet = true; else s.i++; render(); }, 240);
+}
+app.addEventListener('pointerdown', function (e) {
+  var c = e.target.closest('.card.top'); if (!c || s.sheet) return;
+  drag = { c: c, x: e.clientX }; c.setPointerCapture(e.pointerId);
+});
+window.addEventListener('pointermove', function (e) {
+  if (!drag) return; var dx = e.clientX - drag.x;
+  drag.c.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 20 + 'deg)';
+  drag.c.querySelector('.stamp.yes').style.opacity = Math.max(0, Math.min(1, dx / 90));
+  drag.c.querySelector('.stamp.no').style.opacity = Math.max(0, Math.min(1, -dx / 90));
+});
+window.addEventListener('pointerup', function (e) {
+  if (!drag) return; var dx = e.clientX - drag.x, c = drag.c; drag = null;
+  if (dx > 90) fly(1); else if (dx < -90) fly(-1); else { c.style.transition = 'transform .2s'; c.style.transform = ''; c.querySelectorAll('.stamp').forEach(function (m) { m.style.opacity = 0; }); }
+});
+app.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.service) s.service = t.dataset.service;
+  else if ('skip' in t.dataset) { fly(-1); return; }
+  else if ('book' in t.dataset) { fly(1); return; }
+  else if ('cancel' in t.dataset) s.sheet = false;
+  else if ('confirm' in t.dataset) s.done = true;
+  else if ('restart' in t.dataset) s.i = 0;
+  else if ('reset' in t.dataset) s = { service: 'cut', i: 0, sheet: false, done: false };
+  render();
+});
+render();
+</script>

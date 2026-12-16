@@ -1,0 +1,25 @@
+/* Shared by all five models, so only the interaction model differs. */
+:root { --bg:#f6f4ef; --ink:#1d1d1b; --mut:#6b6a63; --line:#dcd8cd; --acc:#1f6f5c;
+  --accbg:#e1efe9; --card:#fff; --off:#ebe8df; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg);
+  color: var(--ink); -webkit-text-size-adjust: 100%; overflow: hidden; }
+button, input { font: inherit; font-size: 16px; color: inherit; }
+button { cursor: pointer; min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); padding: 0 16px; touch-action: manipulation; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+h1 { font-size: 24px; line-height: 1.2; margin: 0; }
+h2 { font-size: 18px; margin: 0; }
+.mut { color: var(--mut); }
+.row { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; }
+.booked { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+  padding: 32px 20px; }
+.booked .badge { width: 56px; height: 56px; border-radius: 50%; background: var(--accbg);
+  color: var(--acc); display: grid; place-items: center; }
+.booked .badge .ic { width: 28px; height: 28px; }
+.booked .sum { font-size: 18px; font-weight: 600; margin: 0; }
