@@ -22,19 +22,22 @@ Hash routes: `#v1`, `#v2`, ... for full screen; `#` or no hash for gallery.
 - `resources/mock-gallery.css` — the styles
 - `resources/widget-host.html` — stand-in host page template for
   widget mocks
-- `resources/check-render.js` — render check: confirms every variation
-  shows its own content (see "Verify" below)
+- `resources/check-render.js` — render and quality check: confirms every
+  variation shows its own content, and that tap targets, control fonts and
+  captions follow the mock rules (see "Verify" below)
 
 ## How a skill uses it
 
 ### 1. Provide the files
 
 Copy both files into the output directory (next to `index.html`). If you
-have the full repo checked out, copy from `resources/`. Otherwise fetch:
+have the full repo checked out, copy from `resources/`; an installed
+plugin's directory counts as the checkout. Otherwise fetch the pinned
+commit, never the `main` branch:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
 ```
 
 Do not edit these files. All skills share the same component; edits in one
@@ -172,8 +175,25 @@ npm i -D playwright && npx playwright install chromium
 node resources/check-render.js mocks/variations-<slug>/index.html
 ```
 
-It catches empty and truncated mocks. It cannot tell a wrong mock from a
-right one, so also screenshot each variation and look at it.
+On the 390x844 full-screen frame it also checks, per variation:
+
+- **Tap targets:** every interactive element is at least 44x44 CSS px. A
+  checkbox or radio inside a `<label>` counts as the label's box; a link
+  inside running text is exempt.
+- **Text controls:** `input`, `select`, `textarea` and buttons that show
+  text compute to 16px or larger. Icon-only buttons are exempt from the
+  size rule but need an accessible name (`aria-label`, `title`, or an svg
+  `<title>`).
+- **Instructional captions:** text that tells the viewer how to use the
+  mock ("Tap any alert to mute that kind"). A mock contains only the UI.
+  This is a heuristic and prints `WARN`; `--strict` fails the run on it.
+
+Tap-target, font and name problems print `FAIL` and exit 1. Pass
+`--no-quality` to run only the render checks. Fix the mock, not the check.
+
+It catches empty and truncated mocks and these three rule breaks. It cannot
+tell a wrong mock from a right one, so also screenshot each variation and
+look at it.
 `examples/mock-gallery/tests/variations-render.spec.js` is the same idea as
 a Playwright test with per-variation expected content (a selector and text
 from inside each variation).

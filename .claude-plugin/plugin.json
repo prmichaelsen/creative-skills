@@ -1,6 +1,6 @@
 {
   "name": "creative",
-  "description": "Creative and technical ideation skills. brainstorm: 5x5 + bonus structured brainstorm on any topic. clarify: three-stage loop (Ask / Address / Record) to narrow options and document decisions. rename-session: retitle a Claude Code Remote session after what it is working on, with an opt-in Stop hook that keeps its context marker current.",
+  "description": "Creative and technical ideation skills. brainstorm: 5x5 + bonus structured brainstorm on any topic. clarify: three-stage loop (Ask / Address / Record) to narrow options and document decisions. variations: five distinct UI mocks of one screen in a switchable gallery. restyle: one mock in N visual styles, markup unchanged. reframe: one feature in five interaction models. states: one mock in 19 edge-case states (empty, loading, error, long text, 500 items, RTL). revoice: every string of a page rewritten in 10 voices. critique: heuristic design review with measured tap targets and contrast. talkaloud: a fresh tester narrates and scores a mock from screenshots. rename-session: retitle a Claude Code Remote session after what it is working on, with an opt-in Stop hook that keeps its context marker current.",
   "version": "1.3.0",
   "author": {
     "name": "Patrick Michaelsen",
