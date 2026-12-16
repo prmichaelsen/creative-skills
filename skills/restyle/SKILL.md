@@ -219,6 +219,8 @@ pinned commit:
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-restyle.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-base.js
 ```
 
 Never use the `main` branch URL: `main` can change and would alter an
