@@ -182,7 +182,8 @@ Fix: `max-width: 640px; margin: 0 auto` on `.header`, `.progress-bar` and
 
 ### C13. Severity 4. N3 User control and freedom.
 Element: `#done` (the "All done!" overlay, `.done-screen.show`).
-Evidence: observed. Tapping Done on cards 1 to 5 shows the overlay while
+Evidence: observed (`evidence/c13-swipe-cards-after-five-done.png`, the
+overlay mid-fade behind card 6). Tapping Done on cards 1 to 5 shows it while
 the screen is on card 6 ("6 / 6"); `toggle()` advances first and then tests
 the position, so it fires on reaching the last card, not on finishing. The
 overlay has `pointer-events: all` and no dismiss control. Pressing Prev
@@ -204,7 +205,8 @@ Fix: Fill it from the same array as the position counter, for example
 ### C15. Severity 3. N4 Consistency and standards.
 Element: `.card-btn.skip` and `.card-btn.check` on a done habit (the
 "Journal" card).
-Evidence: measured. Both buttons compute to rgb(74, 222, 128).
+Evidence: measured and observed (`evidence/c15-swipe-cards-done-card.png`).
+Both buttons compute to rgb(74, 222, 128).
 Finding: On a done card, Skip and Done are the same green, so the screen
 shows neither as the current answer.
 Fix: Keep Skip neutral in every state. Fill only Done, and only when the
@@ -353,10 +355,12 @@ Fix: `max-width: 640px; margin: 0 auto` on `.top` and `#table`.
 
 ### C28. Severity 3. N1 Visibility of system status.
 Element: `.strip-wrap` (six rows) and the "Today" `.day-cell` in each.
-Evidence: observed and measured. At 390px each strip is 476px wide inside a
-390px scroller with the scrollbar hidden (`scrollbar-width: none`). The
-"Today" cell starts at x=432, off screen. The screenshot shows the strip
-cut at the 12th day with no cue that it continues.
+Evidence: observed and measured (phone screenshot
+`examples/variations-habit-tracker/screenshots/phone-v5.png`). At 390px each
+strip is 476px wide inside a 390px scroller with the scrollbar hidden
+(`scrollbar-width: none`). The "Today" cell starts at x=432, off screen. The
+screenshot shows the strip cut at the 12th day with no cue that it
+continues.
 Finding: The cell that records today, and its label, are hidden on a
 phone. Each row scrolls on its own, so rows drift out of line with each
 other.
