@@ -11,7 +11,29 @@ class MockGallery extends HTMLElement {
     this._openPickerVi = null;
     this._onHash = this._onHash.bind(this);
     this._onDocClick = this._onDocClick.bind(this);
+    this._onViewport = this._onViewport.bind(this);
+    // Phone widths get a bottom sheet; wider viewports get the side panel.
+    // Keep this value in step with the @media rule in mock-gallery.css and
+    // the breakpoint stated in MOCK-GALLERY.md.
+    this._phoneQuery = window.matchMedia('(max-width: 640px)');
   }
+
+  // "Auto-collapse on swap" (desktop only). On by default; the choice is
+  // remembered in localStorage under mg-auto-collapse.
+  get _autoCollapse() {
+    try { return localStorage.getItem('mg-auto-collapse') !== '0'; }
+    catch (e) { return true; }
+  }
+
+  set _autoCollapse(on) {
+    try { localStorage.setItem('mg-auto-collapse', on ? '1' : '0'); }
+    catch (e) { /* storage unavailable: the choice lasts until reload */ }
+  }
+
+  get _isPhone() { return this._phoneQuery.matches; }
+
+  // The panel stays open across swaps only on desktop with the toggle off.
+  get _pinned() { return !this._isPhone && !this._autoCollapse; }
 
   connectedCallback() {
     // If the parser is still filling this element, wait: the <template>
@@ -46,12 +68,14 @@ class MockGallery extends HTMLElement {
 
     window.addEventListener('hashchange', this._onHash);
     document.addEventListener('click', this._onDocClick, true);
+    this._phoneQuery.addEventListener('change', this._onViewport);
     this._render();
   }
 
   disconnectedCallback() {
     window.removeEventListener('hashchange', this._onHash);
     document.removeEventListener('click', this._onDocClick, true);
+    this._phoneQuery.removeEventListener('change', this._onViewport);
   }
 
   // Read-only view of the parsed variations: [{ label, src }]. Used by
@@ -67,11 +91,16 @@ class MockGallery extends HTMLElement {
   }
 
   _render() {
+    // A pinned panel (desktop, auto-collapse off) survives a swap from one
+    // variation to another; every other case starts closed.
+    const keepOpen = this._tabOpen && this._pinned &&
+      this.querySelector('.mg-fullscreen') !== null;
     this._tabOpen = false;
     this._openPickerVi = null;
     const v = this._current;
     if (v !== null) {
       this._renderFullscreen(v);
+      if (keepOpen) this._openTab();
     } else {
       this._renderGallery();
     }
@@ -79,15 +108,20 @@ class MockGallery extends HTMLElement {
 
   _onHash() { this._render(); }
 
+  // Crossing the phone breakpoint swaps sheet and side panel: close it.
+  _onViewport() { if (this._tabOpen) this._closeTab(); }
+
   _onDocClick(e) {
     // Close any open picker when clicking outside it.
     if (!e.target.closest('.mg-pick-btn') && !e.target.closest('.mg-picker')) {
       this.querySelectorAll('.mg-picker').forEach(p => p.remove());
       if (!e.target.closest('.mg-pick-btn')) this._openPickerVi = null;
     }
-    // Close nav panel when clicking in the fullscreen backdrop.
+    // Close nav panel when clicking in the fullscreen backdrop. A pinned
+    // panel stays open; only the tab closes it.
     if (
       this._tabOpen &&
+      !this._pinned &&
       !e.target.closest('#mg-tab') &&
       !e.target.closest('#mg-tab-panel')
     ) {
@@ -222,10 +256,29 @@ class MockGallery extends HTMLElement {
     );
     fs.appendChild(tab);
 
-    // Navigation panel (slides from right)
+    // Scrim: on phones it covers the mock while the sheet is open, so a tap
+    // outside the sheet dismisses it (taps inside the iframe never reach
+    // this document).
+    const scrim = document.createElement('div');
+    scrim.className = 'mg-scrim';
+    scrim.id = 'mg-scrim';
+    scrim.addEventListener('click', () => this._closeTab());
+    fs.appendChild(scrim);
+
+    // Navigation panel: side panel on desktop, bottom sheet on phones.
     const panel = document.createElement('div');
     panel.className = 'mg-tab-panel';
     panel.id = 'mg-tab-panel';
+
+    // Grab handle (phones): drag down to dismiss.
+    const handle = document.createElement('div');
+    handle.className = 'mg-sheet-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    handle.innerHTML = '<span></span>';
+    this._bindSheetDrag(handle, panel);
+    panel.appendChild(handle);
+
+    panel.appendChild(this._buildToggle());
 
     const galleryBtn = this._navBtn(this._iconBack(), 'Gallery');
     galleryBtn.addEventListener('click', () => { location.hash = '#'; });
@@ -263,8 +316,16 @@ class MockGallery extends HTMLElement {
     this._vars.forEach((vv, i) => {
       const item = document.createElement('div');
       item.className = 'mg-var-item' + (i === idx ? ' active' : '');
+      item.setAttribute('role', 'button');
+      item.tabIndex = 0;
       item.textContent = `v${i + 1} — ${vv.label}`;
       item.addEventListener('click', () => { location.hash = `#v${i + 1}`; });
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          location.hash = `#v${i + 1}`;
+        }
+      });
       varList.appendChild(item);
     });
     panel.appendChild(varList);
@@ -288,18 +349,83 @@ class MockGallery extends HTMLElement {
 
   _openTab() {
     this._tabOpen = true;
-    const tab = this.querySelector('#mg-tab');
-    const panel = this.querySelector('#mg-tab-panel');
-    tab?.classList.replace('tucked', 'open');
-    panel?.classList.add('open');
+    this._syncPanel();
   }
 
   _closeTab() {
     this._tabOpen = false;
+    this._syncPanel();
+  }
+
+  // Apply _tabOpen to the DOM: tab, panel, scrim, and whether the mock
+  // narrows beside a pinned panel.
+  _syncPanel() {
+    const open = this._tabOpen;
     const tab = this.querySelector('#mg-tab');
     const panel = this.querySelector('#mg-tab-panel');
-    tab?.classList.replace('open', 'tucked');
-    panel?.classList.remove('open');
+    const scrim = this.querySelector('#mg-scrim');
+    const fs = this.querySelector('.mg-fullscreen');
+    if (tab) {
+      tab.classList.toggle('open', open);
+      tab.classList.toggle('tucked', !open);
+    }
+    if (panel) {
+      panel.classList.toggle('open', open);
+      panel.style.transform = '';
+      panel.style.transition = '';
+    }
+    if (scrim) scrim.classList.toggle('open', open);
+    if (fs) fs.classList.toggle('mg-docked', open && this._pinned);
+  }
+
+  // "Auto-collapse on swap" switch, shown in the side panel only.
+  _buildToggle() {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'mg-toggle';
+    row.setAttribute('role', 'switch');
+    row.setAttribute('aria-checked', String(this._autoCollapse));
+    row.innerHTML = '<span class="mg-toggle-text">Auto-collapse on swap' +
+      '</span><span class="mg-toggle-track" aria-hidden="true">' +
+      '<span class="mg-toggle-knob"></span></span>';
+    row.addEventListener('click', () => {
+      this._autoCollapse = !this._autoCollapse;
+      row.setAttribute('aria-checked', String(this._autoCollapse));
+      this._syncPanel();
+    });
+    return row;
+  }
+
+  // Swipe down on the sheet handle to dismiss. Past 80px (or a quick flick)
+  // the sheet closes; otherwise it springs back.
+  _bindSheetDrag(handle, panel) {
+    let startY = null;
+    let startT = 0;
+    let dy = 0;
+    handle.addEventListener('pointerdown', e => {
+      startY = e.clientY;
+      startT = e.timeStamp;
+      dy = 0;
+      panel.style.transition = 'none';
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove', e => {
+      if (startY === null) return;
+      dy = Math.max(0, e.clientY - startY);
+      panel.style.transform = `translateY(${dy}px)`;
+    });
+    const end = e => {
+      if (startY === null) return;
+      const fast = dy > 24 && (e.timeStamp - startT) < 250;
+      startY = null;
+      if (dy > 80 || fast) this._closeTab();
+      else {
+        panel.style.transition = '';
+        panel.style.transform = '';
+      }
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
   }
 
   // ── Icons (inline SVG) ─────────────────────────────────────────────────────

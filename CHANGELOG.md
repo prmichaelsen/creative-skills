@@ -3,6 +3,15 @@
 All notable changes to the `creative` plugin. The version lives in
 `.claude-plugin/plugin.json`. Newest first.
 
+## 1.5.0 - 2026-12-16
+
+- `<mock-gallery>` navigation panel: on phones (640px and narrower) it is
+  a bottom sheet that closes on tap-outside, swipe down, or picking a
+  variation. On desktop it is the side panel with an "Auto-collapse on
+  swap" switch (on by default, remembered); when off, the panel stays
+  open and the mock narrows beside it. The tucked tab is unchanged.
+  Skills that fetch the gallery files are re-pinned to the new commit.
+
 ## 1.4.0 - 2026-12-16
 
 New skills:

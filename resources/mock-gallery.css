@@ -169,6 +169,12 @@
   display: block;
 }
 
+/* Desktop with auto-collapse off: the panel stays open and the mock
+   narrows to the space beside it. Keep 220px in step with .mg-tab-panel. */
+.mg-fullscreen.mg-docked .mg-fullscreen-iframe {
+  width: calc(100% - 220px);
+}
+
 /* ───── Tucked tab trigger ───── */
 
 .mg-tab {
@@ -234,6 +240,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
+  min-height: 44px;
   background: #2a2a2a;
   border: 1px solid #3a3a3a;
   border-radius: 8px;
@@ -268,6 +275,9 @@
 }
 
 .mg-var-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 10px;
   border-radius: 6px;
   font-family: system-ui, sans-serif;
@@ -286,4 +296,134 @@
   background: #2d2d2d;
   color: #fff;
   font-weight: 600;
+}
+
+/* ───── Auto-collapse toggle (side panel only) ───── */
+
+.mg-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px 8px 12px;
+  margin-bottom: 6px;
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #ddd;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mg-toggle-text { flex: 1; }
+
+/* The 44x44 hit area is the whole row; the track is drawn inside it. */
+.mg-toggle-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  margin-right: 4px;
+  border-radius: 13px;
+  background: #3a3a3a;
+  transition: background 0.15s;
+}
+
+.mg-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bbb;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.mg-toggle[aria-checked="true"] .mg-toggle-track { background: #3d7a4f; }
+.mg-toggle[aria-checked="true"] .mg-toggle-knob {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+.mg-toggle:focus-visible,
+.mg-nav-btn:focus-visible,
+.mg-var-item:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+/* Scrim and sheet handle exist only on phones. */
+.mg-scrim,
+.mg-sheet-handle { display: none; }
+
+/* ───── Phone: bottom sheet ─────
+   Breakpoint: 640px and narrower. Keep in step with the matchMedia query
+   in mock-gallery.js and the breakpoint stated in MOCK-GALLERY.md. */
+
+@media (max-width: 640px) {
+  .mg-toggle { display: none; }
+
+  .mg-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 104;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s;
+  }
+
+  .mg-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mg-tab-panel {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 70vh;
+    max-height: 70dvh;
+    border-left: none;
+    border-top: 1px solid #333;
+    border-radius: 16px 16px 0 0;
+    padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+    transform: translateY(100%);
+    overscroll-behavior: contain;
+  }
+
+  .mg-tab-panel.open { transform: translateY(0); }
+
+  .mg-sheet-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 44px;
+    margin: 0 -16px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .mg-sheet-handle span {
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: #555;
+  }
+
+  /* While the sheet is open it, and the scrim, are the way out. */
+  .mg-tab.open {
+    opacity: 0;
+    pointer-events: none;
+  }
 }

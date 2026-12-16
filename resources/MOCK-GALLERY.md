@@ -12,9 +12,32 @@ gallery of scaled desktop and mobile frames. Used by gallery-output skills
 any other variation. Clicking anywhere on a frame opens it full screen.
 
 **Full-screen view:** The variation fills the viewport. A tab tucked about
-60% past the right edge, above the safe area, slides out a navigation
-panel with links to Gallery, Previous, Next, and all variations by label.
+60% past the right edge, above the safe area, opens a navigation panel
+with links to Gallery, Previous, Next, and all variations by label.
 Hash routes: `#v1`, `#v2`, ... for full screen; `#` or no hash for gallery.
+
+**Navigation panel by width.** The panel has two layouts. The breakpoint
+is **640px**: a viewport 640 CSS px wide or narrower is a phone, anything
+wider is desktop. 640px keeps every phone in portrait (390 to 430px) in
+the sheet and gives a landscape phone or tablet the side panel; the
+220px panel then leaves at least 420px for the mock. The value lives in
+two places that must change together: the `@media (max-width: 640px)`
+rule in `mock-gallery.css` and the `matchMedia` query in
+`mock-gallery.js`.
+
+- **Phone (640px and narrower): bottom sheet.** The panel rises from the
+  bottom edge, above the bottom safe area, at most 70% of the screen
+  high. It closes on a tap outside it, on a swipe down on its grab
+  handle, and whenever a variation is picked. There is no
+  auto-collapse setting on phones.
+- **Desktop (wider than 640px): side panel.** A 220px column on the right
+  with an "Auto-collapse on swap" switch at the top, on by default. On,
+  picking a variation closes the panel; it also closes on a click
+  outside it. Off, the panel stays open across picks and the mock
+  narrows to the space beside it instead of sitting under the panel;
+  only the tab closes it. The choice is stored in `localStorage` under
+  `mg-auto-collapse` (`1` on, `0` off) and survives reloads. A stored
+  "off" has no effect on a phone.
 
 ## Files
 
