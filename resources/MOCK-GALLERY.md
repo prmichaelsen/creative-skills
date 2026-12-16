@@ -59,8 +59,8 @@ plugin's directory counts as the checkout. Otherwise fetch the pinned
 commit, never the `main` branch:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.css
 ```
 
 Do not edit these files. All skills share the same component; edits in one

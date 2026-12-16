@@ -240,8 +240,8 @@ Take the gallery files from `resources/` if the repo is checked out, else
 from the pinned commit. Never from `main`, and do not edit them:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.css
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 ```
 

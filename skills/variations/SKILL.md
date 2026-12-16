@@ -201,8 +201,8 @@ not part of the output.
 **If neither is on disk:** fetch from the pinned commit:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.css
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 ```
 

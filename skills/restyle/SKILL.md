@@ -253,8 +253,8 @@ If the repo is checked out, copy `resources/mock-gallery.js` and
 pinned commit:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/2482178/resources/mock-gallery.css
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-restyle.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/d27c979/skills/restyle/scripts/check-base.js
