@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading list</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#faf8f4;color:#1d1b17;min-height:100vh}
+.screen{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.top h1{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.count{font-size:15px;color:#7a746a}
+.add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:20px}
+.add input{font:inherit;font-size:16px;height:44px;padding:0 12px;border:1px solid #d9d3c7;border-radius:8px;background:#fff;color:inherit;min-width:0}
+.add button{font:inherit;font-size:16px;font-weight:600;height:44px;padding:0 16px;border:0;border-radius:8px;background:#2f5d50;color:#fff;display:flex;align-items:center;gap:6px;cursor:pointer}
+.add button svg{width:18px;height:18px}
+.list{list-style:none;border-top:1px solid #e6e0d4}
+.book{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid #e6e0d4}
+.cover{width:52px;height:74px;border-radius:4px;object-fit:cover;background:#e6e0d4}
+.title{font-size:17px;font-weight:600;line-height:1.3}
+.author{font-size:15px;color:#7a746a;margin-top:2px}
+.desc{font-size:15px;line-height:1.45;margin-top:6px}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:#7a746a;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="top">
+    <h1>Reading list</h1>
+    <span class="count">3 books</span>
+  </header>
+  <form class="add" onsubmit="return false">
+    <input type="text" placeholder="Book title" aria-label="Book title">
+    <input type="text" placeholder="Author" aria-label="Author">
+    <button type="submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Add
+    </button>
+  </form>
+  <ul class="list">
+    <li class="book">
+      <img class="cover" alt="Cover of The Left Hand of Darkness" width="52" height="74" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 74'%3E%3Crect width='52' height='74' fill='%232f5d50'/%3E%3Crect x='8' y='12' width='36' height='4' rx='2' fill='white' opacity='.85'/%3E%3Crect x='8' y='20' width='24' height='4' rx='2' fill='white' opacity='.55'/%3E%3C/svg%3E">
+      <div class="info">
+        <h2 class="title">The Left Hand of Darkness</h2>
+        <p class="author">Ursula K. Le Guin</p>
+        <p class="desc">An envoy to a winter planet where people have no fixed sex.</p>
+      </div>
+      <div class="meta"><span>304 pages</span><span>1,204 readers</span></div>
+    </li>
+    <li class="book">
+      <img class="cover" alt="Cover of Braiding Sweetgrass" width="52" height="74" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 74'%3E%3Crect width='52' height='74' fill='%238a4b2d'/%3E%3Crect x='8' y='12' width='36' height='4' rx='2' fill='white' opacity='.85'/%3E%3Crect x='8' y='20' width='24' height='4' rx='2' fill='white' opacity='.55'/%3E%3C/svg%3E">
+      <div class="info">
+        <h2 class="title">Braiding Sweetgrass</h2>
+        <p class="author">Robin Wall Kimmerer</p>
+        <p class="desc">Indigenous wisdom and the teachings of plants.</p>
+      </div>
+      <div class="meta"><span>391 pages</span><span>2,877 readers</span></div>
+    </li>
+    <li class="book">
+      <img class="cover" alt="Cover of The Dispossessed" width="52" height="74" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 74'%3E%3Crect width='52' height='74' fill='%233b4a7a'/%3E%3Crect x='8' y='12' width='36' height='4' rx='2' fill='white' opacity='.85'/%3E%3Crect x='8' y='20' width='24' height='4' rx='2' fill='white' opacity='.55'/%3E%3C/svg%3E">
+      <div class="info">
+        <h2 class="title">The Dispossessed</h2>
+        <p class="author">Ursula K. Le Guin</p>
+        <p class="desc">A physicist leaves an anarchist moon for its wealthy twin.</p>
+      </div>
+      <div class="meta"><span>387 pages</span><span>956 readers</span></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

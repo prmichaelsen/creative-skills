@@ -110,6 +110,22 @@ wizard, chat, canvas, list, card stack, and others where they fit.
 - Use after the feature is settled; `variations` is for early exploration
   and `restyle` is for appearance only
 
+### states
+
+Given an existing mock or component (a URL or a file path), shows it in
+**every state and under stress**, one case per gallery entry, in desktop
+(1280x800) and mobile (390x844) frames:
+
+- States: empty, loading, error, full
+- Stress cases: long words (40 characters, a pasted URL, a German
+  compound, a name with no spaces), long copy, long input, 1, 2 and 500
+  items, emoji / right-to-left / very large numbers / missing images, and
+  a 320 px width
+- The design is not changed to survive the cases; the gallery shows where
+  it breaks
+- Output is `mocks/states-<slug>/index.html`; React + Vite (singlefile)
+  when Node is available, vanilla HTML otherwise
+
 ### Suggested flow
 
 ```
@@ -184,7 +200,8 @@ claude plugin install creative@creative-skills
 ```
 
 The skills run as `/creative:brainstorm`, `/creative:clarify`,
-`/creative:rename-session`, `/creative:variations`, and `/creative:reframe` in Claude Code
+`/creative:rename-session`, `/creative:variations`, `/creative:reframe`, and
+`/creative:states` in Claude Code
 sessions.
 
 Or from an open Claude Code session:
@@ -299,6 +316,20 @@ reframe the checkout flow in mocks/checkout/index.html
 reframe a filter control for a product list
 ```
 
+### states
+
+```
+states <url or file path>
+```
+
+**Examples:**
+
+```
+states mocks/variations-habit-tracker/index.html
+states ./checkout.html
+states https://example.com/prototype
+```
+
 ### rename-session
 
 ```
@@ -333,8 +364,9 @@ variation API, widget-mock usage, and React/Vite output instructions.
 
 **Examples:** `examples/mock-gallery/index.html` (three variations, Playwright
 tests at 390 px and 1280 px, including a per-variation render test),
-`examples/variations-habit-tracker/` (React + Vite singlefile build) and
-`examples/variations-vanilla-minimal/` (no build). `resources/check-render.js`
+`examples/variations-habit-tracker/` (React + Vite singlefile build),
+`examples/variations-vanilla-minimal/` (no build), and
+`examples/states-reading-list/` (19 cases, React + Vite). `resources/check-render.js`
 checks that every variation in a built gallery renders its own content.
 
 ---
