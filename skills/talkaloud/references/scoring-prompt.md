@@ -5,7 +5,9 @@ You have now tried the same goal {{runs}} time(s). Here is what happened:
 Now score the experience. Answer with exactly one JSON object and nothing
 else (no code fence).
 
-Every score is 1 to 5, where 5 is the best for the app. Each score cites
+Every score is 1 to 5, where 5 is the best for the app, except frustration,
+where 5 is the worst (it reads the same way as the severity of each item in
+the frustrations list below). Each score cites
 one screen as "run.screen" using the numbers you were given (for example
 "1.3" is the third screen of run 1; screens count from 1) and says whether the reason is `apparent` (you saw
 it on a screen) or `inferred` (you are assuming it from convention or from
@@ -13,14 +15,14 @@ what a screen does not show). If you could not know, say `inferred`.
 
 Measures:
 
-- frustration: 5 = nothing got in your way, 1 = you would have quit.
+- frustration: 1 = nothing got in your way, 5 = you would have quit.
 - discoverability: 5 = what you needed was in plain view or easy to find,
   1 = you could not find the way.
 - intuition: 5 = every control did what it looked like it would do, 1 =
   you were surprised again and again.
-- learnability: 5 = after one run you were quick and sure (compare your
-  two runs), 1 = the second run was as lost as the first. If you only
-  did one run, score from what the first run taught you and say so.
+- learnability: 5 = on the second run you were quick and sure, 1 = the
+  second run was as lost as the first. Compare your two runs: the screens
+  you needed, the actions you took, the doubts you had.
 - power_user_scaling: would this keep working for someone using it daily,
   with ten times as much in it, wanting shortcuts? 5 = clearly yes, 1 =
   clearly no. This is mostly `inferred`; say so.
@@ -41,7 +43,7 @@ Shape:
 
 {
   "scores": {
-    "frustration":        {"score": 4, "step": "1.3", "evidence": "apparent", "why": "..."},
+    "frustration":        {"score": 2, "step": "1.3", "evidence": "apparent", "why": "..."},
     "discoverability":    {"score": 4, "step": "1.1", "evidence": "apparent", "why": "..."},
     "intuition":          {"score": 4, "step": "1.2", "evidence": "apparent", "why": "..."},
     "learnability":       {"score": 4, "step": "2.1", "evidence": "apparent", "why": "..."},

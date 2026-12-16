@@ -4,7 +4,8 @@
 //
 // Usage:  node report.js <dir/transcript.json> [--strict]
 //
-// Fails (exit 1) on: a missing screenshot, a score outside 1 to 5, a measure
+// Fails (exit 1) on: fewer than two runs (learnability needs the second), a
+// missing screenshot, a score outside 1 to 5, a measure
 // that is missing, a cited step that does not exist, an evidence tag that is
 // not "apparent" or "inferred", a severity or impact outside 1 to 5.
 // Warns when a run has not been checked against its last screen
@@ -15,7 +16,7 @@ const path = require('path');
 
 const SCALES = ['frustration', 'discoverability', 'intuition', 'learnability',
   'power_user_scaling', 'visual_appeal', 'delight'];
-const NAMES = { frustration: 'Frustration (5 = none)', discoverability: 'Discoverability',
+const NAMES = { frustration: 'Frustration (5 = would give up)', discoverability: 'Discoverability',
   intuition: 'Intuition', learnability: 'Learnability', power_user_scaling: 'Power-user scaling',
   visual_appeal: 'Visual appeal', delight: 'Delight' };
 const ACTIONS = ['tap', 'swipe', 'scroll', 'type', 'key', 'done', 'give_up'];
@@ -33,6 +34,7 @@ function validate(t, dir) {
   const ev = (v, where) => { if (!['apparent', 'inferred'].includes(v)) errs.push(`${where}: evidence must be "apparent" or "inferred", got "${v}"`); };
   if (!t.meta || !t.meta.goal || !t.meta.mock) errs.push('meta.goal and meta.mock are required');
   if (!Array.isArray(t.runs) || !t.runs.length) { errs.push('no runs'); return { errs, warns }; }
+  if (t.runs.length < 2) errs.push('learnability needs a second run of the same goal by the same tester: run it again with --runs 2');
   t.runs.forEach((r, i) => {
     if (!r.steps || !r.steps.length) errs.push(`run ${i + 1}: no steps`);
     (r.steps || []).forEach(s => {
@@ -78,6 +80,8 @@ function render(t) {
   const sizeText = { phone: 'phone, 390x844', desktop: 'desktop, 1280x800' }[m.size] || m.size;
   L.push(`# talkaloud: ${m.variation || path.basename(m.mock)}`, '');
   L.push(`**Goal:** ${m.goal}`, '');
+  if (m.brainstorm) L.push(`**Goal source:** none was given, so it was picked from [${m.brainstorm.file}](${m.brainstorm.file}) ` +
+    `(goal ${m.brainstorm.index} of ${m.brainstorm.count} picked).`, '');
   L.push(`**Mock:** \`${m.mock}\`${m.variation ? `, variation "${m.variation}"` : ''}. ${sizeText}. ` +
     `Tester: a fresh ${m.model} session that saw only the goal and screenshots. ${m.date}.`, '');
   L.push('## Result', '', '| Run | Tester | Actions | Checked against its last screen |', '|-----|--------|---------|---------------------------------|');
@@ -86,8 +90,10 @@ function render(t) {
   L.push('');
   if (t.runs.length > 1) L.push(`Run 2 needed ${t.runs[1].actions} action(s) against ${t.runs[0].actions} in run 1.`, '');
   if (rep.summary) L.push(`> ${rep.summary}`, '');
-  L.push('## Scores', '', 'Each score is 1 to 5 and 5 is best for the design. Evidence says whether the tester',
-    'saw the reason on a screen (apparent) or assumed it from convention (inferred).', '',
+  L.push('## Scores', '', 'Each score is 1 to 5 and 5 is best for the design, except Frustration, which reads',
+    'the same way as the severity of each item in the Frustrations list: 5 = would give up.',
+    'Evidence says whether the tester saw the reason on a screen (apparent) or assumed it from',
+    'convention (inferred).', '',
     '| Measure | Score | Evidence | Step | Why |', '|---------|-------|----------|------|-----|');
   SCALES.forEach(k => { const s = rep.scores[k]; L.push(`| ${NAMES[k]} | ${s.score} | ${s.evidence} | ${stepLink(s.step)} | ${cell(s.why)} |`); });
   L.push('');
@@ -118,7 +124,7 @@ function render(t) {
   L.push('## Limits', '',
     'The tester saw screenshots only, never the source or a live page. It said what it would do and the',
     'next screen was captured for it; where the mock showed nothing, the tester was told so. It cannot',
-    'perceive animation, hover, sound, or timing, and it is one reader on one run, not a user study.',
+    'perceive animation, hover, sound, or timing, and it is one reader and two tries, not a user study.',
     'Treat "inferred" findings as questions to check with a person.', '');
   return L.join('\n');
 }
