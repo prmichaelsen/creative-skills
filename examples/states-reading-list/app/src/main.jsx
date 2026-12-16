@@ -3,7 +3,11 @@ import './mock-gallery.css';
 import './mock-gallery.js';
 import css from './component.css?raw';
 import js from './component.js?raw';
-import { CASES } from './cases.js';
+import { CASES as ALL_CASES, BASE_COUNT } from './cases.js';
+
+// VITE_BASE_ONLY=1 builds a throwaway file with the four base states, for
+// the --strict quality check. It is never part of the output.
+const CASES = import.meta.env.VITE_BASE_ONLY ? ALL_CASES.slice(0, BASE_COUNT) : ALL_CASES;
 
 // One component, many cases. Each case becomes a self-contained fragment
 // (the component's <style>, a mount point, and a <script> that mounts the

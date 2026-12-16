@@ -74,5 +74,18 @@ export const CASES = [
   { label: 'Missing images', model: { status: 'full', items: BOOKS.slice(0, 4).map(b => ({ ...b, missingCover: true })) } },
 
   // Narrow width
-  { label: 'Narrow: 320 px', model: { status: 'full', width: 320, items: BOOKS } }
+  { label: 'Narrow: 320 px', model: { status: 'full', width: 320, items: BOOKS } },
+
+  // Domain cases, picked from ../brainstorm.md. The checklist above is
+  // fixed; these four are what the brainstorm added for a reading list.
+  { label: 'No author', model: { status: 'full', items: withFirst({ author: '' }) } },
+  { label: 'Page count missing', model: { status: 'full', items: withFirst({ pages: null }) } },
+  { label: 'Three identical rows', model: { status: 'full', items: [BOOKS[0], BOOKS[0], BOOKS[0], ...BOOKS.slice(1, 3)] } },
+  { label: 'One page, one reader', model: { status: 'full', items: withFirst({ pages: 1, readers: 1 }) } }
 ];
+
+// The four base states come first and are the only cases the shared quality
+// check (check-render.js --strict) must pass; the cases after them are meant
+// to show where the design breaks. A second build with VITE_BASE_ONLY=1
+// holds just these four, for that check.
+export const BASE_COUNT = 4;

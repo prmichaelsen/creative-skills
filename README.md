@@ -129,10 +129,15 @@ Given an existing mock or component (a URL or a file path), shows it in
   compound, a name with no spaces), long copy, long input, 1, 2 and 500
   items, emoji / right-to-left / very large numbers / missing images, and
   a 320 px width
+- Domain cases: 3 to 5 more, chosen from a brainstorm on "ways real data for
+  this component could be extreme, missing, or malformed" (a reading list
+  gets a book with no author); they are added to the checklist, never in
+  place of it
 - The design is not changed to survive the cases; the gallery shows where
   it breaks
-- Output is `mocks/states-<slug>/index.html`; React + Vite (singlefile)
-  when Node is available, vanilla HTML otherwise
+- Output is `mocks/states-<slug>/index.html` plus `brainstorm.md` with the
+  picks marked; React + Vite (singlefile) when Node is available, vanilla
+  HTML otherwise
 
 ### critique
 

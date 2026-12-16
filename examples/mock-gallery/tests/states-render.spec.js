@@ -27,7 +27,12 @@ const CASES = [
   ['Right-to-left text', '.book', 4, 'كتاب'],
   ['Very large numbers', '.book', 4, '1,234,567,890,123 pages'],
   ['Missing images', '.cover', 4, null],
-  ['Narrow: 320 px', '.book', 6, null]
+  ['Narrow: 320 px', '.book', 6, null],
+  // Domain cases picked from examples/states-reading-list/brainstorm.md
+  ['No author', '.book .author', 4, null],
+  ['Page count missing', '.book .meta', 4, '0 pages'],
+  ['Three identical rows', '.book', 5, null],
+  ['One page, one reader', '.book .meta', 4, '1 pages']
 ];
 
 test.describe('states-reading-list (React + Vite singlefile)', () => {
@@ -82,6 +87,19 @@ test.describe('states-reading-list (React + Vite singlefile)', () => {
     const widths = await frame.locator('.cover').evaluateAll(
       imgs => imgs.map(/** @param {any} im */ im => im.complete && im.naturalWidth));
     expect(widths.every(w => w === 0)).toBe(true);
+  });
+
+  test('domain cases carry their data', async ({ page }) => {
+    await page.goto(`${URL}#v20`);
+    let frame = page.frameLocator('.mg-fullscreen-iframe');
+    await expect(frame.locator('.book .author').first()).toHaveText('');
+    await page.goto(`${URL}#v22`);
+    frame = page.frameLocator('.mg-fullscreen-iframe');
+    const titles = await frame.locator('.book .title').allTextContents();
+    expect(titles.slice(0, 3)).toEqual([titles[0], titles[0], titles[0]]);
+    await page.goto(`${URL}#v23`);
+    frame = page.frameLocator('.mg-fullscreen-iframe');
+    await expect(frame.locator('.book .meta').first()).toContainText('1 readers');
   });
 
   test('narrow case renders the screen at 320 px', async ({ page }) => {
