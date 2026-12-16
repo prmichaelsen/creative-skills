@@ -1,0 +1,63 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f6f1e9;color:#2b2620}
+.app{display:flex;flex-direction:column;height:100vh;max-width:560px;margin:0 auto}
+.header{padding:16px 20px;border-bottom:1px solid #e3dccf;background:#f6f1e9}
+.header h1{font-size:18px;font-weight:600}
+.header .sub{font-size:14px;color:#8a8070;margin-top:2px}
+.thread{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.35}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid #e3dccf;border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:#2f6f4f;color:#fff;border-bottom-right-radius:6px}
+.msg.me.skip{background:#8a8070}
+.replies{display:flex;gap:8px;padding:8px 16px 16px;border-top:1px solid #e3dccf;background:#f6f1e9;min-height:72px;align-items:center}
+.reply{flex:1;min-height:48px;border-radius:24px;border:1.5px solid #2f6f4f;background:#fff;color:#2f6f4f;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.reply.alt{border-color:#8a8070;color:#6b6254}
+.reply:active{background:#e8f1ec}
+.finish{flex:1;text-align:center;font-size:16px;color:#6b6254}
+</style>
+<div class="app">
+  <div class="header">
+    <h1>Check-in</h1>
+    <div class="sub">Monday, Dec 15</div>
+  </div>
+  <div class="thread" id="thread"></div>
+  <div class="replies" id="replies"></div>
+</div>
+<script>
+var qs=[
+  {name:"Meditate",ask:"Did you meditate this morning?",streak:14},
+  {name:"Read",ask:"Did you read today?",streak:7},
+  {name:"Exercise",ask:"Did you exercise?",streak:3},
+  {name:"Journal",ask:"Did you journal?",streak:21},
+  {name:"No sugar",ask:"Did you skip sugar today?",streak:2}
+];
+var yes=0,i=0;
+var thread=document.getElementById('thread'),replies=document.getElementById('replies');
+function add(cls,text){
+  var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
+  thread.appendChild(d);thread.scrollTop=thread.scrollHeight;
+}
+function ask(){
+  if(i>=qs.length){
+    add('bot',yes+' of '+qs.length+' done today. See you tomorrow.');
+    replies.innerHTML='<div class="finish">Done for today</div>';
+    return;
+  }
+  add('bot',qs[i].ask);
+  replies.innerHTML='<button class="reply" id="y">Yes</button><button class="reply alt" id="n">Not today</button>';
+  document.getElementById('y').onclick=function(){answer(true)};
+  document.getElementById('n').onclick=function(){answer(false)};
+}
+function answer(ok){
+  var q=qs[i];
+  if(ok){yes++;add('me','Yes');add('bot','That makes '+(q.streak+1)+' days in a row for '+q.name.toLowerCase()+'.');}
+  else{add('me skip','Not today');add('bot','Noted. '+q.name+' is still on for tomorrow.');}
+  i++;
+  replies.innerHTML='';
+  setTimeout(ask,350);
+}
+add('bot','Good evening. Five quick ones.');
+ask();
+</script>

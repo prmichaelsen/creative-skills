@@ -64,8 +64,10 @@ Given one UI idea (a screen, flow, or widget), generates **N interactive
 HTML mocks** (default 5) in a gallery with desktop (1280x800) and mobile
 (390x844) frames:
 
-- Each mock explores a different **variation axis** — navigation model,
-  density, metaphor, input mode, layout rhythm — so no two are
+- The directions come from a brainstorm of the idea, run first (saved
+  as `brainstorm.md` with the picks marked), not from a fixed menu; each
+  mock explores a different **variation axis** (navigation model,
+  density, metaphor, input mode, layout rhythm), so no two are
   near-duplicates
 - All mocks appear in the **`<mock-gallery>`** web component: side-by-side
   frames, a floating picker button, and full-screen mode with a navigation

@@ -1,0 +1,88 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0e1420;color:#fff;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 24px}
+.header{padding:20px 20px 0}
+.header h1{font-size:18px;font-weight:600}
+.header .date{font-size:13px;color:#7b88a3;margin-top:2px}
+.sky{position:relative;margin:8px 12px 0}
+.sky svg{display:block;width:100%;height:auto}
+.arc{fill:none;stroke:#26334d;stroke-width:2;stroke-dasharray:3 6}
+.arc-done{fill:none;stroke:#fbbf24;stroke-width:3;stroke-linecap:round}
+.horizon{stroke:#26334d;stroke-width:1}
+.sun{fill:#fbbf24}
+.sun-glow{fill:#fbbf24;opacity:.18}
+.groups{padding:0 16px}
+.group{margin-top:14px}
+.group-title{font-size:13px;color:#7b88a3;letter-spacing:.04em;text-transform:uppercase;padding:0 4px 6px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 12px;background:#161e30;border:0;border-radius:12px;color:#fff;font:inherit;text-align:left;cursor:pointer;margin-bottom:6px}
+.row .time{font-size:16px;color:#7b88a3;min-width:64px}
+.row .name{flex:1;font-size:16px;font-weight:500}
+.row .mark{width:44px;height:44px;border-radius:50%;border:2px solid #34425f;display:flex;align-items:center;justify-content:center;flex:none}
+.row .mark svg{width:20px;height:20px;opacity:0}
+.row.done .name{color:#fbbf24}
+.row.done .mark{background:#fbbf24;border-color:#fbbf24}
+.row.done .mark svg{opacity:1}
+.row.now{box-shadow:inset 0 0 0 1.5px #fbbf24}
+</style>
+<div class="wrap">
+  <div class="header">
+    <h1>Today</h1>
+    <div class="date">Monday, Dec 15</div>
+  </div>
+  <div class="sky">
+    <svg viewBox="0 0 360 150" role="img" aria-label="Sun position through the day">
+      <line class="horizon" x1="10" y1="130" x2="350" y2="130"/>
+      <path class="arc" d="M 30 130 A 150 110 0 0 1 330 130"/>
+      <path class="arc-done" id="arcDone" d=""/>
+      <circle class="sun-glow" id="glow" r="22" cx="30" cy="130"/>
+      <circle class="sun" id="sun" r="9" cx="30" cy="130"/>
+    </svg>
+  </div>
+  <div class="groups" id="groups"></div>
+</div>
+<script>
+var habits=[
+  {name:"Meditate",time:"7:00",part:0,done:true},
+  {name:"Drink water",time:"8:30",part:0,done:true},
+  {name:"Read 20 pages",time:"12:30",part:1,done:false},
+  {name:"Walk 8k steps",time:"15:00",part:1,done:false},
+  {name:"Journal",time:"21:00",part:2,done:false},
+  {name:"No sugar",time:"22:00",part:2,done:false}
+];
+var parts=["Morning","Afternoon","Evening"];
+var NOW=1; // the afternoon block is the current one
+function pt(f){ // f in 0..1 along the arc
+  var a=Math.PI*(1-f);
+  return {x:180+150*Math.cos(a),y:130-110*Math.sin(a)};
+}
+function paint(){
+  var done=habits.filter(function(h){return h.done}).length;
+  var f=done/habits.length;
+  var p=pt(f);
+  document.getElementById('sun').setAttribute('cx',p.x);
+  document.getElementById('sun').setAttribute('cy',p.y);
+  document.getElementById('glow').setAttribute('cx',p.x);
+  document.getElementById('glow').setAttribute('cy',p.y);
+  var s=pt(0),large=0;
+  document.getElementById('arcDone').setAttribute('d',f>0?'M '+s.x+' '+s.y+' A 150 110 0 '+large+' 1 '+p.x+' '+p.y:'');
+  var tick='<svg viewBox="0 0 20 20" fill="none" stroke="#0e1420" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,10 8,14 16,5"/></svg>';
+  var html='';
+  parts.forEach(function(name,pi){
+    html+='<div class="group"><div class="group-title">'+name+'</div>';
+    habits.forEach(function(h,i){
+      if(h.part!==pi)return;
+      html+='<button class="row'+(h.done?' done':'')+(pi===NOW&&!h.done?' now':'')+'" data-i="'+i+'" aria-pressed="'+h.done+'">'
+        +'<span class="time">'+h.time+'</span><span class="name">'+h.name+'</span>'
+        +'<span class="mark">'+tick+'</span></button>';
+    });
+    html+='</div>';
+  });
+  document.getElementById('groups').innerHTML=html;
+}
+document.getElementById('groups').addEventListener('click',function(e){
+  var b=e.target.closest('.row');if(!b)return;
+  var h=habits[+b.getAttribute('data-i')];h.done=!h.done;paint();
+});
+paint();
+</script>

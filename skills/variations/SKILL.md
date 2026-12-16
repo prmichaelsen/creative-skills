@@ -26,10 +26,12 @@ gallery using the `<mock-gallery>` web component: side-by-side desktop and
 mobile frames, a floating picker button, and full-screen mode with a
 navigation tab.
 
-**Naming the axis is the work.** Without that step, the mocks tend to
-cluster around similar layouts with different surface aesthetics. Naming
-five axes that are genuinely orthogonal — before writing any HTML — is what
-makes the gallery worth having.
+**Choosing the directions is the work.** The skill does not carry a menu
+of layouts. It brainstorms first (the `brainstorm` skill on the seed idea),
+picks the directions that give the best experiences with a splash of
+diversity, and names what each pick differs on before any HTML is written.
+Without that step, the mocks tend to cluster around similar layouts with
+different surface aesthetics.
 
 This skill is for **early, divergent exploration** before the concept is
 settled. If you already have a settled design and want single-axis variance
@@ -79,30 +81,57 @@ a pricing card, a notification item).
 
 If it is not obvious from the description, make the call and proceed.
 
-### 3. Name the Variation Axes
+### 3. Brainstorm the Directions
 
-Before writing any HTML, write a table naming each variation's axis:
+The directions are decided by brainstorming, not taken from a fixed list.
 
-| # | Axis label         | What differs                                    |
-|---|--------------------|-------------------------------------------------|
-| 1 | Timeline           | Vertical chronological list, tap to expand      |
-| 2 | Card grid          | 2-column card layout, tap opens sheet           |
-| 3 | Swipe stack        | One card at a time, swipe to advance            |
-| 4 | Compact rows       | Dense list with inline actions                  |
-| 5 | Focus mode         | One item fills viewport, navigation off-screen  |
+**3a. Run the brainstorm.** Run the brainstorm skill on the seed with this
+framing:
 
-**Rules:**
-- No two axes from the same dimension of variation. Pushing "dark mode"
-  vs "light mode" as two separate axes uses the same dimension (visual
-  style). Push each axis into a different dimension: navigation model,
-  density, metaphor, information hierarchy, input mode, layout rhythm.
-- The count defaults to 5. If the caller requested a different number,
-  use that. Any count from 2 to 10 is valid; outside that range, ask.
-- The axis label appears in the gallery header and navigation panel. It
-  never appears on the mock itself.
+> distinct design directions for `<the idea>`
 
-Output this table to the caller before building so they can redirect if
-one axis misses the mark.
+If `/creative:brainstorm` is installed, invoke it. If it is not (a
+single-skill install via `npx skills add`), do a short inline version of
+the same shape: five orthogonal categories of five ideas each (30 ideas
+with the chains), plus five A -> B -> C chains, where B is not a direct
+association of the seed. Do not shortcut to a quick list of five.
+
+**3b. Pick.** From the 30 ideas, pick N (default 5; the caller can
+override; any count from 2 to 10 is valid, ask outside that range) that
+give the best experiences, with a splash of diversity. Judge each candidate
+on the experience it gives the person using the screen, then make sure the
+set is not five versions of one idea. Chain ideas are allowed and often
+supply the leap. Every pick comes from the brainstorm: do not add a
+direction that was not in it, and do not reach for a stock layout from
+memory.
+
+**3c. Save the brainstorm.** Write it to
+`mocks/variations-<slug>/brainstorm.md` with the picks marked (for example
+`[PICK 3]` after the idea). The caller can then see what was chosen from.
+
+**3d. Name the axes.** Build the axis table from the picks, one row per
+pick:
+
+| # | Axis label | What differs |
+|---|------------|--------------|
+| 1 | (short label from the pick) | (one line: what this variation does differently from the others) |
+
+Rules:
+- No two rows from the same dimension of variation. "Dark mode" and "light
+  mode" are one dimension (visual style). Push each row into a different
+  dimension: navigation model, density, metaphor, information hierarchy,
+  input mode, layout rhythm. If two picks share a dimension, swap one for
+  another brainstormed idea.
+- The label appears in the gallery header and navigation panel. It never
+  appears on the mock itself.
+- Any example label in this document (timeline, card grid, swipe stack) is
+  an illustration of the table's shape, never a list to choose from.
+
+**3e. Print the table before the first file write.** Output the axis table
+as plain text in your reply before you write any file, including
+`brainstorm.md`, in interactive and non-interactive runs alike. Printing it
+once at the end is too late: it is there so the caller can redirect before
+the build.
 
 ### 4. Build the HTML
 
@@ -122,9 +151,12 @@ at the entry point. Each variation is an HTML fragment file
 (`src/variations/NN-name.html`, with its own `<style>` and `<script>`)
 imported with `?raw` and injected into a
 `<template data-label="...">` through `dangerouslySetInnerHTML`. Render
-`<mock-gallery>` once. Run `npm run build`, then copy `dist/index.html` to
-`mocks/variations-<slug>/index.html`. The bundle must be one self-contained
-file. See `resources/MOCK-GALLERY.md` (React / Vite output) for the exact
+`<mock-gallery>` once. **Build in a temporary directory outside the output
+folder** (for example one from `mktemp -d`), run `npm run build` there, and
+copy `dist/index.html` to `mocks/variations-<slug>/index.html`. If you built
+inside the output folder by mistake, delete `node_modules`, `dist` and the
+rest of the project after copying the final `index.html`. The bundle must be
+one self-contained file. See `resources/MOCK-GALLERY.md` (React / Vite output) for the exact
 entry file and the two React rules. A complete project is in
 `examples/variations-habit-tracker/app/`.
 
@@ -148,8 +180,8 @@ so leave out `<html>`, `<head>`, and `<body>`; styles that would sit on
 `<body>` go in a `body { }` rule.
 
 Requirements for every variation:
-- Mocks only the UI named: no notes, explanation panels, or narrative
-  inside the mock itself
+- Mocks only the UI named: no notes, explanation panels, narrative, or
+  instructional captions ("Tap a card to log it") inside the mock itself
 - Form controls 16px or larger (no `font-size` below 16px)
 - Icons are SVG or Lucide — never emoji or unicode symbols as icons
 - Tap targets on mobile are at least 44x44px
@@ -158,24 +190,41 @@ Requirements for every variation:
 
 #### 4c. Provide the Gallery Files
 
-**If the repo is checked out locally:**
-Copy `resources/mock-gallery.js` and `resources/mock-gallery.css` into the
-output directory. Do not edit these files. Run `resources/check-render.js`
-from where it is (step 4f); it is not part of the output.
+**If the repo or the installed plugin is on disk:** the plugin directory
+that holds this skill counts as a local copy of the gallery files. Look for
+`resources/mock-gallery.js` next to `skills/` in the checkout or the
+installed plugin directory (two levels above this `SKILL.md`). Copy
+`mock-gallery.js` and `mock-gallery.css` into the output directory. Do not
+edit them. Run `resources/check-render.js` from where it is (step 4f); it is
+not part of the output.
 
-**If the repo is not available locally:**
-Fetch from the pinned commit:
+**If neither is on disk:** fetch from the pinned commit:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 ```
 
-These URLs are pinned to commit `df0da9e`. When a tagged release ships,
+These URLs are pinned to commit `309e1eb`. When a tagged release ships,
 prefer the tag URL (`/refs/tags/v1.0.0/...`) over the commit hash. Do not
-use the `main` branch URL — `main` can change and would alter an existing
+use the `main` branch URL: `main` can change and would alter an existing
 skill install silently.
+
+**Record where the gallery files came from.** Put one HTML comment in
+`index.html` (right after `<!DOCTYPE html>`) naming the source, in one of
+these two forms:
+
+```html
+<!-- mock-gallery: plugin creative 1.3.0 -->
+<!-- mock-gallery: creative-skills commit 309e1eb -->
+```
+
+Use the plugin version (from `.claude-plugin/plugin.json`) when the files
+came from an installed plugin, and the commit hash when they came from a
+checkout or the pinned URL. In a Vite build, put the comment in the
+project's own `index.html` and confirm it is in the copied
+`dist/index.html`.
 
 For vanilla builds, you may inline both files directly into `index.html`
 for a true zero-dependency single file.
@@ -232,11 +281,16 @@ Before reporting, prove each variation shows its own content:
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once
-node resources/check-render.js mocks/variations-<slug>/index.html
+node resources/check-render.js --strict mocks/variations-<slug>/index.html
 ```
 
 `check-render.js` opens the gallery at 390x844 and 1280x800 and fails on a
-page error, an empty or truncated frame, or the retired script wrapper.
+page error, an empty or truncated frame, or the retired script wrapper. It
+also fails on a tap target under 44x44 or a text control under 16px, and
+with `--strict` a warning (such as a how-to caption) fails too. Run it with
+`--strict`, fix the mock, and re-run until it passes; do not skip the
+quality checks to get a pass. Keep the mocks free of instructional captions
+("Tap a card to log it").
 Then screenshot each variation at both sizes and look at every image: each
 must show its real content (rings drawn, rows listed, cards present), not
 just a header. Fix and rebuild until all of them do. If Playwright cannot
@@ -244,30 +298,40 @@ be installed, say so in the report and still open each variation in a
 browser. The check cannot judge whether a mock is good, only that it is
 not empty.
 
-### 5. Write the Output
+### 5. Write and Report
 
-Write the output to:
+The output folder is `mocks/variations-<slug>/`, where `<slug>` is a short,
+hyphenated, lowercase label derived from the idea (for example
+`habit-tracker`, `date-picker`; under 32 characters). When the build is
+done it holds exactly:
 
 ```
 mocks/variations-<slug>/index.html
+mocks/variations-<slug>/brainstorm.md
+mocks/variations-<slug>/mock-gallery.js    (omit when inlined into index.html)
+mocks/variations-<slug>/mock-gallery.css   (omit when inlined into index.html)
 ```
 
-Where `<slug>` is a short, hyphenated, lowercase label derived from the idea
-(e.g., `habit-tracker`, `date-picker`, `notification-center`, under 32 chars).
+Nothing else: no `node_modules`, no `dist`, no Vite project, no
+screenshots. If you made any of those inside the folder, remove them now.
 
-Also write `mock-gallery.js` and `mock-gallery.css` alongside `index.html`
-(or inline them if you chose the single-file vanilla path).
+Your final reply is this template and nothing else. Fill the brackets; add
+no other sentences, no assessment of the mocks, no suggested next steps, no
+offers to do more:
 
-Tell the caller:
-- The path to open: `mocks/variations-<slug>/index.html`
-- How to open: "Open in a browser. No server required."
-- Which runtime path was used (Vite or vanilla)
+```
+Open: mocks/variations-<slug>/index.html
+Runtime: <React + Vite | vanilla>
+Gallery files: <plugin creative <version> | creative-skills commit <hash>>
+Brainstorm: mocks/variations-<slug>/brainstorm.md
 
-### 6. Stop
+| # | Axis label | What differs |
+|---|------------|--------------|
+<the axis table printed in step 3e, unchanged>
+```
 
-Output the variation axis table and the path to `index.html`. Do not
-editorialize. Do not propose follow-ups. The skill is complete when the
-file is written and the path is stated.
+If the render check could not run (for example Playwright cannot be
+installed), add one line `Not verified: <reason>` after the Brainstorm line.
 
 ---
 
@@ -277,11 +341,18 @@ After running this skill, verify:
 
 - [ ] Subject was clear (or one question was asked before proceeding)
 - [ ] Screen/widget distinction was made
+- [ ] The brainstorm ran on "distinct design directions for <idea>"
+  (`/creative:brainstorm`, or the inline five-by-five plus five chains)
+- [ ] The N variations were picked from the brainstorm, not from a fixed
+  list, and `brainstorm.md` is saved in the output folder with the picks
+  marked
+- [ ] The axis table was printed as text before the first file write
+  (including `brainstorm.md`), in non-interactive runs too
 - [ ] Each variation has a named axis label
 - [ ] No two axes from the same dimension of variation
 - [ ] Every variation is a self-contained fragment in a
   `<template data-label>` (no `x-variation` script wrapper)
-- [ ] `check-render.js` passes at 390x844 and 1280x800
+- [ ] `check-render.js --strict` passes at 390x844 and 1280x800
 - [ ] Every variation screenshot was viewed and shows real content
 - [ ] Runtime matched the machine: React + Vite when Node is available
 - [ ] Form controls are 16px or larger
@@ -290,7 +361,12 @@ After running this skill, verify:
 - [ ] `mock-gallery.js` and `mock-gallery.css` are present alongside
   `index.html` (or inlined)
 - [ ] Output is at `mocks/variations-<slug>/index.html`
-- [ ] Gallery files are pinned to a commit or tag, not `main`
+- [ ] Gallery files are pinned to a commit or tag, not `main`, and
+  `index.html` carries the `<!-- mock-gallery: ... -->` source comment
+- [ ] The build ran outside the output folder; the folder holds only
+  `index.html`, `brainstorm.md` and the gallery files (if not inlined)
+- [ ] The mocks contain no instructional captions
+- [ ] The final reply is the step 5 template, with no commentary
 
 ---
 
@@ -358,8 +434,9 @@ a sample idea, including the variation axis table and the full output.
   single-axis interaction model exploration.
 - The gallery component (`mock-gallery.js`) lives in `resources/`. Never
   edit it inside a skill output directory — edits diverge across installs.
-- For a text brainstorm of the same subject without building HTML, use the
-  `brainstorm` skill first, then `variations` on the strongest candidate.
+- This skill runs the `brainstorm` skill itself (step 3) to choose its
+  directions. For a text-only brainstorm without building HTML, use
+  `brainstorm` directly.
 
 ---
 

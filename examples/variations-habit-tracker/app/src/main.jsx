@@ -12,10 +12,10 @@ const files = import.meta.glob('./variations/*.html', {
 
 const labels = {
   '01-progress-rings': 'Progress rings',
-  '02-checklist': 'Checklist',
-  '03-swipe-cards': 'Swipe cards',
-  '04-compact-rows': 'Compact rows',
-  '05-momentum-strip': 'Momentum strip'
+  '02-swipe-cards': 'Swipe cards',
+  '03-momentum-strip': 'Momentum strip',
+  '04-day-arc': 'Day arc',
+  '05-checkin-chat': 'Check-in chat'
 };
 
 const variations = Object.keys(files).sort().map(path => {
