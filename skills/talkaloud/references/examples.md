@@ -64,15 +64,15 @@ what the first run taught the tester and the report says so.
 
 ## Fetching the scripts without the repo
 
-When the repo is not checked out, fetch the scripts pinned to a commit,
+When the repo is not checked out, fetch the files pinned to commit `3847853`,
 never `main`:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/PIN/skills/talkaloud/scripts/screen.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/PIN/skills/talkaloud/scripts/run.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/PIN/skills/talkaloud/scripts/report.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/PIN/skills/talkaloud/references/tester-brief.md
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/PIN/skills/talkaloud/references/scoring-prompt.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/screen.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/run.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/scripts/report.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/references/tester-brief.md
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/3847853/skills/talkaloud/references/scoring-prompt.md
 ```
 
 `run.js` finds the two reference files at `../references/` from its own
