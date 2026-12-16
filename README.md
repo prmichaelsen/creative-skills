@@ -166,6 +166,8 @@ versions in the `<mock-gallery>` (desktop and mobile frames):
   orthogonal categories of voice, 5 from A -> B -> C chains
 - The voice label appears in the gallery switcher only, never on the page;
   longer copy may reflow the layout and is shown as it is
+- Tap targets keep their 44x44 minimum whatever the copy length; the gallery
+  must pass `check-render.js --strict` in every voice
 - Input is a URL or a file path (auto-detected from the argument or chat)
 - Output is `mocks/revoice-<slug>/index.html` plus `copy/`, one JSON file of
   finished copy per voice. Works for emails, docs and landing pages too

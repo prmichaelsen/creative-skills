@@ -243,8 +243,11 @@ fills every `{{slot}}` of the skeleton from each voice (HTML-escaping the
 value and **throwing on a missing key**, so a half-written voice cannot
 ship), and renders `<mock-gallery>` once with one
 `<template data-label="<voice label>" dangerouslySetInnerHTML>` per voice.
-Run `npm run build` and copy `dist/index.html` to
-`mocks/revoice-<slug>/index.html`. A complete project is in
+**Build in a temporary directory outside the output folder** (for example
+one from `mktemp -d`), run `npm run build` there, and copy `dist/index.html`
+to `mocks/revoice-<slug>/index.html`. If you built inside the output folder
+by mistake, delete `node_modules`, `dist` and the rest of the project after
+copying the final `index.html`. A complete project is in
 `examples/revoice-plant-reminders/app/` (see `src/main.jsx`), and
 `resources/MOCK-GALLERY.md` (React / Vite output) has the two React rules.
 
@@ -265,14 +268,16 @@ If the repo is checked out locally, copy `resources/mock-gallery.js` and
 commit:
 
 ```
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.js
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/mock-gallery.css
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/df0da9e/resources/check-render.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.js
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/mock-gallery.css
+https://raw.githubusercontent.com/prmichaelsen/creative-skills/309e1eb/resources/check-render.js
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/e16e1a6/skills/revoice/scripts/check-copy.js
 ```
 
-The first three are pinned to commit `df0da9e` (the gallery and
-`check-render.js`), the last to `e16e1a6` (`check-copy.js`). Prefer a release
+The first three are pinned to commit `309e1eb` (the gallery and
+`check-render.js`, including its tap-target, font-size and caption checks),
+the last to `e16e1a6` (`check-copy.js`). The installed plugin directory
+counts as a local copy of the gallery files. Prefer a release
 tag over a commit once one exists. Never use `main`: it can
 change and would alter an existing install silently.
 
@@ -281,23 +286,36 @@ change and would alter an existing install silently.
 The skeleton carries them, so they are checked once:
 - The mock contains only the source's UI: no notes, voice descriptions or
   narrative inside the page. The label lives in the switcher.
-- Form controls 16px or larger
+- Form controls and text buttons 16px or larger
 - Icons are SVG or Lucide, never emoji or unicode symbols
-- Tap targets on mobile at least 44x44px
+- Tap targets on mobile at least 44x44px **whatever the copy length**: a
+  link or button sized by its text shrinks when a voice writes one short
+  word ("Rules", "Go") and grows when another writes a sentence. Give every
+  tap target a `min-width: 44px` and `min-height: 44px` (centre the label)
+  in the skeleton, so no voice can push it under 44x44. Check the shortest
+  and the longest value of each link and button label.
+- No instructional captions in the page ("Tap a card to log it"); the mock
+  contains the source's copy only
 - No external fetches, no `localStorage`, no cross-frame communication
 
-If the source breaks one of these, keep the source as it is and say so in the
-report; revoice changes copy, not the layout.
+If the source breaks one of the size rules, a min-width or min-height on the
+target in the skeleton is a sizing fix, not a layout change: apply it and
+say so in the report. Anything else the source breaks stays as it is;
+revoice changes copy, not the layout.
 
 ### 6. Verify
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once
-node resources/check-render.js mocks/revoice-<slug>/index.html
+node resources/check-render.js --strict mocks/revoice-<slug>/index.html
 ```
 
 `check-render.js` opens the gallery at 390x844 and 1280x800 and fails on a
-page error or an empty or truncated frame. Then:
+page error or an empty or truncated frame. It also fails on a tap target
+under 44x44 or a text control under 16px, in any voice, and with `--strict`
+a warning (such as a how-to caption) fails too. Run it with `--strict`, fix
+the skeleton (not the voice's meaning) and rebuild until every voice passes;
+do not skip the quality checks to get a pass. Then:
 
 1. Screenshot each voice at both sizes and **look at every image**. Each must
    show the whole page in that voice, with its own copy.
@@ -317,10 +335,13 @@ controls are 16px or larger.
 
 ```
 mocks/revoice-<slug>/index.html          the gallery
-mocks/revoice-<slug>/mock-gallery.js     (or inlined)
-mocks/revoice-<slug>/mock-gallery.css    (or inlined)
+mocks/revoice-<slug>/mock-gallery.js     (omit when inlined)
+mocks/revoice-<slug>/mock-gallery.css    (omit when inlined)
 mocks/revoice-<slug>/copy/               skeleton, fields.json, voices/*.json
 ```
+
+Nothing else: no `node_modules`, no `dist`, no Vite project, no
+screenshots. If you made any of those inside the folder, remove them now.
 
 `<slug>` is a short, hyphenated, lowercase label of the source (under 32
 characters). The `copy/` folder is the real deliverable: when a voice is
@@ -349,7 +370,12 @@ stated.
   voice; the voice label is in the switcher only
 - [ ] Facts (amounts, limits, names) are unchanged in every voice
 - [ ] Every voice is a `<template data-label>` (no `x-variation` wrapper)
-- [ ] `check-render.js` passes at 390x844 and 1280x800
+- [ ] `check-render.js --strict` passes at 390x844 and 1280x800, every voice
+- [ ] Every link and button label has `min-width` and `min-height` of 44px in
+  the skeleton, so short or long copy cannot shrink a tap target
+- [ ] The page has no instructional captions
+- [ ] The build ran outside the output folder; the folder holds only
+  `index.html`, `copy/` and (if not inlined) the gallery files
 - [ ] Every voice screenshot was viewed; error and empty states were viewed
   in at least two voices
 - [ ] Runtime matched the machine: React + Vite when Node is available
