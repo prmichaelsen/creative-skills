@@ -5,13 +5,11 @@ follow the steps below to install or use the skills in this repo.
 
 ## Skills
 
-This repo contains four skills:
+This file covers three of the repo's skills:
 
 - **brainstorm** — 5x5 + bonus structured brainstorm on any topic
 - **clarify** — three-stage Ask / Address / Record loop to narrow options
   and document decisions
-- **rename-session** — retitle a Claude Code Remote session after what it
-  is working on (Claude Code Remote only)
 - **variations** — given one UI idea, generate 5 (or N) distinctly
   different interactive mocks in a gallery with desktop and mobile frames
 
@@ -20,7 +18,6 @@ This repo contains four skills:
 ```
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/brainstorm/SKILL.md
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/clarify/SKILL.md
-https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/rename-session/SKILL.md
 https://raw.githubusercontent.com/prmichaelsen/creative-skills/main/skills/variations/SKILL.md
 ```
 
@@ -60,14 +57,6 @@ project), save the skill files there:
    `~/.claude/skills/clarify/references/comment-blocks.md`
    `~/.claude/skills/clarify/references/examples.md`
 
-**rename-session**
-1. Create `~/.claude/skills/rename-session/`
-2. Fetch and save SKILL.md into it:
-   `~/.claude/skills/rename-session/SKILL.md`
-3. Optionally fetch the Stop hook script to
-   `~/.claude/skills/rename-session/scripts/title-marker.py`; the
-   skill explains how to turn it on.
-
 **variations**
 1. Create `~/.claude/skills/variations/`
 2. Fetch and save SKILL.md into it:
@@ -84,7 +73,6 @@ If the user's project follows the ACP convention, save the skill files to:
 ```
 agent/commands/brainstorm.md
 agent/commands/clarify.md
-agent/commands/rename-session.md
 agent/commands/variations.md
 ```
 

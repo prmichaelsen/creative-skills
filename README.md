@@ -39,25 +39,6 @@ vague requirements into documented decisions:
 3. **Record**: compiles all answers into a decision list and writes them
    where the project keeps design notes
 
-### rename-session
-
-Retitles the current **Claude Code Remote** session after what the
-conversation is working on, so a sidebar of sessions stays readable:
-
-- Keeps the session's number label (`007`). Labels are bare numbers by
-  default; ask for a prefix if you want one.
-- Writes a short topic: the product first, then 2 to 5 one-word
-  workstreams, most urgent first (`007 dash: insights, voice, models`).
-- Adds a `%` after the label once the context passes 200,000 tokens, as a
-  cue that the session is due for compaction.
-- Optional Stop hook keeps the `%` current after every turn, including
-  removing it after `/clear`. Off until you create
-  `~/.claude/title-marker.json` with `{"enabled": true}`; the skill
-  offers to do this on first run.
-
-Needs a Claude Code Remote session (it uses the session title tools).
-Anywhere else it says so and changes nothing.
-
 ### variations
 
 Given one UI idea (a screen, flow, or widget), generates **N interactive
@@ -282,9 +263,9 @@ claude plugin install creative@creative-skills
 ```
 
 The skills run as `/creative:brainstorm`, `/creative:clarify`,
-`/creative:rename-session`, `/creative:variations`, `/creative:reframe`,
-`/creative:states`, `/creative:critique`, and `/creative:revoice` in Claude Code
-sessions.
+`/creative:variations`, `/creative:restyle`, `/creative:reframe`,
+`/creative:states`, `/creative:revoice`, `/creative:critique`, and
+`/creative:talkaloud` in Claude Code sessions.
 
 Or from an open Claude Code session:
 
@@ -438,13 +419,6 @@ revoice <url or file path>
 revoice mocks/variations-habit-tracker/index.html
 revoice https://example.com/pricing
 revoice the signup email we just wrote
-```
-
-### rename-session
-
-```
-rename-session
-rename-session call it 012
 ```
 
 ## Resources
