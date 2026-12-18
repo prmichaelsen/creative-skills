@@ -455,6 +455,13 @@ checks that every variation in a built gallery renders its own content.
 
 ---
 
+## rename-session moved to its own repo
+
+The `rename-session` skill, which retitles Claude Code Remote sessions,
+was part of this plugin until 1.6.0. It now lives at
+[prmichaelsen/rename-session](https://github.com/prmichaelsen/rename-session),
+installable as a plugin or as a bare skill.
+
 ## Why "creative-skills"?
 
 Creativity is a known gap in LLMs; they converge on obvious framings

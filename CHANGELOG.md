@@ -9,7 +9,9 @@ All notable changes to the `creative` plugin. The version lives in
   (`hooks/hooks.json`, which ran `title-marker.py` after every turn).
   It retitles Claude Code Remote sessions, which is a session tool, not
   a creative skill, and the plugin no longer ships any hook. Its last
-  version is in this repo's history at 1.5.0.
+  version is in this repo's history at 1.5.0. It now lives in its own
+  repo, [prmichaelsen/rename-session](https://github.com/prmichaelsen/rename-session),
+  from 1.0.0.
 
 ## 1.5.0 - 2026-12-16
 
